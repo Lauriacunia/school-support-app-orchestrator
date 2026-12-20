@@ -1,3 +1,8 @@
+# Private source material (copyrighted books, teacher files with personal data).
+# Never commit or publish these.
+/sources/
+/inbox/
+
 # Angular specific
 /dist/
 /out-tsc/
