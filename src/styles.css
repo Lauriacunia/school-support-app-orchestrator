@@ -1,0 +1,141 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/nunito';
+@import '@fontsource/caveat/700.css';
+
+/* Design tokens, see docs/PLAN.md section 7. Static so every variable is always
+   emitted (subject colors are resolved at runtime by subject id). */
+@theme static {
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --font-body: 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #fffbea;
+  --color-ink: #1a1a1a;
+  --color-paper: #ffffff;
+
+  /* Pastel bands */
+  --color-pastel-pink: #ffc4d9;
+  --color-pastel-yellow: #ffe680;
+  --color-pastel-mint: #b8f0cf;
+  --color-pastel-lilac: #d9c7ff;
+
+  /* Saturated accents (white text needs the darker ones; dark text on yellow) */
+  --color-accent-magenta: #c2185b;
+  --color-accent-teal: #0b7a75;
+  --color-accent-yellow: #ffc800;
+  --color-accent-purple: #6a3fd1;
+
+  /* Subjects (match content/subjects.json colors) */
+  --color-subject-portugues: var(--color-pastel-pink);
+  --color-subject-matematica: var(--color-pastel-yellow);
+  --color-subject-estudo-do-meio: var(--color-pastel-mint);
+
+  --radius-card: 20px;
+
+  --shadow-hard: 4px 4px 0 #1a1a1a;
+  --shadow-hard-sm: 2px 2px 0 #1a1a1a;
+  --shadow-hard-lg: 6px 6px 0 #1a1a1a;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 18px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent-purple);
+    outline-offset: 3px;
+  }
+}
+
+/* Bordered card with hard shadow: lifts on hover, shrinks when pressed. */
+@utility card-brutal {
+  background-color: var(--color-paper);
+  border: 3px solid var(--color-ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-hard);
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-hard-lg);
+  }
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-hard-sm);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+/* Uppercase pill tag; set the tint with a bg-subject-* / bg-pastel-* class.
+   It is 32 px tall: interactive chips must use min-height 44 px. */
+@utility pill-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.125rem 0.875rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Yellow primary button, 44 px minimum tap target. */
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  min-width: 3rem;
+  padding: 0.5rem 1.5rem;
+  background-color: var(--color-accent-yellow);
+  color: var(--color-ink);
+  border: 3px solid var(--color-ink);
+  border-radius: 9999px;
+  box-shadow: var(--shadow-hard);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-hard-lg);
+  }
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-hard-sm);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}

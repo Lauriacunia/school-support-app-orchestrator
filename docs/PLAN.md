@@ -166,12 +166,12 @@ Taken from the Tuckii reference:
 - **Borders:** 2–3 px solid near-black; large radius (~20 px).
 - **Shadow:** hard offset, no blur, e.g. `4px 4px 0 #1a1a1a`. On hover the card lifts; on press the shadow shrinks.
 - **Palette:** pastel pink, yellow, mint green and lilac for card bands; saturated accents (magenta, teal, yellow, purple) for numbered circles.
-- **Typography:** heavy grotesque for headings (*Bricolage Grotesque* or *Space Grotesk*); handwritten accent font for callouts (*Caveat* or *Gochi Hand*); a readable sans for body text. Large sizes, because the reader is 8 years old.
+- **Typography:** *Bricolage Grotesque* (heavy, headings), *Caveat* (handwritten accent for callouts), *Nunito* (body). Self-hosted via `@fontsource` packages, no font CDN. Large sizes (base 18 px), because the reader is 8 years old.
 - **Tags:** uppercase pill with border, tinted with the subject color.
 - **Buttons:** yellow primary with border + hard shadow, like "Get the app →".
 - **Accessibility:** WCAG AA contrast, large tap targets (≥ 44 px), works on tablet.
 
-These become Tailwind theme tokens (`--color-subject-portugues`, `--shadow-hard`, …) so all components share them.
+These become Tailwind theme tokens (`--color-subject-portugues`, `--shadow-hard`, …) so all components share them. They live in `src/styles.css` under `@theme static` (always emitted, so subject colors can be resolved at runtime by id), together with the reusable classes `card-brutal`, `pill-tag` and `btn-primary`. Interactive chips built on `pill-tag` need `min-height` 44 px.
 
 ## 8. Weekly content workflow
 
@@ -191,9 +191,9 @@ These become Tailwind theme tokens (`--color-subject-portugues`, `--shadow-hard`
 ## 9. Roadmap
 
 **Phase 0: Setup**
-- Angular project + Tailwind v4 + fonts + design tokens
-- Cloudflare Pages deploy from `main` + Cloudflare Access
-- Basic CI: lint, test, build
+- [x] Angular project + Tailwind v4 + fonts + design tokens (Angular 22, static prerender, Vitest, angular-eslint)
+- [ ] Cloudflare Pages deploy from `main` + Cloudflare Access (needs the parent's Cloudflare account)
+- [x] Basic CI: lint, test, build (`.github/workflows/ci.yml`)
 
 **Phase 1: Core app (MVP)**
 - Content loading (`build-content-index`, typed models)
