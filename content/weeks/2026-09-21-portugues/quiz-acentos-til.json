@@ -1,0 +1,72 @@
+{
+  "title": "Acentos e til",
+  "questions": [
+    {
+      "type": "multiple-choice",
+      "prompt": "Que acento tem a palavra «café»?",
+      "options": ["Acento agudo", "Acento grave", "Acento circunflexo", "Til"],
+      "answer": 0,
+      "explanation": "Em «café» o «é» lê-se aberto: leva acento agudo ( ´ )."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Qual destas palavras está bem escrita?",
+      "options": ["lámpada", "lampada", "lâmpada", "lãmpada"],
+      "answer": 2,
+      "explanation": "«Lâmpada» leva acento circunflexo ( ^ ) no «â»."
+    },
+    {
+      "type": "true-false",
+      "prompt": "Na palavra «avô» o acento é agudo.",
+      "answer": false,
+      "explanation": "«Avô» tem acento circunflexo ( ^ ). É «avó» que tem acento agudo ( ´ )."
+    },
+    {
+      "type": "true-false",
+      "prompt": "O til ( ~ ) assinala vogais e ditongos nasais, como em «mãe» e «pão».",
+      "answer": true,
+      "explanation": "Muito bem! O til mostra que o som é nasal: mãe, pão, maçã."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Em qual destas palavras se escreve «n» no espaço?",
+      "options": ["li_peza", "ca_tor", "ta_bém", "e_brulho"],
+      "answer": 1,
+      "explanation": "Antes de «t» escreve-se «n»: cantor. Antes de «p» e «b» escreve-se «m»."
+    },
+    {
+      "type": "true-false",
+      "prompt": "Antes das letras «p» e «b» escreve-se sempre «n».",
+      "answer": false,
+      "explanation": "É ao contrário: antes de «p» e «b» escreve-se «m», como em «tambor» e «sombra»."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Ontem, os meninos ___ à bola no recreio.",
+      "options": ["jogarão", "jogaram", "jogão", "jogarem"],
+      "answer": 1,
+      "explanation": "«Ontem» é passado e a última sílaba é átona: escreve-se com «-am» (jogaram)."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Amanhã, os meus tios ___ das férias.",
+      "options": ["voltaram", "voltarem", "voltarão", "voltão"],
+      "answer": 2,
+      "explanation": "«Amanhã» é futuro e a última sílaba é tónica: escreve-se com «-ão» (voltarão)."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Completa: «Vou ___ escola de bicicleta.»",
+      "options": ["à", "há", "ah", "á"],
+      "answer": 0,
+      "explanation": "«À» indica para onde vou e tem acento grave ( ` )."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Completa: «___ muitos livros na biblioteca.»",
+      "options": ["À", "Ah", "A", "Há"],
+      "answer": 3,
+      "explanation": "Podemos trocar por «Existem muitos livros»: é o verbo haver, «há», com acento agudo."
+    }
+  ]
+}

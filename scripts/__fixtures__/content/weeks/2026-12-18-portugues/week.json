@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-18-portugues",
+  "subject": "portugues",
+  "startDate": "2026-12-18",
+  "endDate": "2027-01-04",
+  "summary": ["Resumo de férias de teste.", "Segundo ponto de teste."],
+  "bookPages": [2, 3],
+  "homeworkSolutions": { "file": "homework-solutions.pdf", "label": "Soluções de teste.pdf" },
+  "extraExercises": { "file": "extra-exercises.pdf", "label": "Fichas de teste.pdf" },
+  "activities": [
+    { "id": "jogo", "title": "Jogo de teste", "file": "quiz-jogo.json" }
+  ]
+}

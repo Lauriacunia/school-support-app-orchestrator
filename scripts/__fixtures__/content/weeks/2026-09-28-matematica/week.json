@@ -1,0 +1,13 @@
+{
+  "id": "2026-09-28-matematica",
+  "subject": "matematica",
+  "startDate": "2026-09-28",
+  "endDate": "2026-10-02",
+  "summary": ["Resumo de Matemática de teste.", "Segundo ponto de teste."],
+  "bookPages": [2, 3],
+  "homeworkSolutions": { "file": "homework-solutions.pdf", "label": "Soluções de teste.pdf" },
+  "extraExercises": { "file": "extra-exercises.pdf", "label": "Fichas de teste.pdf" },
+  "activities": [
+    { "id": "jogo", "title": "Jogo de teste", "file": "quiz-jogo.json" }
+  ]
+}

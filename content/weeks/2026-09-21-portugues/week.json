@@ -1,0 +1,20 @@
+{
+  "id": "2026-09-21-portugues",
+  "subject": "portugues",
+  "startDate": "2026-09-21",
+  "endDate": "2026-09-25",
+  "summary": [
+    "Acentos gráficos: acento agudo (café), acento grave (à), acento circunflexo (avô) e til (mãe).",
+    "Vogais e ditongos nasais: m antes de p e b, n antes das outras consoantes; -am e -ão nas formas verbais.",
+    "Uso de à, há ou ah.",
+    "Adjetivos qualificativos: dão qualidades ou características aos nomes e concordam com eles em género e número.",
+    "Revisões do 2.º ano: nomes próprios, comuns e comuns coletivos; sinónimos e antónimos."
+  ],
+  "bookPages": [6, 7, 40, 48],
+  "homeworkSolutions": { "file": "homework-solutions.pdf", "label": "Português - 21 a 25 set.pdf" },
+  "extraExercises": { "file": "extra-exercises.pdf", "label": "Fichas de Trabalho Extra - Português.pdf" },
+  "activities": [
+    { "id": "acentos-til", "title": "Acentos e til", "file": "quiz-acentos-til.json" },
+    { "id": "adjetivos-nomes", "title": "Adjetivos e nomes", "file": "quiz-adjetivos-nomes.json" }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "2026-09-21-matematica",
+  "subject": "matematica",
+  "startDate": "2026-09-21",
+  "endDate": "2026-09-25",
+  "summary": [
+    "Sólidos geométricos: prismas e pirâmides (faces, arestas e vértices) e sólidos que não são poliedros (cilindro, cone e esfera).",
+    "Perímetro: a medida do contorno de uma figura, que se calcula somando as medidas de todos os lados.",
+    "Área: a medida da superfície de uma figura, contando as unidades de área (quadrículas).",
+    "Revisões: tabuadas, adição, subtração, multiplicação e divisão exata.",
+    "Frações: numerador, denominador e partes iguais de um todo."
+  ],
+  "bookPages": [31],
+  "homeworkSolutions": { "file": "homework-solutions.pdf", "label": "Matemática - 21 a 25 set.pdf" },
+  "extraExercises": { "file": "extra-exercises.pdf", "label": "Fichas de Trabalho Extra - Matemática.pdf" },
+  "activities": [
+    { "id": "solidos", "title": "Detetive dos sólidos", "file": "quiz-solidos.json" },
+    { "id": "perimetro-e-contas", "title": "Perímetro, área e contas", "file": "quiz-perimetro-e-contas.json" }
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  { "id": "portugues", "label": "Português", "color": "pink" },
+  { "id": "matematica", "label": "Matemática", "color": "yellow" },
+  { "id": "estudo-do-meio", "label": "Estudo do Meio", "color": "green" }
+]

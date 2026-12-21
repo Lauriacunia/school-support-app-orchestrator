@@ -25,7 +25,7 @@ See [AGENTS.md](../AGENTS.md) for language rules: code and docs in English, UI i
 | Framework | **Angular** (latest stable, standalone components, signals), prerendered to static HTML (SSG). | Known stack; every week becomes a static page. |
 | Styling | **Tailwind CSS v4** with custom design tokens. No component library. | The target look (Tuckii reference) is custom neo-brutalist; Angular Material would fight it. |
 | Game | **Built in-house** quiz engine, Kahoot-like look and feel. | Kahoot has no open API for creating quizzes and is built for multiplayer with a host screen. Our own engine works for one child at home, offline, with questions generated weekly from JSON. |
-| Hosting | **Cloudflare Pages**, protected with **Cloudflare Access** (free tier). | Static hosting, auto-deploy on push, and the site is private: it holds a child's schoolwork. |
+| Hosting | **Vercel**, connected to the GitHub repo (auto-deploy on push to `main`). Live at https://school-support-app-orchestrator.vercel.app/. Replaces the original Cloudflare Pages plan. | Static hosting with zero setup; the parent connected it directly. Access protection: open question (§11). |
 | Progress | `localStorage` in the browser. | No backend needed. |
 | Content creation | Claude Code generates each week from the teacher's file + workbook pages; the parent reviews and commits. | Low weekly effort, consistent output. |
 | Agent team | One orchestrator + three subagents (developer, reviewer, teacher). See §10. | Enough separation (the author is never the reviewer) without extra handoffs. |
@@ -35,7 +35,7 @@ See [AGENTS.md](../AGENTS.md) for language rules: code and docs in English, UI i
 
 - `sources/` (workbooks) and `inbox/` (teacher files) are **git-ignored and never published**. The workbooks are copyrighted, and the scans and teacher files contain the student's name.
 - Generated content must not include the student's full name or classmates' names.
-- The deployed site sits behind Cloudflare Access (allow-list of family emails).
+- The deployed site is currently **public** on Vercel. Whether to restrict it (e.g. Vercel Deployment Protection / password, or moving to Cloudflare Access) is an open question (§11).
 
 ## 4. Repository structure
 
@@ -56,15 +56,15 @@ content/
   weeks/
     2026-12-18-portugues/
       week.json
-      homework-solutions.pdf
+      homework-solutions.html  ← source, written by the teacher agent
+      homework-solutions.pdf   ← rendered from the .html
+      extra-exercises.html
       extra-exercises.pdf
       quiz-syllables.json
 scripts/
   build-content-index.ts   ← scans content/weeks → public/content/index.json
-  render-pdf.ts            ← HTML template → PDF (Playwright)
-templates/
-  homework-solutions.html
-  extra-exercises.html
+  render-pdf.ts            ← week HTML → PDF (Playwright)
+  validate-content.ts      ← week.json, quiz files, privacy denylist
 src/                       ← Angular app
 ```
 
@@ -171,7 +171,8 @@ Taken from the Tuckii reference:
 - **Buttons:** yellow primary with border + hard shadow, like "Get the app →".
 - **Accessibility:** WCAG AA contrast, large tap targets (≥ 44 px), works on tablet.
 
-These become Tailwind theme tokens (`--color-subject-portugues`, `--shadow-hard`, …) so all components share them. They live in `src/styles.css` under `@theme static` (always emitted, so subject colors can be resolved at runtime by id), together with the reusable classes `card-brutal`, `pill-tag` and `btn-primary`. Interactive chips built on `pill-tag` need `min-height` 44 px.
+These become Tailwind theme tokens (`--color-pastel-pink`, `--shadow-hard`, …) so all components share them. They live in `src/styles.css` under `@theme static` (always emitted, so colors can be resolved at runtime), together with the reusable classes `card-brutal`, `pill-tag` and `btn-primary`.
+- **Subject colors** come from the `color` name in `content/subjects.json` (`pink`, `yellow`, `green`, `lilac`), mapped to the pastel tokens in `src/app/content/subject-colors.ts`, which the app and the content build script share. Adding a subject only means editing `subjects.json`; an unknown color name fails the build. Interactive chips built on `pill-tag` need `min-height` 44 px.
 
 ## 8. Weekly content workflow
 
@@ -182,24 +183,28 @@ These become Tailwind theme tokens (`--color-subject-portugues`, `--shadow-hard`
    - a second **teacher** call (verify mode) solves the exercises without seeing the answers, and the orchestrator compares the two;
    - scripts validate the JSON and render the PDFs.
 3. The parent reviews the result locally (`npm start`), then commits and pushes.
-4. Cloudflare Pages rebuilds and deploys.
+4. Vercel rebuilds and deploys.
 
 **Homework solutions format:** a clean A4 document listing each workbook page and exercise with its answer ("Página 2 — Exercício 1: rinoceronte → ri-no-ce-ron-te, polissílabo"). We don't try to draw on top of the scanned pages.
 
-**Extra exercises format:** a printable A4 worksheet in the workbook's style ("Estuda!" box + "Pratica!" exercises with answer lines), black-and-white friendly, with no answers. The answer key is optional and goes on a separate last page.
+**Extra exercises format:** a printable A4 worksheet in the workbook's style ("Estuda!" box + "Pratica!" exercises with answer lines), with no answers. The answer key is optional and goes on a separate last page.
+- **At least 10 exercises** per worksheet.
+- **Generous answer space:** writing lines at least ~1 cm apart, roomy boxes for calculations and drawings, body text ≥ 13 pt. Several pages are fine; an exercise never splits across pages.
+- **Strictly black and white** to save ink: no colors, no grey or filled backgrounds; black text and outlines only. This also applies to the homework solutions.
 
 ## 9. Roadmap
 
 **Phase 0: Setup**
 - [x] Angular project + Tailwind v4 + fonts + design tokens (Angular 22, static prerender, Vitest, angular-eslint)
-- [ ] Cloudflare Pages deploy from `main` + Cloudflare Access (needs the parent's Cloudflare account)
+- [x] Deploy from `main`: Vercel, set up by the parent (https://school-support-app-orchestrator.vercel.app/)
+- [ ] Access protection for the deployed site (open question, §11)
 - [x] Basic CI: lint, test, build (`.github/workflows/ci.yml`)
 
 **Phase 1: Core app (MVP)**
-- Content loading (`build-content-index`, typed models)
-- Home with week cards + subject filter
-- Week detail with summary and PDF print/download
-- One real week created by hand to validate the model
+- [x] Content loading (`build-content-index`, typed models)
+- [x] Home with week cards + subject filter
+- [x] Week detail with summary and PDF print/download (PDF buttons show "Em preparação" until Phase 3 renders the PDFs; printing still to be tested on iPad Safari and Firefox)
+- [x] First real week (2026-09-21, Português + Matemática), created and verified by the teacher agents
 
 **Phase 2: Game**
 - Quiz engine with `multiple-choice` and `true-false`
@@ -207,9 +212,9 @@ These become Tailwind theme tokens (`--color-subject-portugues`, `--shadow-hard`
 - Text-to-speech button
 
 **Phase 3: Content pipeline**
-- HTML templates + `render-pdf` script
-- Validation script for `week.json` and quiz files
-- Generate the first weeks from real teacher files
+- [x] `render-pdf` script (Playwright): each week's teacher-written `.html` → `.pdf`. No separate `templates/` folder; the HTML in the week folder is the source. Rendering runs locally (`npm run render:pdf`, or `npm run content:all`); the PDFs are committed, so CI and Vercel never need a browser.
+- [x] `validate-content` script for `week.json`, quiz files, PDF/HTML pairing and the privacy denylist; runs in CI and before every build
+- [x] PDFs for the first week (2026-09-21) rendered
 
 **Phase 4: Extras**
 - Test review mode (`/revisao`)
@@ -236,3 +241,5 @@ The project is built and fed by a Claude Code multi-agent setup:
 - Are there subjects beyond Português, Matemática and Estudo do Meio (e.g. Inglês)? The model supports more; only `subjects.json` changes.
 - Does one teacher file cover several subjects at once? If so, one inbox entry produces several week folders.
 - Illustrations for the cards: simple icons per subject, or generated mascot-style illustrations like the reference?
+- **Access protection for the live site.** It is public on Vercel today and will hold a child's homework solutions and worksheets. Options: Vercel Deployment Protection (password protection is a paid add-on; Vercel Authentication limits access to Vercel team members), a simple shared-password gate, or moving to Cloudflare Pages + Access (free email allow-list, the original plan). Until decided, content must stay free of personal data. The privacy denylist in `validate-content` helps, but `content-denylist.txt` is git-ignored, so the check only runs on the parent's machine (it is skipped in CI and on Vercel).
+- **Routes that are not prerendered** (e.g. the quiz route, `RenderMode.Client`): check how Vercel serves them (fallback to `index.csr.html` vs the prerendered home) when Phase 2 lands.

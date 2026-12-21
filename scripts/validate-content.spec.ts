@@ -1,0 +1,216 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { normalizeForMatch, validateContent, validateQuiz } from './validate-content.ts';
+
+const FIXTURES = resolve(dirname(fileURLToPath(import.meta.url)), '__fixtures__/content');
+const WEEK = '2026-09-21-portugues';
+
+let tmp: string;
+beforeEach(() => {
+  tmp = mkdtempSync(join(tmpdir(), 'validate-content-'));
+});
+afterEach(() => rmSync(tmp, { recursive: true, force: true }));
+
+const mc = { type: 'multiple-choice', prompt: 'P?', options: ['a', 'b'], answer: 1 };
+const tf = { type: 'true-false', prompt: 'P?', answer: false, explanation: 'Porque sim.' };
+
+interface Setup {
+  quiz?: unknown | null;
+  files?: string[];
+  week?: Record<string, unknown>;
+}
+
+/** Writes a one-week content dir. `quiz: null` omits the quiz file. */
+function makeContent({ quiz = { title: 'T', questions: [mc, tf] }, files = ['homework-solutions.html', 'extra-exercises.html'], week = {} }: Setup = {}): string {
+  const dir = join(tmp, 'content');
+  const weekDir = join(dir, 'weeks', WEEK);
+  mkdirSync(weekDir, { recursive: true });
+  writeFileSync(join(dir, 'subjects.json'), JSON.stringify([{ id: 'portugues', label: 'Português', color: 'pink' }]));
+  writeFileSync(
+    join(weekDir, 'week.json'),
+    JSON.stringify({
+      id: WEEK,
+      subject: 'portugues',
+      startDate: '2026-09-21',
+      endDate: '2026-09-25',
+      summary: ['Um ponto.'],
+      homeworkSolutions: { file: 'homework-solutions.pdf', label: 'a.pdf' },
+      extraExercises: { file: 'extra-exercises.pdf', label: 'b.pdf' },
+      activities: [{ id: 'jogo', title: 'Jogo', file: 'quiz-jogo.json' }],
+      ...week,
+    }),
+  );
+  if (quiz !== null) writeFileSync(join(weekDir, 'quiz-jogo.json'), JSON.stringify(quiz));
+  for (const f of files) writeFileSync(join(weekDir, f), 'x');
+  return dir;
+}
+
+describe('validateQuiz', () => {
+  const q = (question: unknown, title: unknown = 'T') => validateQuiz({ title, questions: [question] }, 'quiz.json');
+
+  it('accepts valid questions', () => {
+    expect(validateQuiz({ title: 'T', questions: [mc, tf] }, 'quiz.json')).toEqual([]);
+  });
+  it.each([
+    ['non-object quiz', () => validateQuiz([], 'q'), 'must be an object'],
+    ['missing title', () => q(mc, ''), '"title"'],
+    ['empty questions', () => validateQuiz({ title: 'T', questions: [] }, 'q'), '"questions"'],
+    ['unknown type', () => q({ ...tf, type: 'open' }), 'unknown "type"'],
+    ['empty prompt', () => q({ ...tf, prompt: ' ' }), '"prompt"'],
+    ['bad explanation', () => q({ ...tf, explanation: 3 }), '"explanation"'],
+    ['one option', () => q({ ...mc, options: ['a'], answer: 0 }), '"options"'],
+    ['five options', () => q({ ...mc, options: ['a', 'b', 'c', 'd', 'e'] }), '"options"'],
+    ['answer out of range', () => q({ ...mc, answer: 2 }), '"answer"'],
+    ['negative answer', () => q({ ...mc, answer: -1 }), '"answer"'],
+    ['fractional answer', () => q({ ...mc, answer: 0.5 }), '"answer"'],
+    ['true-false answer not boolean', () => q({ ...tf, answer: 'sim' }), '"answer" must be a boolean'],
+  ])('rejects %s', (_name, run, text) => {
+    const errors = run();
+    expect(errors.length).toBeGreaterThan(0);
+    expect(errors.join('\n')).toContain(text);
+  });
+
+  it('names the file and the question', () => {
+    expect(q({ ...tf, answer: 1 })[0]).toContain('quiz.json (questions[0])');
+  });
+});
+
+describe('validateContent', () => {
+  it('passes for valid content', () => {
+    const report = validateContent({ contentDir: makeContent() });
+    expect(report.errors).toEqual([]);
+  });
+
+  it('passes for the fixtures', () => {
+    expect(validateContent({ contentDir: FIXTURES }).errors).toEqual([]);
+  });
+
+  it('errors when the quiz file is missing', () => {
+    const report = validateContent({ contentDir: makeContent({ quiz: null }) });
+    expect(report.errors.join('\n')).toContain('quiz-jogo.json" not found');
+  });
+
+  it('errors on an invalid quiz and on broken JSON', () => {
+    const bad = validateContent({ contentDir: makeContent({ quiz: { title: 'T', questions: [{ ...tf, answer: 'x' }] } }) });
+    expect(bad.errors.join('\n')).toContain('quiz-jogo.json (questions[0])');
+    const dir = makeContent();
+    writeFileSync(join(dir, 'weeks', WEEK, 'quiz-jogo.json'), '{ nope');
+    expect(validateContent({ contentDir: dir }).errors.join('\n')).toContain('cannot read JSON');
+  });
+
+  it('reports week.json problems and keeps going', () => {
+    const report = validateContent({ contentDir: makeContent({ week: { subject: 'nada' } }) });
+    expect(report.errors.join('\n')).toContain('unknown subject "nada"');
+  });
+
+  it('errors when neither the pdf nor the html exists', () => {
+    const report = validateContent({ contentDir: makeContent({ files: ['extra-exercises.html'] }) });
+    expect(report.errors.join('\n')).toContain('neither "homework-solutions.pdf" nor its source "homework-solutions.html"');
+  });
+
+  it('warns when a pdf has no html source, and is fine with only html', () => {
+    const report = validateContent({ contentDir: makeContent({ files: ['homework-solutions.pdf', 'extra-exercises.html'] }) });
+    expect(report.errors).toEqual([]);
+    expect(report.warnings.join('\n')).toContain('source "homework-solutions.html" is missing');
+    expect(report.infos.join('\n')).toContain('"extra-exercises.pdf" not rendered yet');
+  });
+
+  describe('denylist', () => {
+    const denylist = () => join(tmp, 'content-denylist.txt');
+
+    it('skips with an info message when the file is missing', () => {
+      const report = validateContent({ contentDir: makeContent(), denylistPath: denylist() });
+      expect(report.errors).toEqual([]);
+      expect(report.infos.join('\n')).toContain('skipping');
+    });
+
+    it('fails on a case-insensitive hit without printing the term', () => {
+      const dir = makeContent();
+      writeFileSync(join(dir, 'weeks', WEEK, 'homework-solutions.html'), '<p>ok</p>\n<p>Escola Secreta do Sul</p>');
+      writeFileSync(denylist(), '# comment\n\nescola SECRETA\n');
+      const report = validateContent({ contentDir: dir, denylistPath: denylist() });
+      expect(report.errors).toHaveLength(1);
+      expect(report.errors[0]).toContain('homework-solutions.html:2');
+      expect(report.errors[0].toLowerCase()).not.toContain('secreta');
+    });
+
+    const hit = (body: string, term = 'Maria Silva') => {
+      const dir = makeContent();
+      writeFileSync(join(dir, 'weeks', WEEK, 'homework-solutions.html'), body);
+      writeFileSync(denylist(), `${term}\n`);
+      return validateContent({ contentDir: dir, denylistPath: denylist(), denylistExplicit: true }).errors;
+    };
+
+    it.each([
+      ['NFD text vs NFC term', '<p>Jo\u0061\u0303o</p>', 'João'],
+      ['NFC text vs NFD term', '<p>João</p>', 'Jo\u0061\u0303o'],
+      ['named entities', '<p>Jo&atilde;o Concei&ccedil;&atilde;o</p>', 'João Conceição'],
+      ['numeric entities', '<p>Jo&#227;o &#x43;onceição</p>', 'João Conceição'],
+      ['NBSP', '<p>Maria\u00a0Silva</p>', 'Maria Silva'],
+      ['&nbsp;', '<p>Maria&nbsp;&nbsp;Silva</p>', 'Maria Silva'],
+    ])('matches %s', (_n, body, term) => {
+      const errors = hit(body, term);
+      expect(errors).toHaveLength(1);
+      expect(errors[0]).not.toContain(term);
+    });
+
+    it('catches a name split across two lines and reports the first line', () => {
+      const errors = hit('<p>ok</p>\n<p>Maria\n   Silva</p>');
+      expect(errors).toHaveLength(1);
+      expect(errors[0]).toContain('homework-solutions.html:2');
+    });
+
+    it('normalizes consistently', () => {
+      expect(normalizeForMatch('A&nbsp;\n B')).toBe('a b');
+    });
+
+    it('errors when an explicitly given denylist is missing and shows the path', () => {
+      const report = validateContent({ contentDir: makeContent(), denylistPath: denylist(), denylistExplicit: true });
+      expect(report.errors.join('\n')).toContain(denylist());
+      const implicit = validateContent({ contentDir: makeContent(), denylistPath: denylist() });
+      expect(implicit.infos.join('\n')).toContain(denylist());
+    });
+
+    it('treats a pdf without html source as an error only when a denylist is active', () => {
+      const files = ['homework-solutions.pdf', 'extra-exercises.html'];
+      writeFileSync(denylist(), 'nothing\n');
+      const active = validateContent({ contentDir: makeContent({ files }), denylistPath: denylist() });
+      expect(active.errors.join('\n')).toContain('cannot be checked against the privacy denylist');
+      const none = validateContent({ contentDir: makeContent({ files }), denylistPath: join(tmp, 'absent.txt') });
+      expect(none.errors).toEqual([]);
+      expect(none.warnings).toHaveLength(1);
+    });
+
+    it('passes when nothing matches', () => {
+      writeFileSync(denylist(), 'something else\n');
+      const report = validateContent({ contentDir: makeContent(), denylistPath: denylist() });
+      expect(report.errors).toEqual([]);
+      expect(report.infos.join('\n')).toContain('1 entry checked');
+    });
+  });
+});
+
+describe('command line', () => {
+  const run = (...args: string[]) =>
+    spawnSync(process.execPath, ['--disable-warning=MODULE_TYPELESS_PACKAGE_JSON', join(dirname(fileURLToPath(import.meta.url)), 'validate-content.ts'), ...args], {
+      encoding: 'utf8',
+    });
+
+  it.each([['--content'], ['--denylist']])('rejects %s without a value', (flag) => {
+    for (const args of [[flag], [flag, '--denylist']]) {
+      const r = run(...args);
+      expect(r.status).toBe(1);
+      expect(r.stderr).toContain(`${flag} needs a value`);
+    }
+  });
+
+  it('fails when an explicit denylist does not exist', () => {
+    const r = run('--content', FIXTURES, '--denylist', join(tmp, 'nope.txt'));
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain(join(tmp, 'nope.txt'));
+  });
+});

@@ -1,0 +1,72 @@
+{
+  "title": "Perímetro, área e contas",
+  "questions": [
+    {
+      "type": "multiple-choice",
+      "prompt": "Um retângulo tem 6 cm de comprimento e 2 cm de largura. Qual é o seu perímetro?",
+      "options": ["8 cm", "12 cm", "14 cm", "16 cm"],
+      "answer": 3,
+      "explanation": "Somamos os 4 lados: 6 + 2 + 6 + 2 = 16 cm."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Um quadrado tem 4 cm de lado. Qual é o seu perímetro?",
+      "options": ["8 cm", "12 cm", "16 cm", "20 cm"],
+      "answer": 2,
+      "explanation": "O quadrado tem 4 lados iguais: 4 + 4 + 4 + 4 = 16 cm."
+    },
+    {
+      "type": "true-false",
+      "prompt": "O perímetro é a medida do contorno de uma figura.",
+      "answer": true,
+      "explanation": "O perímetro mede o contorno; a área mede a superfície ocupada pela figura."
+    },
+    {
+      "type": "true-false",
+      "prompt": "Duas figuras com a mesma área têm sempre o mesmo perímetro.",
+      "answer": false,
+      "explanation": "Um retângulo 4 × 3 e um retângulo 6 × 2 têm ambos área 12, mas perímetros 14 e 16."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Um retângulo tem 5 quadrículas de comprimento e 3 de largura. Quantas quadrículas ocupa?",
+      "options": ["8", "15", "16", "18"],
+      "answer": 1,
+      "explanation": "São 3 filas de 5 quadrículas: 3 × 5 = 15 (16 seria o perímetro)."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Quanto é 7 × 8?",
+      "options": ["54", "56", "58", "63"],
+      "answer": 1,
+      "explanation": "7 × 8 = 56. Na tabuada do 7: 49, 56, 63…"
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Quanto é 42 : 6?",
+      "options": ["6", "7", "8", "36"],
+      "answer": 1,
+      "explanation": "42 : 6 = 7, porque 6 × 7 = 42."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Quanto é 503 − 247?",
+      "options": ["256", "266", "344", "356"],
+      "answer": 0,
+      "explanation": "503 − 247 = 256. Confirma com a adição: 256 + 247 = 503."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Uma piza foi dividida em 8 fatias iguais. Comeste 3 fatias. Que fração da piza comeste?",
+      "options": ["3/5", "3/8", "5/8", "8/3"],
+      "answer": 1,
+      "explanation": "A piza tem 8 partes iguais (denominador) e comeste 3 (numerador): 3/8."
+    },
+    {
+      "type": "true-false",
+      "prompt": "Metade (1/2) de uma tablete de chocolate é mais do que um quarto (1/4) da mesma tablete.",
+      "answer": true,
+      "explanation": "Dividir em 2 partes dá partes maiores do que dividir em 4 partes iguais."
+    }
+  ]
+}

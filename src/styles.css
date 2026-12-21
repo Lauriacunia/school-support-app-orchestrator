@@ -4,7 +4,7 @@
 @import '@fontsource/caveat/700.css';
 
 /* Design tokens, see docs/PLAN.md section 7. Static so every variable is always
-   emitted (subject colors are resolved at runtime by subject id). */
+   emitted (subject colors are resolved at runtime from subjects.json). */
 @theme static {
   --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-hand: 'Caveat', cursive;
@@ -25,11 +25,6 @@
   --color-accent-teal: #0b7a75;
   --color-accent-yellow: #ffc800;
   --color-accent-purple: #6a3fd1;
-
-  /* Subjects (match content/subjects.json colors) */
-  --color-subject-portugues: var(--color-pastel-pink);
-  --color-subject-matematica: var(--color-pastel-yellow);
-  --color-subject-estudo-do-meio: var(--color-pastel-mint);
 
   --radius-card: 20px;
 
@@ -85,7 +80,7 @@
   }
 }
 
-/* Uppercase pill tag; set the tint with a bg-subject-* / bg-pastel-* class.
+/* Uppercase pill tag; set the tint with a bg-pastel-* class or an inline color.
    It is 32 px tall: interactive chips must use min-height 44 px. */
 @utility pill-tag {
   display: inline-flex;

@@ -68,3 +68,6 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Optional privacy denylist for scripts/validate-content.ts (one literal per line).
+/content-denylist.txt

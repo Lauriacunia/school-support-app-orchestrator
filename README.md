@@ -1,5 +1,7 @@
 # School Support App: an agent-orchestration project
 
+**Live app:** https://school-support-app-orchestrator.vercel.app/
+
 A small web app that helps a 3rd-grade student in Portugal (3.º ano, 1.º ciclo) with weekend homework and test review. The app is built and filled with content by a team of AI agents.
 
 The project has two goals:
@@ -28,7 +30,7 @@ The app's text is in **European Portuguese (pt-PT)**. Code and documentation are
 - **Tailwind CSS v4**: custom neo-brutalist design tokens with a cream background, thick dark borders, hard offset shadows, pastel subject colors, and the fonts Bricolage Grotesque, Caveat and Nunito. No component library.
 - **No backend and no database.** Content is versioned as JSON and PDF files in `content/`. Progress is stored in `localStorage`.
 - **Vitest** for unit tests, **angular-eslint** for linting, and **GitHub Actions** for CI.
-- **Hosting** (planned): Cloudflare Pages behind Cloudflare Access, so the site stays private.
+- **Hosting:** Vercel, auto-deployed from the GitHub repository on every push to `main`.
 
 See [docs/PLAN.md](docs/PLAN.md) for the full plan, data model and design system.
 
@@ -90,7 +92,7 @@ The app holds a child's schoolwork, so privacy is built in from the start:
 
 - `sources/` holds the copyrighted workbooks and `inbox/` holds the teacher's files, which contain personal data. Both are **git-ignored** and never copied into `content/`, `src/` or any published file.
 - Generated content never includes the student's or classmates' names.
-- The deployed site will sit behind Cloudflare Access, with an allow-list of family emails.
+- Access protection for the deployed site is still to be decided (see [docs/PLAN.md §3](docs/PLAN.md#3-privacy-and-copyright)).
 
 ---
 

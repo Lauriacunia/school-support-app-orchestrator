@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Fichas de Trabalho Extra - Matemática - 21 a 25 set.</title>
+<style>
+  @page { size: A4; margin: 15mm 15mm; }
+  * { box-sizing: border-box; }
+  html, body { background: #fff; color: #000; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 14pt; line-height: 1.45; margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 1mm; }
+  .sub { margin: 0 0 4mm; font-size: 12.5pt; }
+  .id { display: flex; gap: 8mm; margin-bottom: 5mm; }
+  .id span { flex: 1; border-bottom: 1.5px solid #000; padding-bottom: 1mm; }
+  h2.section { font-size: 17pt; margin: 7mm 0 3mm; border-bottom: 2.5px solid #000; padding-bottom: 1mm;
+               break-after: avoid; page-break-after: avoid; }
+  .estuda { border: 2.5px solid #000; border-radius: 5mm; padding: 3mm 5mm 3mm; margin: 0 0 5mm;
+            break-inside: avoid; page-break-inside: avoid; }
+  .tag { display: inline-block; border: 2px solid #000; border-radius: 3mm; padding: 0.5mm 3mm;
+         font-weight: bold; font-size: 14pt; letter-spacing: 0.5px; margin-bottom: 2mm; }
+  .estuda p { margin: 1.5mm 0; }
+  .estuda ul { margin: 1mm 0; padding-left: 6mm; }
+  .keep { break-inside: avoid; page-break-inside: avoid; }
+  .tag, .ex > .q { break-after: avoid; page-break-after: avoid; }
+  .ex { break-inside: avoid; page-break-inside: avoid; margin: 0 0 8mm; }
+  .ex > .q { margin: 0 0 3mm; }
+  .num { display: inline-block; min-width: 8mm; height: 8mm; line-height: 7mm; text-align: center;
+         border: 2px solid #000; border-radius: 50%; font-weight: bold; margin-right: 2mm; }
+  .line { border-bottom: 1.5px solid #000; height: 11mm; }
+  .line.label { display: flex; align-items: flex-end; padding-bottom: 1mm; }
+  .calc { border: 1.5px solid #000; border-radius: 2mm; height: 52mm; padding: 2mm 3mm; font-weight: bold; }
+  .calc.small { height: 40mm; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 6mm; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; align-items: end; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1.5px solid #000; padding: 2mm; text-align: center; vertical-align: middle; }
+  td.left, th.left { text-align: left; }
+  .tall td { height: 14mm; }
+  .vf { display: flex; align-items: center; gap: 3mm; margin: 3mm 0; }
+  .sq { display: inline-block; width: 9mm; height: 9mm; border: 1.5px solid #000; flex: none; }
+  .fill { display: inline-block; min-width: 22mm; border-bottom: 1.5px solid #000; height: 9mm; vertical-align: bottom; }
+  .ops { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 10mm; font-size: 16pt; margin: 2mm 0; }
+  .center { text-align: center; }
+  .bank { border: 1.5px dashed #000; padding: 2mm 4mm; margin: 0 0 3mm; display: inline-block; }
+  svg { display: block; }
+  .fig { text-align: center; }
+  .fig svg { margin: 0 auto; }
+  .end { border: 2px solid #000; border-radius: 4mm; padding: 3mm 5mm; text-align: center; font-weight: bold; break-inside: avoid; }
+  /* Answer key */
+  .answers { break-before: page; page-break-before: always; font-size: 13pt; }
+  .answers h1 { margin-bottom: 4mm; }
+  .answers h2 { break-after: avoid; page-break-after: avoid; font-size: 14.5pt; margin: 4mm 0 1.5mm; border-bottom: 1.5px solid #000; }
+  .answers p, .answers li { margin: 1mm 0; }
+  .answers ul { padding-left: 6mm; margin: 1mm 0; }
+  .work { font-family: "Courier New", monospace; }
+</style>
+</head>
+<body>
+
+<h1>Fichas de Trabalho Extra — Matemática</h1>
+<p class="sub">3.º ano · Semana de 21 a 25 de setembro · Sólidos geométricos, perímetro e área, revisões</p>
+<div class="id"><span>Nome:</span><span>Data:</span></div>
+
+<!-- ===================== SÓLIDOS ===================== -->
+<div class="keep">
+<h2 class="section">Sólidos geométricos</h2>
+
+<div class="estuda">
+  <div class="tag">ESTUDA!</div>
+  <p>Os <strong>poliedros</strong> são sólidos que só têm faces planas (polígonos).</p>
+  <ul>
+    <li><strong>Prismas:</strong> têm <strong>2 bases</strong> iguais e paralelas; as faces laterais são <strong>retângulos</strong>.</li>
+    <li><strong>Pirâmides:</strong> têm <strong>1 base</strong>; as faces laterais são <strong>triângulos</strong> que se juntam num vértice.</li>
+  </ul>
+  <p>O nome vem da base: base com 3 lados → <em>triangular</em>; 4 lados → <em>quadrangular</em>; 5 lados → <em>pentagonal</em>; 6 lados → <em>hexagonal</em>.</p>
+  <p>O <strong>cilindro</strong>, o <strong>cone</strong> e a <strong>esfera</strong> têm superfícies curvas (rolam!): <strong>não são poliedros</strong>.</p>
+  <p><strong>Face</strong> = cada superfície plana · <strong>Aresta</strong> = linha onde se juntam duas faces · <strong>Vértice</strong> = ponto onde se juntam arestas.</p>
+</div>
+</div>
+
+<div class="ex">
+  <div class="tag">PRATICA!</div>
+  <p class="q"><span class="num">1</span><strong>Escreve</strong> o nome do sólido geométrico com que cada objeto se parece. Depois, <strong>escreve</strong> se é poliedro (Sim ou Não).</p>
+  <div class="bank">Usa cada palavra uma vez: &nbsp; cubo · cilindro · esfera · cone · prisma quadrangular</div>
+  <table class="tall">
+    <tr><th class="left">Objeto</th><th>Sólido geométrico</th><th>É poliedro?</th></tr>
+    <tr><td class="left">a) Um dado</td><td></td><td></td></tr>
+    <tr><td class="left">b) Uma lata de sumo</td><td></td><td></td></tr>
+    <tr><td class="left">c) Um berlinde</td><td></td><td></td></tr>
+    <tr><td class="left">d) Um chapéu de aniversário em bico</td><td></td><td></td></tr>
+    <tr><td class="left">e) Uma caixa de sapatos</td><td></td><td></td></tr>
+  </table>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="num">2</span><strong>Observa</strong> os sólidos e <strong>completa</strong> a tabela. As linhas tracejadas são as arestas escondidas.</p>
+  <table class="tall">
+    <tr>
+      <th class="left" style="width:24%">Sólido</th>
+      <td><!-- triangular prism -->
+        <svg width="110" height="125" viewBox="0 0 130 150" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round">
+          <path d="M20 35 L100 35 L70 12 Z"/>
+          <path d="M20 35 L20 130 L100 130 L100 35"/>
+          <path d="M20 130 L70 107 L100 130 M70 12 L70 107" stroke-dasharray="5 4"/>
+        </svg>
+      </td>
+      <td><!-- cube -->
+        <svg width="110" height="125" viewBox="0 0 130 140" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round">
+          <path d="M20 45 L90 45 L90 115 L20 115 Z"/>
+          <path d="M20 45 L45 22 L115 22 L90 45 M115 22 L115 92 L90 115"/>
+          <path d="M45 22 L45 92 L115 92 M45 92 L20 115" stroke-dasharray="5 4"/>
+        </svg>
+      </td>
+      <td><!-- pentagonal pyramid -->
+        <svg width="110" height="125" viewBox="0 0 130 150" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round">
+          <path d="M65 12 L18 118 L55 138 L108 124 Z M65 12 L55 138"/>
+          <path d="M108 124 L95 100 L35 98 L18 118 M65 12 L95 100 M65 12 L35 98" stroke-dasharray="5 4"/>
+        </svg>
+      </td>
+      <td><!-- hexagonal pyramid -->
+        <svg width="110" height="125" viewBox="0 0 130 145" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round">
+          <path d="M65 10 L15 112 L42 132 L90 132 L115 112 Z M65 10 L42 132 M65 10 L90 132"/>
+          <path d="M115 112 L90 97 L42 97 L15 112 M65 10 L90 97 M65 10 L42 97" stroke-dasharray="5 4"/>
+        </svg>
+      </td>
+    </tr>
+    <tr><th class="left">Nome</th><td></td><td></td><td></td><td></td></tr>
+    <tr><th class="left">Número de faces</th><td></td><td></td><td></td><td></td></tr>
+    <tr><th class="left">Número de arestas</th><td></td><td></td><td></td><td></td></tr>
+    <tr><th class="left">Número de vértices</th><td></td><td></td><td></td><td></td></tr>
+  </table>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="num">3</span><strong>Escreve V</strong> nas frases verdadeiras e <strong>F</strong> nas frases falsas.</p>
+  <div class="vf"><span class="sq"></span>a) A pirâmide quadrangular tem 5 faces.</div>
+  <div class="vf"><span class="sq"></span>b) O cilindro é um poliedro.</div>
+  <div class="vf"><span class="sq"></span>c) As faces laterais de um prisma são retângulos.</div>
+  <div class="vf"><span class="sq"></span>d) O cone tem uma base em forma de círculo.</div>
+  <div class="vf"><span class="sq"></span>e) O cubo tem 6 arestas.</div>
+  <div class="vf"><span class="sq"></span>f) A esfera não tem vértices nem arestas.</div>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="num">4</span><strong>Adivinha</strong> quem sou!</p>
+  <p>a) Tenho 2 bases em forma de triângulo e 3 faces laterais retangulares.</p>
+  <div class="line label">Sou</div>
+  <p>b) Tenho 1 base quadrada e 4 faces laterais triangulares.</p>
+  <div class="line label">Sou</div>
+  <p>c) Não tenho faces planas, nem arestas, nem vértices. Rolo para todos os lados.</p>
+  <div class="line label">Sou</div>
+</div>
+
+<!-- ===================== PERÍMETRO E ÁREA ===================== -->
+<div class="keep">
+<h2 class="section">Perímetro e área</h2>
+
+<div class="estuda">
+  <div class="tag">ESTUDA!</div>
+  <p>O <strong>perímetro</strong> de uma figura é a medida do comprimento do seu <strong>contorno</strong>.
+     Para o calcular, <strong>somamos as medidas de todos os lados</strong>.</p>
+  <p>Exemplo: um retângulo com 5 cm de comprimento e 3 cm de largura tem de perímetro
+     <span class="work">5 + 3 + 5 + 3 = 16 cm</span>.</p>
+  <p>A <strong>área</strong> é a medida da <strong>superfície</strong> ocupada pela figura. Numa quadrícula, contamos os quadrados que a figura ocupa.</p>
+  <p>Atenção! Duas figuras com a mesma área podem ter perímetros diferentes.</p>
+</div>
+</div>
+
+<div class="ex">
+  <div class="tag">PRATICA!</div>
+  <p class="q"><span class="num">5</span><strong>Calcula</strong> o perímetro de cada figura. <strong>Mostra</strong> como pensaste.</p>
+  <div class="grid3">
+    <div class="fig">
+      <svg width="215" height="140" viewBox="0 0 215 140" fill="none" stroke="#000" stroke-width="2.5">
+        <rect x="20" y="30" width="140" height="80"/>
+        <text x="90" y="22" text-anchor="middle" font-size="15" font-family="Arial" fill="#000" stroke="none">7 cm</text>
+        <text x="165" y="75" font-size="15" font-family="Arial" fill="#000" stroke="none">4 cm</text>
+      </svg>
+      <p>a) Retângulo</p>
+    </div>
+    <div class="fig">
+      <svg width="160" height="140" viewBox="0 0 160 140" fill="none" stroke="#000" stroke-width="2.5">
+        <rect x="25" y="25" width="100" height="100"/>
+        <text x="75" y="18" text-anchor="middle" font-size="15" font-family="Arial" fill="#000" stroke="none">6 cm</text>
+      </svg>
+      <p>b) Quadrado</p>
+    </div>
+    <div class="fig">
+      <svg width="200" height="140" viewBox="0 0 200 140" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M20 115 L180 115 L86 40 Z"/>
+        <text x="100" y="135" text-anchor="middle" font-size="15" font-family="Arial" fill="#000" stroke="none">8 cm</text>
+        <text x="8" y="75" font-size="15" font-family="Arial" fill="#000" stroke="none">5 cm</text>
+        <text x="140" y="70" font-size="15" font-family="Arial" fill="#000" stroke="none">6 cm</text>
+      </svg>
+      <p>c) Triângulo</p>
+    </div>
+  </div>
+  <div class="line label">a)</div>
+  <div class="line label">b)</div>
+  <div class="line label">c)</div>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="num">6</span><strong>Observa</strong> as figuras A, B e C. O lado de cada quadrícula é a unidade de comprimento e cada quadrícula é a unidade de área. <strong>Completa</strong>.</p>
+  <div class="fig">
+    <svg width="540" height="210" viewBox="0 0 540 210">
+      <defs>
+        <pattern id="g6" width="30" height="30" patternUnits="userSpaceOnUse" x="15" y="15">
+          <path d="M30 0 L0 0 L0 30" fill="none" stroke="#000" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect x="15" y="15" width="510" height="180" fill="url(#g6)" stroke="#000" stroke-width="0.5"/>
+      <g fill="none" stroke="#000" stroke-width="3.5" stroke-linejoin="miter">
+        <rect x="45" y="75" width="120" height="90"/>
+        <path d="M195 165 L315 165 L315 105 L255 105 L255 45 L195 45 Z"/>
+        <rect x="345" y="105" width="150" height="60"/>
+      </g>
+      <g font-family="Arial" font-size="18" font-weight="bold" fill="#000" text-anchor="middle">
+        <text x="105" y="188">A</text>
+        <text x="255" y="188">B</text>
+        <text x="420" y="188">C</text>
+      </g>
+    </svg>
+  </div>
+  <table class="tall" style="margin-top:3mm">
+    <tr><th></th><th>Figura A</th><th>Figura B</th><th>Figura C</th></tr>
+    <tr><th class="left">Perímetro</th><td></td><td></td><td></td></tr>
+    <tr><th class="left">Área</th><td></td><td></td><td></td></tr>
+  </table>
+  <p>6.1. As figuras <span class="fill"></span> e <span class="fill"></span> são equivalentes (têm a mesma área).</p>
+  <p>6.2. As figuras <span class="fill"></span> e <span class="fill"></span> têm o mesmo perímetro.</p>
+</div>
+
+<div class="keep">
+<div class="ex">
+  <p class="q"><span class="num">7</span><strong>Resolve</strong> os problemas.</p>
+  <p>a) A mãe quer colar uma fita à volta de um quadro retangular com 30 cm de comprimento e 20 cm de largura. Quantos centímetros de fita vai usar?</p>
+  <div class="calc small">Cálculos:</div>
+  <div class="line label">R.:</div>
+</div>
+
+<div class="ex">
+  <p>b) O canteiro do avô é um quadrado com 9 metros de lado. Ele quer pôr uma rede à volta do canteiro. Quantos metros de rede precisa?</p>
+  <div class="calc small">Cálculos:</div>
+  <div class="line label">R.:</div>
+</div>
+
+<div class="ex">
+  <p>c) Um quadrado tem 20 cm de perímetro. Quanto mede cada lado?</p>
+  <div class="calc small">Cálculos:</div>
+  <div class="line label">R.:</div>
+</div>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="num">8</span><strong>Desenha</strong>, na quadrícula, um retângulo com 6 quadrículas de comprimento e 2 quadrículas de largura. Depois, <strong>calcula</strong> o seu perímetro e a sua área.</p>
+  <div class="fig">
+    <svg width="450" height="210" viewBox="0 0 450 210">
+      <defs>
+        <pattern id="g8" width="30" height="30" patternUnits="userSpaceOnUse" x="15" y="15">
+          <path d="M30 0 L0 0 L0 30" fill="none" stroke="#000" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect x="15" y="15" width="420" height="180" fill="url(#g8)" stroke="#000" stroke-width="0.5"/>
+    </svg>
+  </div>
+  <div class="line label">Perímetro:</div>
+  <div class="line label">Área:</div>
+</div>
+
+<!-- ===================== REVISÕES ===================== -->
+<div class="keep">
+<h2 class="section">Revisões: tabuadas, operações e frações</h2>
+
+<div class="estuda">
+  <div class="tag">ESTUDA!</div>
+  <p>A <strong>multiplicação</strong> e a <strong>divisão</strong> são operações inversas:
+     <span class="work">6 × 7 = 42</span>, logo <span class="work">42 : 7 = 6</span> e <span class="work">42 : 6 = 7</span>.</p>
+  <p>Uma divisão é <strong>exata</strong> quando o resto é zero (não sobra nada).</p>
+  <p>Nos algoritmos, alinha as unidades por baixo das unidades, as dezenas por baixo das dezenas e as centenas por baixo das centenas.</p>
+  <p>Numa <strong>fração</strong>, o <strong>denominador</strong> (em baixo) diz em quantas partes iguais se dividiu a unidade
+     e o <strong>numerador</strong> (em cima) diz quantas partes se consideram. Exemplo: <span class="work">3/4</span> → dividimos em 4 partes iguais e tomamos 3.</p>
+</div>
+</div>
+
+<div class="ex">
+  <div class="tag">PRATICA!</div>
+  <p class="q"><span class="num">9</span><strong>Completa</strong>. Estuda as tabuadas!</p>
+  <div class="ops">
+    <div>a) 7 × 8 = <span class="fill"></span></div>
+    <div>b) 6 × 9 = <span class="fill"></span></div>
+    <div>c) 8 × <span class="fill"></span> = 32</div>
+    <div>d) <span class="fill"></span> × 7 = 63</div>
+    <div>e) 4 × <span class="fill"></span> = 28</div>
+    <div>f) <span class="fill"></span> × 6 = 36</div>
+  </div>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="num">10</span><strong>Calcula</strong>, usando o algoritmo (as contas em pé).</p>
+  <div class="grid2">
+    <div class="calc">a) 347 + 285</div>
+    <div class="calc">b) 603 − 278</div>
+    <div class="calc">c) 124 × 3</div>
+    <div class="calc">d) 216 × 4</div>
+  </div>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="num">11</span><strong>Calcula</strong> as divisões exatas. Lembra-te da tabuada!</p>
+  <div class="ops">
+    <div>a) 48 : 6 = <span class="fill"></span></div>
+    <div>b) 63 : 7 = <span class="fill"></span></div>
+    <div>c) 72 : 8 = <span class="fill"></span></div>
+    <div>d) 35 : 5 = <span class="fill"></span></div>
+  </div>
+  <p>e) A professora tem 56 lápis para distribuir igualmente por 8 mesas. Quantos lápis ficam em cada mesa? Sobra algum lápis?</p>
+  <div class="calc small">Cálculos:</div>
+  <div class="line label">R.:</div>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="num">12</span><strong>Frações.</strong> As partes marcadas com X já foram comidas.</p>
+  <div class="grid2" style="align-items:end">
+    <div class="fig">
+      <svg width="250" height="70" viewBox="0 0 250 70" fill="none" stroke="#000" stroke-width="2">
+        <rect x="5" y="5" width="240" height="60"/>
+        <path d="M65 5 V65 M125 5 V65 M185 5 V65"/>
+        <path d="M15 15 L55 55 M55 15 L15 55" stroke-width="2.5"/>
+      </svg>
+      <p>a) Que fração da barra de cereais foi comida? <span class="fill"></span></p>
+    </div>
+    <div class="fig">
+      <svg width="260" height="110" viewBox="0 0 260 110" fill="none" stroke="#000" stroke-width="2">
+        <rect x="5" y="5" width="250" height="100"/>
+        <path d="M55 5 V105 M105 5 V105 M155 5 V105 M205 5 V105 M5 55 H255"/>
+        <g stroke-width="2.5">
+          <path d="M15 15 L45 45 M45 15 L15 45"/>
+          <path d="M65 15 L95 45 M95 15 L65 45"/>
+          <path d="M115 15 L145 45 M145 15 L115 45"/>
+          <path d="M165 15 L195 45 M195 15 L165 45"/>
+          <path d="M215 15 L245 45 M245 15 L215 45"/>
+          <path d="M15 65 L45 95 M45 65 L15 95"/>
+          <path d="M65 65 L95 95 M95 65 L65 95"/>
+        </g>
+      </svg>
+      <p>b) Que fração da tablete de chocolate foi comida? <span class="fill"></span></p>
+    </div>
+  </div>
+  <p style="margin-top:4mm">c) <strong>Pinta</strong> 2/3 do retângulo.</p>
+  <div class="fig">
+    <svg width="300" height="70" viewBox="0 0 300 70" fill="none" stroke="#000" stroke-width="2">
+      <rect x="5" y="5" width="285" height="60"/>
+      <path d="M100 5 V65 M195 5 V65"/>
+    </svg>
+  </div>
+  <p>d) O irmão tinha 12 berlindes e deu 1/4 deles a um amigo. Quantos berlindes deu?</p>
+  <div class="calc small">Cálculos:</div>
+  <div class="line label">R.:</div>
+</div>
+
+<div class="end">Muito bem! Chegaste ao fim. Agora confirma as tuas respostas com um adulto.</div>
+
+<!-- ===================== SOLUÇÕES ===================== -->
+<section class="answers">
+  <h1>Soluções</h1>
+
+  <h2>1. Objetos e sólidos</h2>
+  <p>a) dado → cubo, Sim · b) lata de sumo → cilindro, Não · c) berlinde → esfera, Não ·
+     d) chapéu em bico → cone, Não · e) caixa de sapatos → prisma quadrangular (também se chama paralelepípedo), Sim.</p>
+
+  <h2>2. Tabela dos sólidos</h2>
+  <table>
+    <tr><th class="left">Nome</th><td>Prisma triangular</td><td>Cubo</td><td>Pirâmide pentagonal</td><td>Pirâmide hexagonal</td></tr>
+    <tr><th class="left">Faces</th><td>5 <span class="work">(2 + 3)</span></td><td>6</td><td>6 <span class="work">(1 + 5)</span></td><td>7 <span class="work">(1 + 6)</span></td></tr>
+    <tr><th class="left">Arestas</th><td>9</td><td>12</td><td>10</td><td>12</td></tr>
+    <tr><th class="left">Vértices</th><td>6</td><td>8</td><td>6</td><td>7</td></tr>
+  </table>
+  <p>O cubo também pode ser chamado prisma quadrangular (com todas as faces quadradas).</p>
+
+  <h2>3. Verdadeiro ou falso</h2>
+  <p>a) V (1 base + 4 faces laterais) · b) F (tem superfície curva) · c) V · d) V · e) F (tem 12 arestas) · f) V</p>
+
+  <h2>4. Adivinhas</h2>
+  <p>a) prisma triangular · b) pirâmide quadrangular · c) esfera</p>
+
+  <h2>5. Perímetros</h2>
+  <p>a) <span class="work">7 + 4 + 7 + 4 = 22 cm</span> · b) <span class="work">6 + 6 + 6 + 6 = 24 cm</span> (ou 4 × 6 = 24) · c) <span class="work">5 + 6 + 8 = 19 cm</span></p>
+
+  <h2>6. Figuras na quadrícula</h2>
+  <p>A: perímetro 14, área 12 · B: perímetro 16, área 12 · C: perímetro 14, área 10 (unidades: lado e quadrícula).</p>
+  <p>6.1. A e B são equivalentes. · 6.2. A e C têm o mesmo perímetro.</p>
+
+  <h2>7. Problemas</h2>
+  <p>a) <span class="work">30 + 20 + 30 + 20 = 100</span> → R.: Vai usar 100 cm de fita (1 metro).</p>
+  <p>b) <span class="work">9 + 9 + 9 + 9 = 36</span> (ou 4 × 9 = 36) → R.: Precisa de 36 metros de rede.</p>
+  <p>c) O quadrado tem 4 lados iguais: <span class="work">20 : 4 = 5</span> → R.: Cada lado mede 5 cm.</p>
+
+  <h2>8. Retângulo 6 × 2</h2>
+  <p>Perímetro: <span class="work">6 + 2 + 6 + 2 = 16</span> (lados de quadrícula) · Área: <span class="work">6 × 2 = 12</span> quadrículas. O retângulo pode estar em qualquer sítio da quadrícula, deitado ou em pé.</p>
+
+  <h2>9. Tabuadas</h2>
+  <p>a) 56 · b) 54 · c) 4 · d) 9 · e) 7 · f) 6</p>
+
+  <h2>10. Algoritmos</h2>
+  <p>a) 632 · b) 325 · c) 372 · d) 864</p>
+
+  <h2>11. Divisões exatas</h2>
+  <p>a) 8 · b) 9 · c) 9 · d) 7 · e) <span class="work">56 : 8 = 7</span> → R.: Ficam 7 lápis em cada mesa e não sobra nenhum (é uma divisão exata).</p>
+
+  <h2>12. Frações</h2>
+  <p>a) 1/4 (um quarto) · b) 7/10 (sete décimos) · c) pintar 2 das 3 partes (quaisquer duas) ·
+     d) <span class="work">12 : 4 = 3</span> → R.: Deu 3 berlindes.</p>
+</section>
+
+</body>
+</html>

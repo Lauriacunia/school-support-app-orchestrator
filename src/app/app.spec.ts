@@ -15,7 +15,7 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelector('header h1')?.textContent).toContain('Os Meus Trabalhos de Casa');
+    expect(el.querySelector('header a')?.textContent).toContain('Os Meus Trabalhos de Casa');
     expect(el.querySelector('main')).toBeTruthy();
   });
 });

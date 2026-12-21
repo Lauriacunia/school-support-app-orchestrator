@@ -1,0 +1,72 @@
+{
+  "title": "Detetive dos sólidos",
+  "questions": [
+    {
+      "type": "multiple-choice",
+      "prompt": "Quantas faces tem um cubo?",
+      "options": ["4", "6", "8", "12"],
+      "answer": 1,
+      "explanation": "O cubo tem 6 faces quadradas, como um dado."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Quantas arestas tem uma pirâmide quadrangular?",
+      "options": ["4", "5", "8", "12"],
+      "answer": 2,
+      "explanation": "4 arestas na base mais 4 arestas que sobem até ao vértice de cima: 4 + 4 = 8."
+    },
+    {
+      "type": "true-false",
+      "prompt": "O cilindro é um poliedro.",
+      "answer": false,
+      "explanation": "O cilindro tem uma superfície curva e rola, por isso não é um poliedro."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Qual destes sólidos NÃO é um poliedro?",
+      "options": ["Cubo", "Pirâmide triangular", "Cone", "Prisma hexagonal"],
+      "answer": 2,
+      "explanation": "O cone tem uma superfície curva; os outros só têm faces planas."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Um chapéu de aniversário em bico parece-se com que sólido?",
+      "options": ["Pirâmide quadrangular", "Cone", "Cilindro", "Esfera"],
+      "answer": 1,
+      "explanation": "O chapéu tem uma base redonda e termina em bico: é um cone."
+    },
+    {
+      "type": "true-false",
+      "prompt": "As faces laterais de uma pirâmide são triângulos.",
+      "answer": true,
+      "explanation": "Numa pirâmide, as faces laterais são triângulos que se juntam num vértice."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Quantos vértices tem um prisma triangular?",
+      "options": ["3", "5", "6", "9"],
+      "answer": 2,
+      "explanation": "3 vértices na base de cima mais 3 na base de baixo: 3 + 3 = 6."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Um prisma tem duas bases que são pentágonos. Como se chama?",
+      "options": ["Pirâmide pentagonal", "Prisma pentagonal", "Prisma hexagonal", "Prisma quadrangular"],
+      "answer": 1,
+      "explanation": "Tem 2 bases, por isso é um prisma; as bases têm 5 lados, por isso é pentagonal."
+    },
+    {
+      "type": "true-false",
+      "prompt": "A esfera tem um vértice.",
+      "answer": false,
+      "explanation": "A esfera não tem vértices nem arestas: é toda curva, como uma bola."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Quantas faces tem uma pirâmide hexagonal?",
+      "options": ["6", "7", "8", "12"],
+      "answer": 1,
+      "explanation": "1 base hexagonal mais 6 faces laterais triangulares: 1 + 6 = 7."
+    }
+  ]
+}

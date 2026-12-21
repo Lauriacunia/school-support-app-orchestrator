@@ -1,0 +1,73 @@
+{
+  "title": "Adjetivos e nomes",
+  "questions": [
+    {
+      "type": "multiple-choice",
+      "prompt": "Qual é o adjetivo na frase «O cão pequeno ladra muito»?",
+      "options": ["cão", "pequeno", "ladra", "muito"],
+      "answer": 1,
+      "explanation": "«Pequeno» diz como é o cão: é um adjetivo qualificativo."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Completa: «As flores do jardim estão ___.»",
+      "options": ["bonito", "bonita", "bonitos", "bonitas"],
+      "answer": 3,
+      "explanation": "«Flores» é feminino e plural, por isso o adjetivo é «bonitas»."
+    },
+    {
+      "type": "true-false",
+      "prompt": "Os adjetivos concordam em género e em número com o nome a que se referem.",
+      "answer": true,
+      "explanation": "Certo! Ex.: menino alto, menina alta, meninos altos, meninas altas."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Qual é o feminino de «o menino simpático»?",
+      "options": ["a menina simpático", "a menina simpática", "as meninas simpáticas", "o menina simpática"],
+      "answer": 1,
+      "explanation": "No feminino singular muda o nome e o adjetivo: a menina simpática."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Quantos adjetivos há na frase «Comi uma sopa quente e saborosa»?",
+      "options": ["1", "2", "3", "4"],
+      "answer": 1,
+      "explanation": "São dois: «quente» e «saborosa». «Sopa» é um nome."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Qual é o antónimo de «alegre»?",
+      "options": ["contente", "feliz", "triste", "divertido"],
+      "answer": 2,
+      "explanation": "Antónimo é a palavra de sentido contrário: alegre — triste."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Qual é o sinónimo de «enorme»?",
+      "options": ["pequeno", "gigante", "baixo", "estreito"],
+      "answer": 1,
+      "explanation": "Sinónimo é a palavra de sentido semelhante: enorme — gigante."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Qual destas palavras é um nome próprio?",
+      "options": ["rio", "cidade", "Mondego", "escola"],
+      "answer": 2,
+      "explanation": "«Mondego» é o nome de um rio em particular e escreve-se com maiúscula."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "A palavra «rebanho» é um nome…",
+      "options": ["próprio", "comum coletivo", "adjetivo", "verbo"],
+      "answer": 1,
+      "explanation": "«Rebanho» é um conjunto de ovelhas: é um nome comum coletivo."
+    },
+    {
+      "type": "true-false",
+      "prompt": "Os nomes próprios escrevem-se com letra inicial minúscula.",
+      "answer": false,
+      "explanation": "Os nomes próprios escrevem-se sempre com letra inicial maiúscula: Lisboa, Tejo, Ana."
+    }
+  ]
+}
