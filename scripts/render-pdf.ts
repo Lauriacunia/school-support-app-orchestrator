@@ -11,6 +11,7 @@
 //   is blocked and makes the render fail. A file: request is allowed only when its real path
 //   (symlinks resolved, percent-encoding decoded) is inside the folder of the HTML being
 //   rendered, so a week cannot pull in sources/, inbox/ or any other file outside it.
+// - A short disclaimer (pdf-disclaimer.ts) is appended to the end of every PDF at render time.
 // - Reproducibility: the PDF title is the week.json label and the creation/modification
 //   dates are overwritten with a fixed value. Chromium may still embed a random
 //   document /ID, so byte-identical output is not guaranteed.
@@ -20,6 +21,7 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'nod
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { Week } from '../src/app/content/models.ts';
 import { argValue } from './cli-args.ts';
+import { appendDisclaimer, checkDisclaimerVisible, PDF_DISCLAIMER, PDF_DISCLAIMER_ATTR } from './pdf-disclaimer.ts';
 
 export interface RenderJob {
   weekId: string;
@@ -158,7 +160,15 @@ export async function renderHtmlToPdf(
     await page.evaluate((t) => {
       document.title = t;
     }, title);
+    // Check and print under print media, as the PDF will be.
+    await page.emulateMedia({ media: 'print' });
+    // The disclaimer goes in the loaded page (the source HTML is untouched), so the request
+    // blocking above keeps applying and no new resources are involved.
+    const injected = await page.evaluate(appendDisclaimer, { disclaimer: PDF_DISCLAIMER, attr: PDF_DISCLAIMER_ATTR });
     if (blocked.length > 0) fail();
+    if (!injected) throw new Error(`${htmlPath}: the disclaimer is not in the page, refusing to render a PDF without it`);
+    const hidden = await page.evaluate(checkDisclaimerVisible, PDF_DISCLAIMER_ATTR);
+    if (hidden) throw new Error(`${htmlPath}: the disclaimer is not visible (${hidden}), refusing to render a PDF without it`);
     // Print emulation can trigger extra requests (@media print), so check again afterwards.
     const pdf = await page.pdf({
       format: 'A4',

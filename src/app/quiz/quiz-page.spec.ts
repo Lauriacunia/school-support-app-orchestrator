@@ -1,7 +1,7 @@
 import { HttpErrorResponse, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { throwError } from 'rxjs';
 import { contentInterceptor, testQuiz } from '../../testing/content-fixtures';
 import { QUIZ_NOW, QUIZ_RANDOM } from './quiz-game';
@@ -246,9 +246,8 @@ describe('QuizPage', () => {
           await click(fixture, byText(el, 'Seguinte'));
         }
         expect(q(el, 'h1')!.textContent).toBeTruthy();
-        const link = Array.from(el.querySelectorAll<HTMLAnchorElement>('a')).find((a) =>
-          a.textContent!.includes('Voltar à semana'),
-        )!;
+        // The results link (not the top back link, which is never guarded).
+        const link = el.querySelector<HTMLAnchorElement>('a[data-tap-guard]')!;
         const quickLink = new MouseEvent('click', { bubbles: true, cancelable: true });
         now += 100;
         link.dispatchEvent(quickLink);
@@ -257,6 +256,48 @@ describe('QuizPage', () => {
         expect(el.textContent).toContain('Acertaste em');
         await click(fixture, byText(el, 'Jogar outra vez'));
         expect(el.textContent).toContain('Pergunta 1 de 3');
+      });
+
+      it('never guards the top back link or the read-aloud button right after a screen change', async () => {
+        const synth = stubSpeech();
+        const { fixture, el } = await render(WEEK, 'jogo');
+        TestBed.inject(Router).resetConfig([{ path: '**', children: [] }]); // let the back link navigate
+        await click(fixture, byText(el, 'Começar'));
+        // A click that is stopped by the guard never reaches the document in the bubbling phase.
+        const reached: Element[] = [];
+        const onClick = (e: Event) => reached.push(e.target as Element);
+        document.addEventListener('click', onClick);
+        try {
+          const back = el.querySelector<HTMLAnchorElement>('a.back-link')!;
+          const speak = el.querySelector<HTMLElement>('[aria-label="Ouvir a pergunta"]')!;
+          now += 100; // still inside the guard window
+          speak.click();
+          expect(synth.speak).toHaveBeenCalledTimes(1);
+          const ev = new MouseEvent('click', { bubbles: true, cancelable: true });
+          back.dispatchEvent(ev);
+          expect(reached).toContain(speak);
+          expect(reached).toContain(back);
+          // ...while a tile in the same window is still ignored.
+          const tileEl = el.querySelector<HTMLElement>('.tile')!;
+          tileEl.click();
+          expect(reached).not.toContain(tileEl);
+
+          await click(fixture, tileEl);
+          now += 100;
+          speak.click();
+          expect(synth.speak).toHaveBeenCalledTimes(2);
+        } finally {
+          document.removeEventListener('click', onClick);
+        }
+      });
+
+      it('does not guard the back link on the question screen by key repeat either', async () => {
+        const { fixture, el } = await render(WEEK, 'jogo');
+        await click(fixture, byText(el, 'Começar'));
+        const back = el.querySelector<HTMLAnchorElement>('a.back-link')!;
+        const repeat = new KeyboardEvent('keydown', { key: 'Enter', repeat: true, bubbles: true, cancelable: true });
+        back.dispatchEvent(repeat);
+        expect(repeat.defaultPrevented).toBe(false);
       });
 
       it('ignores key-repeat activations but not a normal key press', async () => {

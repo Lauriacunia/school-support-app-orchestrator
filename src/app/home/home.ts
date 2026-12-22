@@ -51,7 +51,7 @@ import { subjectColor, subjectIcon } from '../content/subject-style';
         }
       </ul>
 
-      <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         @for (week of visibleWeeks(); track week.id) {
           @let subject = subjectById().get(week.subject);
           <li>

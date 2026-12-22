@@ -103,8 +103,8 @@ const CONFETTI = Array.from({ length: 18 }, (_, i) => ({
           </dl>
           <p class="font-hand relative mt-6 text-3xl">{{ message().text }}</p>
           <div class="relative mt-8 flex flex-wrap justify-center gap-4">
-            <button type="button" class="btn-primary" (click)="again()">Jogar outra vez</button>
-            <a [routerLink]="['/semanas', weekId()]" class="btn-primary bg-paper!">Voltar à semana</a>
+            <button type="button" class="btn-primary" data-tap-guard (click)="again()">Jogar outra vez</button>
+            <a [routerLink]="['/semanas', weekId()]" class="btn-primary bg-paper!" data-tap-guard>Voltar à semana</a>
           </div>
         </section>
       }
@@ -145,6 +145,7 @@ const CONFETTI = Array.from({ length: 18 }, (_, i) => ({
               [class.is-correct]="r && $index === q.correctIndex"
               [class.is-wrong]="r && $index === r.chosenIndex && !r.correct"
               [class.is-dim]="r && $index !== q.correctIndex && $index !== r.chosenIndex"
+              data-tap-guard
               [disabled]="!!r"
               (click)="choose($index)"
             >
@@ -186,7 +187,7 @@ const CONFETTI = Array.from({ length: 18 }, (_, i) => ({
                 <span class="text-base font-semibold">({{ bonus }})</span>
               }
             </p>
-            <button #next type="button" class="btn-primary mt-5 scroll-mb-6" (click)="goNext()">
+            <button #next type="button" class="btn-primary mt-5 scroll-mb-6" data-tap-guard (click)="goNext()">
               Seguinte <span aria-hidden="true">→</span>
             </button>
           </section>
@@ -410,15 +411,23 @@ export class QuizGame implements OnDestroy {
   private readonly nextEl = viewChild<ElementRef<HTMLElement>>('next');
   private readonly resultsEl = viewChild<ElementRef<HTMLElement>>('results');
 
-  /** Ignores taps right after a screen change, and key-repeat activations while a key is held. */
+  /** True for the answer tiles and the Seguinte / results actions (marked data-tap-guard). */
+  private static isGuarded(event: Event): boolean {
+    return event.target instanceof Element && event.target.closest('[data-tap-guard]') !== null;
+  }
+
+  /**
+   * Ignores taps on guarded controls right after a screen change, and key-repeat activations
+   * while a key is held. The top back link and the read-aloud button are never guarded.
+   */
   private readonly guardClick = (event: Event) => {
-    if (this.now() < this.lockUntil) {
+    if (QuizGame.isGuarded(event) && this.now() < this.lockUntil) {
       event.stopPropagation();
       event.preventDefault();
     }
   };
   private readonly guardKey = (event: KeyboardEvent) => {
-    if (event.repeat && (event.key === 'Enter' || event.key === ' ')) {
+    if (QuizGame.isGuarded(event) && event.repeat && (event.key === 'Enter' || event.key === ' ')) {
       event.stopPropagation();
       event.preventDefault();
     }

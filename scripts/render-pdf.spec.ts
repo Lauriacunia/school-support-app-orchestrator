@@ -7,6 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { Browser } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { argValue } from './cli-args.ts';
+import { PDF_DISCLAIMER } from './pdf-disclaimer.ts';
 import { countPdfPages, isAllowedRequest, listRenderJobs, normalizePdfDates, renderHtmlToPdf } from './render-pdf.ts';
 
 const FIXTURES = resolve(dirname(fileURLToPath(import.meta.url)), '__fixtures__/content');
@@ -152,6 +153,101 @@ describe('renderHtmlToPdf (needs Chromium)', () => {
     const path = write('remote.html', '<img src="http://127.0.0.1:9/x.png"><link rel="stylesheet" href="https://example.invalid/a.css">');
     await expect(renderHtmlToPdf(browser, path, 'x')).rejects.toThrow('remote resources');
   }, 60_000);
+
+  describe('disclaimer', () => {
+    const pdfText = (pdf: Buffer): string | undefined => {
+      const file = join(tmp, 'd.pdf');
+      writeFileSync(file, pdf);
+      const r = spawnSync('pdftotext', ['-layout', file, '-'], { encoding: 'utf8' });
+      return r.status === 0 ? r.stdout.replace(/\s+/g, ' ') : undefined;
+    };
+    const flat = (s: string) => s.replace(/\s+/g, ' ');
+
+    it('is appended after the last content, leaves the source untouched and stays in one piece', async (ctx) => {
+      if (!browser) return ctx.skip();
+      const path = write('d.html', '<h1>Início</h1><p>Última linha de conteúdo</p>');
+      const before = readFileSync(path);
+      const pdf = await renderHtmlToPdf(browser, path, 'x');
+      expect(readFileSync(path).equals(before)).toBe(true);
+      const text = pdfText(pdf);
+      if (text === undefined) return ctx.skip();
+      for (const part of [PDF_DISCLAIMER.heading, ...PDF_DISCLAIMER.paragraphs]) expect(text).toContain(flat(part));
+      expect(text.indexOf('Última linha de conteúdo')).toBeLessThan(text.indexOf(flat(PDF_DISCLAIMER.heading)));
+      expect(countPdfPages(pdf)).toBe(1);
+    }, 60_000);
+
+    it('moves whole to a new page instead of splitting', async (ctx) => {
+      if (!browser) return ctx.skip();
+      const path = write('d2.html', '<div style="height:262mm">x</div>');
+      const pdf = await renderHtmlToPdf(browser, path, 'x');
+      const text = pdfText(pdf);
+      if (text === undefined) return ctx.skip();
+      expect(countPdfPages(pdf)).toBe(2);
+      const file = join(tmp, 'd.pdf');
+      const page2 = spawnSync('pdftotext', ['-f', '2', '-l', '2', file, '-'], { encoding: 'utf8' }).stdout;
+      expect(flat(page2)).toContain(flat(PDF_DISCLAIMER.paragraphs[1]));
+      expect(flat(page2)).toContain(PDF_DISCLAIMER.heading);
+    }, 60_000);
+
+    it('is added even when the source has an element with the old disclaimer id', async (ctx) => {
+      if (!browser) return ctx.skip();
+      const path = write('d5.html', '<p>Conteúdo</p><div id="pdf-disclaimer">texto do professor</div>');
+      const pdf = await renderHtmlToPdf(browser, path, 'x');
+      const text = pdfText(pdf);
+      if (text === undefined) return ctx.skip();
+      expect(text).toContain('texto do professor');
+      for (const part of [PDF_DISCLAIMER.heading, ...PDF_DISCLAIMER.paragraphs]) expect(text).toContain(flat(part));
+    }, 60_000);
+
+    it('fails the render when the disclaimer is not in the page', async (ctx) => {
+      if (!browser) return ctx.skip();
+      // A frameset document cannot show the block, so the render must refuse to print.
+      const dir = join(tmp, 'html');
+      mkdirSync(dir, { recursive: true });
+      const path = join(dir, 'd6.html');
+      writeFileSync(path, '<!doctype html><meta charset="utf-8"><frameset rows="100%"><frame src="about:blank"></frameset>');
+      await expect(renderHtmlToPdf(browser, path, 'x')).rejects.toThrow('disclaimer is not in the page');
+    }, 60_000);
+
+    it('stays readable when the source CSS tries to hide it', async (ctx) => {
+      if (!browser) return ctx.skip();
+      const css = [
+        'body *{visibility:hidden}',
+        'aside,aside *{visibility:hidden}',
+        '@media print{aside p{font-size:0 !important}}',
+        'aside{display:none !important}',
+        'aside,aside *{opacity:0 !important;color:#fff !important}',
+        '@media print{body *{visibility:hidden !important}}',
+      ];
+      for (const [i, rule] of css.entries()) {
+        const path = write(`h${i}.html`, `<style>${rule}</style><p>Conteúdo</p>`);
+        const pdf = await renderHtmlToPdf(browser, path, 'x');
+        const text = pdfText(pdf);
+        if (text === undefined) return ctx.skip();
+        for (const part of [PDF_DISCLAIMER.heading, ...PDF_DISCLAIMER.paragraphs]) expect(text, rule).toContain(flat(part));
+      }
+    }, 120_000);
+
+    it('fails the render when an ancestor hides the disclaimer', async (ctx) => {
+      if (!browser) return ctx.skip();
+      const path = write('h9.html', '<style>@media print{body{display:none !important}}</style><p>x</p>');
+      await expect(renderHtmlToPdf(browser, path, 'x')).rejects.toThrow(/disclaimer/);
+    }, 60_000);
+
+    it('does not loosen request blocking, and a normal render still has the disclaimer', async (ctx) => {
+      if (!browser) return ctx.skip();
+      const path = write('d3.html', '<p>x</p><img src="http://127.0.0.1:9/x.png">');
+      await expect(renderHtmlToPdf(browser, path, 'x')).rejects.toThrow('http://127.0.0.1:9/x.png');
+      // Requested only when printing, after the disclaimer has been injected.
+      const late = write('d7.html', '<style>@media print{body{background:url(http://127.0.0.1:9/late.png)}}</style><p>x</p>');
+      await expect(renderHtmlToPdf(browser, late, 'x')).rejects.toThrow('http://127.0.0.1:9/late.png');
+      const escape = write('d4.html', '<p>x</p><iframe src="../secret/page.txt"></iframe>');
+      await expect(renderHtmlToPdf(browser, escape, 'x')).rejects.toThrow('outside the week folder');
+      const ok = write('d8.html', '<p>Tudo bem</p>');
+      const text = pdfText(await renderHtmlToPdf(browser, ok, 'x'));
+      if (text !== undefined) expect(text).toContain(flat(PDF_DISCLAIMER.paragraphs[0]));
+    }, 60_000);
+  });
 
   describe('file access', () => {
     const SECRET = 'TEXTO-SECRETO-FORA';

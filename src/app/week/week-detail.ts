@@ -29,20 +29,20 @@ import { FileActions } from './file-actions';
         <span class="pill-tag" [style.background-color]="color()">{{ subjectLabel() }}</span>
       </header>
 
-      <div class="mt-8 grid gap-6">
-        <section class="card-brutal p-6" aria-labelledby="sec-summary">
+      <div class="mt-8 grid grid-cols-1 gap-6">
+        <section class="card-brutal min-w-0 p-5 sm:p-6" aria-labelledby="sec-summary">
           <h2 id="sec-summary" class="section-title">
             <span class="num bg-accent-magenta text-white" aria-hidden="true">01</span>
             Resumo dos Conteúdos
           </h2>
-          <ul class="mt-4 list-disc space-y-2 pl-6 text-xl">
+          <ul class="mt-4 list-disc space-y-2 pl-6 text-xl break-words">
             @for (item of w.summary; track $index) {
               <li>{{ item }}</li>
             }
           </ul>
         </section>
 
-        <section class="card-brutal p-6" aria-labelledby="sec-homework">
+        <section class="card-brutal min-w-0 p-5 sm:p-6" aria-labelledby="sec-homework">
           <h2 id="sec-homework" class="section-title">
             <span class="num bg-accent-teal text-white" aria-hidden="true">02</span>
             Soluções dos Trabalhos de Casa
@@ -57,7 +57,7 @@ import { FileActions } from './file-actions';
           </div>
         </section>
 
-        <section class="card-brutal p-6" aria-labelledby="sec-extra">
+        <section class="card-brutal min-w-0 p-5 sm:p-6" aria-labelledby="sec-extra">
           <h2 id="sec-extra" class="section-title">
             <span class="num bg-accent-purple text-white" aria-hidden="true">03</span>
             Exercícios Complementares
@@ -72,7 +72,7 @@ import { FileActions } from './file-actions';
           </div>
         </section>
 
-        <section class="card-brutal p-6" aria-labelledby="sec-play">
+        <section class="card-brutal min-w-0 p-5 sm:p-6" aria-labelledby="sec-play">
           <h2 id="sec-play" class="section-title">
             <span class="num bg-accent-yellow text-ink" aria-hidden="true">04</span>
             Vamos Brincar!
@@ -80,7 +80,7 @@ import { FileActions } from './file-actions';
           @if (w.activities.length === 0) {
             <p class="mt-4 text-xl">Ainda não há jogos nesta semana.</p>
           } @else {
-            <ul class="mt-4 grid gap-4">
+            <ul class="mt-4 grid grid-cols-1 gap-4">
               @for (activity of w.activities; track activity.id) {
                 <li>
                   <a
@@ -107,11 +107,25 @@ import { FileActions } from './file-actions';
       text-decoration: underline;
       text-underline-offset: 4px;
     }
+    /* Narrow screens: badge above the title, smaller type, so no word is ever split.
+       overflow-wrap: break-word only acts if a single word still cannot fit. */
     .section-title {
       display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-size: 1.75rem;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+      min-width: 0;
+      font-size: 1.5rem;
+      line-height: 1.15;
+      overflow-wrap: break-word;
+    }
+    @media (min-width: 640px) {
+      .section-title {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        font-size: 1.75rem;
+      }
     }
     .num {
       display: inline-flex;

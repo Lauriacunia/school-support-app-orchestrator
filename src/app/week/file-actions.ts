@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
   selector: 'app-file-actions',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <p class="font-display text-lg font-bold break-words">{{ label() }}</p>
+    <p class="font-display text-lg font-bold wrap-anywhere">{{ label() }}</p>
     @if (!available()) {
       <p class="font-hand mt-1 text-2xl text-accent-purple">Em preparação</p>
     }

@@ -194,6 +194,8 @@ These become Tailwind theme tokens (`--color-pastel-pink`, `--shadow-hard`, …)
 - **Generous answer space:** writing lines at least ~1 cm apart, roomy boxes for calculations and drawings, body text ≥ 13 pt. Several pages are fine; an exercise never splits across pages.
 - **Strictly black and white** to save ink: no colors, no grey or filled backgrounds; black text and outlines only. This also applies to the homework solutions.
 
+**Disclaimer ("Aviso"):** every page of the app has a footer with the disclaimer (non-profit; content generated with AI and may contain errors; check the official sources), followed by a credit line linking to the developer's LinkedIn and GitHub (`src/app/app.ts`). Every PDF ends with the same disclaimer, which `render-pdf` adds automatically at render time from `scripts/pdf-disclaimer.ts`. The teacher's HTML never includes it.
+
 ## 9. Roadmap
 
 **Phase 0: Setup**
