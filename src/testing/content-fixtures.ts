@@ -1,6 +1,6 @@
 import { HttpErrorResponse, HttpInterceptorFn, HttpResponse } from '@angular/common/http';
 import { of, throwError } from 'rxjs';
-import type { ContentIndex, Week } from '../app/content/models';
+import type { ContentIndex, Quiz, Week } from '../app/content/models';
 
 export const testIndex: ContentIndex = {
   subjects: [
@@ -47,6 +47,21 @@ export function testWeek(id: string): Week {
   };
 }
 
+export const testQuiz: Quiz = {
+  title: 'Jogo de teste',
+  questions: [
+    {
+      type: 'multiple-choice',
+      prompt: 'Quanto é 2 + 2?',
+      options: ['3', '4', '5', '6'],
+      answer: 1,
+      explanation: 'Dois mais dois são quatro.',
+    },
+    { type: 'true-false', prompt: 'O céu é azul.', answer: true },
+    { type: 'multiple-choice', prompt: 'Quanto é 3 × 3?', options: ['6', '9'], answer: 1 },
+  ],
+};
+
 /** Serves the test content from memory so components can use the real ContentService. */
 export function contentInterceptor(index: ContentIndex = testIndex): HttpInterceptorFn {
   return (req) => {
@@ -57,6 +72,10 @@ export function contentInterceptor(index: ContentIndex = testIndex): HttpInterce
     const match = /^\/content\/weeks\/([^/]+)\/week\.json$/.exec(url);
     if (match && index.weeks.some((w) => w.id === decodeURIComponent(match[1]))) {
       return of(new HttpResponse({ status: 200, body: testWeek(decodeURIComponent(match[1])) }));
+    }
+    const quizMatch = /^\/content\/weeks\/([^/]+)\/quiz-jogo\.json$/.exec(url);
+    if (quizMatch && index.weeks.some((w) => w.id === decodeURIComponent(quizMatch[1]))) {
+      return of(new HttpResponse({ status: 200, body: testQuiz }));
     }
     return throwError(() => new HttpErrorResponse({ status: 404, url }));
   };

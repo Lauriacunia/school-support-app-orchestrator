@@ -4,7 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { normalizeForMatch, validateContent, validateQuiz } from './validate-content.ts';
+import { normalizeForMatch, normalizePathForMatch, validateContent, validateQuiz } from './validate-content.ts';
 
 const FIXTURES = resolve(dirname(fileURLToPath(import.meta.url)), '__fixtures__/content');
 const WEEK = '2026-09-21-portugues';
@@ -156,6 +156,75 @@ describe('validateContent', () => {
       const errors = hit(body, term);
       expect(errors).toHaveLength(1);
       expect(errors[0]).not.toContain(term);
+    });
+
+    it.each([
+      ['inline tag inside a word', '<p>Ma<b>ria</b> Silva</p>', 'Maria Silva'],
+      ['inline tags between words', '<p>Maria<i> </i>Silva</p>', 'Maria Silva'],
+      ['block tags between words', '<p>Maria</p><p>Silva</p>', 'Maria Silva'],
+      ['tag between words without space', '<p>Nome<br>Apelido</p>', 'Nome Apelido'],
+      ['tag with attributes spanning lines', '<span\n class="x">Ma</span><b>ria</b>', 'Maria'],
+      ['zero-width space', '<p>Ma\u200bria</p>', 'Maria'],
+      ['zero-width joiner and word joiner', '<p>Ma\u200dri\u2060a</p>', 'Maria'],
+      ['BOM inside', '<p>Ma\ufeffria</p>', 'Maria'],
+      ['soft hyphen', '<p>Ma\u00adria</p>', 'Maria'],
+      ['&shy; entity', '<p>Ma&shy;ria</p>', 'Maria'],
+    ])('matches %s', (_n, body, term) => {
+      expect(hit(body, term)).toHaveLength(1);
+    });
+
+    it('matches tags removed in svg files too', () => {
+      const dir = makeContent();
+      writeFileSync(join(dir, 'weeks', WEEK, 'fig.svg'), '<svg><text>Ma<tspan>ria</tspan></text></svg>');
+      writeFileSync(denylist(), 'Maria\n');
+      const errors = validateContent({ contentDir: dir, denylistPath: denylist(), denylistExplicit: true }).errors;
+      expect(errors).toHaveLength(1);
+      expect(errors[0]).toContain('fig.svg');
+    });
+
+    it('does not strip tags in non-markup files', () => {
+      const dir = makeContent();
+      writeFileSync(join(dir, 'weeks', WEEK, 'notes.txt'), 'Ma<b>ria');
+      writeFileSync(denylist(), 'Maria\n');
+      expect(validateContent({ contentDir: dir, denylistPath: denylist(), denylistExplicit: true }).errors).toEqual([]);
+    });
+
+    it('matches decoded json string values and names the file without the term', () => {
+      const dir = makeContent();
+      writeFileSync(join(dir, 'weeks', WEEK, 'quiz-jogo.json'), '{"title":"T","questions":[{"type":"true-false","prompt":"Jo\\u00e3o \\u0043onceição","answer":true}]}');
+      writeFileSync(denylist(), 'João Conceição\n');
+      const errors = validateContent({ contentDir: dir, denylistPath: denylist(), denylistExplicit: true }).errors;
+      expect(errors).toHaveLength(1);
+      expect(errors[0]).toContain('quiz-jogo.json');
+      expect(errors[0].toLowerCase()).not.toContain('conceição');
+      expect(errors[0]).not.toMatch(/json:\d/);
+    });
+
+    it('matches a name split over two json array items', () => {
+      const dir = makeContent({ quiz: { title: 'T', questions: [{ ...mc, options: ['Maria', 'Silva'] }] } });
+      writeFileSync(denylist(), 'Maria Silva\n');
+      expect(validateContent({ contentDir: dir, denylistPath: denylist(), denylistExplicit: true }).errors).toHaveLength(1);
+    });
+
+    it.each([
+      ['nome-apelido.png', 'Nome Apelido'],
+      ['nome_apelido.png', 'Nome Apelido'],
+      ['Nome.Apelido.png', 'nome apelido'],
+      ['NOME-apelido.png', 'Nome-Apelido'],
+      ['Jo\u0061\u0303o-silva.png', 'João Silva'],
+    ])('matches the file path %s', (name, term) => {
+      const dir = makeContent();
+      writeFileSync(join(dir, 'weeks', WEEK, name), 'x');
+      writeFileSync(denylist(), `${term}\n`);
+      const errors = validateContent({ contentDir: dir, denylistPath: denylist(), denylistExplicit: true }).errors;
+      expect(errors).toHaveLength(1);
+      expect(errors[0]).toContain('file path');
+      expect(errors[0]).not.toContain(term);
+    });
+
+    it('normalizes invisible characters and paths', () => {
+      expect(normalizeForMatch('A\u200b\u00adB\ufeff')).toBe('ab');
+      expect(normalizePathForMatch('/weeks/Nome-Apelido_x.png')).toBe('weeks nome apelido x png');
     });
 
     it('catches a name split across two lines and reports the first line', () => {

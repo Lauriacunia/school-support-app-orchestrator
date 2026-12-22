@@ -25,7 +25,7 @@ See [AGENTS.md](../AGENTS.md) for language rules: code and docs in English, UI i
 | Framework | **Angular** (latest stable, standalone components, signals), prerendered to static HTML (SSG). | Known stack; every week becomes a static page. |
 | Styling | **Tailwind CSS v4** with custom design tokens. No component library. | The target look (Tuckii reference) is custom neo-brutalist; Angular Material would fight it. |
 | Game | **Built in-house** quiz engine, Kahoot-like look and feel. | Kahoot has no open API for creating quizzes and is built for multiplayer with a host screen. Our own engine works for one child at home, offline, with questions generated weekly from JSON. |
-| Hosting | **Vercel**, connected to the GitHub repo (auto-deploy on push to `main`). Live at https://school-support-app-orchestrator.vercel.app/. Replaces the original Cloudflare Pages plan. | Static hosting with zero setup; the parent connected it directly. Access protection: open question (§11). |
+| Hosting | **Vercel**, connected to the GitHub repo (auto-deploy on push to `main`). Live at https://school-support-app-orchestrator.vercel.app/. Replaces the original Cloudflare Pages plan. | Static hosting with zero setup; the parent connected it directly. Public by decision of the parent (§3). |
 | Progress | `localStorage` in the browser. | No backend needed. |
 | Content creation | Claude Code generates each week from the teacher's file + workbook pages; the parent reviews and commits. | Low weekly effort, consistent output. |
 | Agent team | One orchestrator + three subagents (developer, reviewer, teacher). See §10. | Enough separation (the author is never the reviewer) without extra handoffs. |
@@ -35,7 +35,9 @@ See [AGENTS.md](../AGENTS.md) for language rules: code and docs in English, UI i
 
 - `sources/` (workbooks) and `inbox/` (teacher files) are **git-ignored and never published**. The workbooks are copyrighted, and the scans and teacher files contain the student's name.
 - Generated content must not include the student's full name or classmates' names.
-- The deployed site is currently **public** on Vercel. Whether to restrict it (e.g. Vercel Deployment Protection / password, or moving to Cloudflare Access) is an open question (§11).
+- **Denylist:** the parent keeps `content-denylist.txt` (git-ignored) in the repo root, one term per line (`#` for comments); `npm run validate:content` fails if any term appears in `content/`. Use full names or distinctive surnames: matching ignores word boundaries, so a short name like "Ana" would also match "semana".
+- **PDF rendering** can only read files inside the week folder being rendered, so nothing from `sources/` or `inbox/` can be pulled into a published PDF by reference.
+- The deployed site is **public** on Vercel, with no password (parent's decision, 2026-12-21). This holds only while `content/` has no personal data and no copied workbook material, so the rules above are mandatory for every new week.
 
 ## 4. Repository structure
 
@@ -197,19 +199,21 @@ These become Tailwind theme tokens (`--color-pastel-pink`, `--shadow-hard`, …)
 **Phase 0: Setup**
 - [x] Angular project + Tailwind v4 + fonts + design tokens (Angular 22, static prerender, Vitest, angular-eslint)
 - [x] Deploy from `main`: Vercel, set up by the parent (https://school-support-app-orchestrator.vercel.app/)
-- [ ] Access protection for the deployed site (open question, §11)
+- [x] Access protection: decided against; the site stays public (§3)
 - [x] Basic CI: lint, test, build (`.github/workflows/ci.yml`)
 
 **Phase 1: Core app (MVP)**
 - [x] Content loading (`build-content-index`, typed models)
 - [x] Home with week cards + subject filter
-- [x] Week detail with summary and PDF print/download (PDF buttons show "Em preparação" until Phase 3 renders the PDFs; printing still to be tested on iPad Safari and Firefox)
+- [x] Week detail with summary and PDF print/download (PDF buttons show "Em preparação" when a week has no PDF yet; printing still to be tested on iPad Safari and Firefox)
 - [x] First real week (2026-09-21, Português + Matemática), created and verified by the teacher agents
 
 **Phase 2: Game**
-- Quiz engine with `multiple-choice` and `true-false`
-- Kahoot-style UI, scoring, end screen
-- Text-to-speech button
+- [x] Quiz engine with `multiple-choice` and `true-false` (`src/app/quiz/`)
+- [x] Kahoot-style UI, scoring (points, streak and speed bonuses, optional timer), end screen with confetti at ≥ 50 %; a 500 ms tap guard after each screen change stops double taps from skipping feedback
+- [x] Text-to-speech button (Web Speech API, pt-PT voice)
+- [ ] Still to test on a real iPad/phone (Safari): voice, double tap, hyphenation. Only Chromium has been tested.
+- Follow-up (non-blocking): the tap guard also delays the top "← Voltar à semana" link and the 🔊 button for 500 ms; it should only cover the answer tiles and "Seguinte".
 
 **Phase 3: Content pipeline**
 - [x] `render-pdf` script (Playwright): each week's teacher-written `.html` → `.pdf`. No separate `templates/` folder; the HTML in the week folder is the source. Rendering runs locally (`npm run render:pdf`, or `npm run content:all`); the PDFs are committed, so CI and Vercel never need a browser.
@@ -241,5 +245,5 @@ The project is built and fed by a Claude Code multi-agent setup:
 - Are there subjects beyond Português, Matemática and Estudo do Meio (e.g. Inglês)? The model supports more; only `subjects.json` changes.
 - Does one teacher file cover several subjects at once? If so, one inbox entry produces several week folders.
 - Illustrations for the cards: simple icons per subject, or generated mascot-style illustrations like the reference?
-- **Access protection for the live site.** It is public on Vercel today and will hold a child's homework solutions and worksheets. Options: Vercel Deployment Protection (password protection is a paid add-on; Vercel Authentication limits access to Vercel team members), a simple shared-password gate, or moving to Cloudflare Pages + Access (free email allow-list, the original plan). Until decided, content must stay free of personal data. The privacy denylist in `validate-content` helps, but `content-denylist.txt` is git-ignored, so the check only runs on the parent's machine (it is skipped in CI and on Vercel).
-- **Routes that are not prerendered** (e.g. the quiz route, `RenderMode.Client`): check how Vercel serves them (fallback to `index.csr.html` vs the prerendered home) when Phase 2 lands.
+- **Missing homework, week 2026-09-21 (Matemática):** the "perímetro" sheet is not in our workbook and the parent does not have it, so its solutions are left out for now.
+- **Unknown URLs on Vercel:** home, weeks and quizzes are all prerendered. Check after the next deploy what Vercel serves for an unknown quiz or week URL (its own 404 page or our friendly message).

@@ -219,12 +219,13 @@ export function scanDenylist(contentDir: string, terms: string[]): string[] {
     const raw = readFileSync(file, 'utf8');
     const lines = new Set<number>();
     let matched = false;
-    for (const variant of textVariants(file, raw)) {
+    for (const [index, variant] of textVariants(file, raw).entries()) {
       const whole = normalizeForMatch(variant);
       for (const t of terms) {
         if (!whole.includes(t)) continue;
         matched = true;
-        matchLines(variant, t).forEach((l) => lines.add(l));
+        // The JSON strings view (always last for .json) has no meaningful line numbers.
+        if (!(index > 0 && /\.json$/i.test(file))) matchLines(variant, t).forEach((l) => lines.add(l));
       }
     }
     for (const l of [...lines].sort((a, b) => a - b)) {

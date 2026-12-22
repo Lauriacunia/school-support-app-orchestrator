@@ -19,7 +19,7 @@
       "type": "true-false",
       "prompt": "Os adjetivos concordam em género e em número com o nome a que se referem.",
       "answer": true,
-      "explanation": "Certo! Ex.: menino alto, menina alta, meninos altos, meninas altas."
+      "explanation": "O adjetivo muda com o nome. Ex.: menino alto, menina alta, meninos altos, meninas altas."
     },
     {
       "type": "multiple-choice",
@@ -58,8 +58,8 @@
     },
     {
       "type": "multiple-choice",
-      "prompt": "A palavra «rebanho» é um nome…",
-      "options": ["próprio", "comum coletivo", "adjetivo", "verbo"],
+      "prompt": "A que grupo pertence a palavra «rebanho»?",
+      "options": ["nome próprio", "nome comum coletivo", "adjetivo", "verbo"],
       "answer": 1,
       "explanation": "«Rebanho» é um conjunto de ovelhas: é um nome comum coletivo."
     },

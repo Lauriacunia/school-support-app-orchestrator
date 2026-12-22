@@ -31,8 +31,9 @@ For each subject, a **new** `teacher` call in verify mode. The brief includes:
 - the homework workbook pages (subject PDF + page numbers)
 - the path to `extra-exercises.html`, with the instruction to ignore its answer key page
 - an explicit instruction **not** to read `homework-solutions.html`
+- copies of the `quiz-*.json` files with `answer` and `explanation` removed (write them to the scratchpad), with the instruction not to read the originals
 
-Compare its answers with `homework-solutions.html` and with the extra-exercises answer key:
+Compare its answers with `homework-solutions.html`, the extra-exercises answer key and the quiz `answer` fields:
 - **All match:** go on.
 - **Differences:** send them back to the create-mode teacher (a new call, with the list of differences and both answers) to decide and fix. If it's still unclear after that, flag it to the user. Don't guess.
 

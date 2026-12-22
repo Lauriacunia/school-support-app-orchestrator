@@ -25,20 +25,20 @@
       "type": "true-false",
       "prompt": "O til ( ~ ) assinala vogais e ditongos nasais, como em «mãe» e «pão».",
       "answer": true,
-      "explanation": "Muito bem! O til mostra que o som é nasal: mãe, pão, maçã."
+      "explanation": "O til mostra que o som é nasal: mãe, pão, maçã."
     },
     {
       "type": "multiple-choice",
       "prompt": "Em qual destas palavras se escreve «n» no espaço?",
-      "options": ["li_peza", "ca_tor", "ta_bém", "e_brulho"],
+      "options": ["li_peza", "la_che", "ta_bém", "e_brulho"],
       "answer": 1,
-      "explanation": "Antes de «t» escreve-se «n»: cantor. Antes de «p» e «b» escreve-se «m»."
+      "explanation": "Antes de «ch» escreve-se «n»: lanche. Antes de «p» e «b» escreve-se «m»: limpeza, também, embrulho."
     },
     {
       "type": "true-false",
       "prompt": "Antes das letras «p» e «b» escreve-se sempre «n».",
       "answer": false,
-      "explanation": "É ao contrário: antes de «p» e «b» escreve-se «m», como em «tambor» e «sombra»."
+      "explanation": "Antes de «p» e «b» escreve-se «m», como em «tambor» e «sombra»."
     },
     {
       "type": "multiple-choice",

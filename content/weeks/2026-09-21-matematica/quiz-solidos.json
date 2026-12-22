@@ -30,7 +30,7 @@
     },
     {
       "type": "multiple-choice",
-      "prompt": "Um chapéu de aniversário em bico parece-se com que sólido?",
+      "prompt": "Com que sólido se parece um chapéu de aniversário em bico?",
       "options": ["Pirâmide quadrangular", "Cone", "Cilindro", "Esfera"],
       "answer": 1,
       "explanation": "O chapéu tem uma base redonda e termina em bico: é um cone."

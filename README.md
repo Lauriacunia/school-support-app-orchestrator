@@ -92,7 +92,7 @@ The app holds a child's schoolwork, so privacy is built in from the start:
 
 - `sources/` holds the copyrighted workbooks and `inbox/` holds the teacher's files, which contain personal data. Both are **git-ignored** and never copied into `content/`, `src/` or any published file.
 - Generated content never includes the student's or classmates' names.
-- Access protection for the deployed site is still to be decided (see [docs/PLAN.md §3](docs/PLAN.md#3-privacy-and-copyright)).
+- The deployed site is public, so generated content must never contain personal data or copied workbook material. `npm run validate:content` checks it against a local, git-ignored list of forbidden names.
 
 ---
 
@@ -109,13 +109,12 @@ docs/
 src/               Angular app
 content/           weekly content (week.json, PDFs, quizzes)
 scripts/           content index, PDF rendering, validation
-templates/         HTML templates for the printable PDFs
 sources/  inbox/   private, git-ignored
 AGENTS.md          rules for every agent (language, git)
 CLAUDE.md          project context loaded by Claude Code
 ```
 
-`content/`, `scripts/` and `templates/` are created in phases 1 to 3.
+The printable worksheets have no separate templates folder: each week folder holds the teacher-written HTML and the PDF rendered from it.
 
 ---
 
@@ -146,10 +145,10 @@ When a workflow finishes, the changes are left uncommitted. Review them with `gi
 
 | Phase | Scope | Status |
 |---|---|---|
-| 0. Setup | Angular, Tailwind v4, fonts, design tokens, CI | ✅ Done (deploy pending) |
-| 1. Core app | Content loading, home cards, week detail, PDF print and download | ⏳ Next |
-| 2. Game | Quiz engine, Kahoot-style UI, scoring, text-to-speech | Planned |
-| 3. Content pipeline | PDF templates and rendering, content validation, first real weeks | Planned |
-| 4. Extras | Test review mode, progress tracking, more question types | Planned |
+| 0. Setup | Angular, Tailwind v4, fonts, design tokens, CI, Vercel deploy | ✅ Done |
+| 1. Core app | Content loading, home cards, week detail, PDF print and download, first real week | ✅ Done |
+| 2. Game | Quiz engine, Kahoot-style UI, scoring, text-to-speech | ✅ Done (real-device testing pending) |
+| 3. Content pipeline | PDF rendering, content validation, privacy denylist | ✅ Done |
+| 4. Extras | Test review mode, progress tracking, more question types | ⏳ Next |
 
 Details are in [docs/PLAN.md §9](docs/PLAN.md#9-roadmap).

@@ -1,9 +1,9 @@
 import { spawnSync } from 'node:child_process';
 import { createServer, type Server } from 'node:http';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { Browser } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { argValue } from './cli-args.ts';
@@ -18,15 +18,52 @@ beforeEach(() => {
 afterEach(() => rmSync(tmp, { recursive: true, force: true }));
 
 describe('isAllowedRequest', () => {
-  it.each(['file:///a/b.html', 'data:image/png;base64,AAAA', 'blob:null/1', 'about:blank'])('allows %s', (url) => {
-    expect(isAllowedRequest(url)).toBe(true);
+  it.each(['data:image/png;base64,AAAA', 'blob:null/1', 'about:blank'])('allows %s', (url) => {
+    expect(isAllowedRequest(url, tmp)).toBe(true);
   });
   it.each(['http://example.com/x.css', 'https://fonts.googleapis.com/css', 'ftp://x/y', '//cdn.test/a.js'])(
     'blocks %s',
     (url) => {
-      expect(isAllowedRequest(url)).toBe(false);
+      expect(isAllowedRequest(url, tmp)).toBe(false);
     },
   );
+
+  describe('file: URLs', () => {
+    let week: string;
+    beforeEach(() => {
+      week = join(tmp, 'week');
+      mkdirSync(join(week, 'img'), { recursive: true });
+      mkdirSync(join(tmp, 'secret'));
+      writeFileSync(join(week, 'a.html'), 'x');
+      writeFileSync(join(week, 'my file.png'), 'x');
+      writeFileSync(join(tmp, 'secret', 'page.txt'), 'x');
+      symlinkSync(join(tmp, 'secret'), join(week, 'link'));
+      symlinkSync(join(tmp, 'secret', 'page.txt'), join(week, 'link.txt'));
+    });
+    const url = (...p: string[]) => pathToFileURL(join(...p)).href;
+
+    it('allows files inside the week folder, also percent-encoded, missing or with query/hash', () => {
+      expect(isAllowedRequest(url(week, 'a.html'), week)).toBe(true);
+      expect(isAllowedRequest(url(week, 'my file.png'), week)).toBe(true);
+      expect(isAllowedRequest(`${url(week, 'img', 'x.png')}?v=1#h`, week)).toBe(true);
+      expect(isAllowedRequest(url(week), week)).toBe(true);
+    });
+    it('blocks parent folders, siblings, absolute paths and ../ tricks', () => {
+      expect(isAllowedRequest(url(tmp, 'secret', 'page.txt'), week)).toBe(false);
+      expect(isAllowedRequest(url(tmp), week)).toBe(false);
+      expect(isAllowedRequest(`${url(week)}/../secret/page.txt`, week)).toBe(false);
+      expect(isAllowedRequest(`${url(week)}/%2e%2e/secret/page.txt`, week)).toBe(false);
+      expect(isAllowedRequest('file:///etc/passwd', week)).toBe(false);
+      expect(isAllowedRequest(`${url(tmp, 'week-evil')}/x.png`, week)).toBe(false);
+    });
+    it('blocks symlinks that point outside', () => {
+      expect(isAllowedRequest(url(week, 'link.txt'), week)).toBe(false);
+      expect(isAllowedRequest(url(week, 'link', 'page.txt'), week)).toBe(false);
+    });
+    it('blocks file URLs with a remote host', () => {
+      expect(isAllowedRequest('file://example.com/etc/passwd', week)).toBe(false);
+    });
+  });
 });
 
 describe('listRenderJobs', () => {
@@ -115,6 +152,50 @@ describe('renderHtmlToPdf (needs Chromium)', () => {
     const path = write('remote.html', '<img src="http://127.0.0.1:9/x.png"><link rel="stylesheet" href="https://example.invalid/a.css">');
     await expect(renderHtmlToPdf(browser, path, 'x')).rejects.toThrow('remote resources');
   }, 60_000);
+
+  describe('file access', () => {
+    const SECRET = 'TEXTO-SECRETO-FORA';
+    const secret = () => {
+      mkdirSync(join(tmp, 'secret'), { recursive: true });
+      writeFileSync(join(tmp, 'secret', 'page.txt'), SECRET);
+      writeFileSync(join(tmp, 'secret', 'bg.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>');
+      return join(tmp, 'secret');
+    };
+
+    it.each([
+      ['an iframe with ../', () => '<iframe src="../secret/page.txt"></iframe>', 'page.txt'],
+      ['an absolute path', () => `<iframe src="${pathToFileURL(join(tmp, 'secret', 'page.txt')).href}"></iframe>`, 'page.txt'],
+      ['an image outside', () => '<img src="../secret/bg.svg">', 'bg.svg'],
+      ['CSS url() outside', () => '<div style="background:url(../secret/bg.svg);width:5px;height:5px">x</div>', 'bg.svg'],
+    ])('fails on %s', async (_n, body, name) => {
+      if (!browser) return;
+      secret();
+      const path = write('escape.html', body());
+      const error = await renderHtmlToPdf(browser, path, 'x').then(
+        () => undefined,
+        (e: Error) => e,
+      );
+      expect(error?.message).toContain(name);
+      expect(error?.message).toContain('outside the week folder');
+    }, 60_000);
+
+    it('fails on a symlink inside the week folder that points outside', async () => {
+      if (!browser) return;
+      const dir = secret();
+      const path = write('link.html', '<iframe src="link.txt"></iframe>');
+      symlinkSync(join(dir, 'page.txt'), join(dirname(path), 'link.txt'));
+      await expect(renderHtmlToPdf(browser, path, 'x')).rejects.toThrow('link');
+    }, 60_000);
+
+    it('allows images and files from the same folder', async () => {
+      if (!browser) return;
+      const path = write('same.html', '<img src="pic.svg"><iframe src="note.txt"></iframe><p>ok</p>');
+      writeFileSync(join(dirname(path), 'pic.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="5" height="5"/>');
+      writeFileSync(join(dirname(path), 'note.txt'), 'nota');
+      const pdf = await renderHtmlToPdf(browser, path, 'x');
+      expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
+    }, 60_000);
+  });
 
   describe('requests that must not escape', () => {
     let server: Server;

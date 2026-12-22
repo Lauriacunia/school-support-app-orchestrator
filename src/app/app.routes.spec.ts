@@ -5,7 +5,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { contentInterceptor } from '../testing/content-fixtures';
 import { routes } from './app.routes';
 import { Home } from './home/home';
-import { QuizPlaceholder } from './quiz/quiz-placeholder';
+import { QuizPage } from './quiz/quiz-page';
 
 describe('routes', () => {
   beforeEach(() => {
@@ -24,12 +24,13 @@ describe('routes', () => {
     expect(harness.routeDebugElement?.componentInstance).toBeInstanceOf(Home);
   });
 
-  it('shows the placeholder for the quiz route', async () => {
+  it('shows the quiz for the quiz route', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/semanas/2026-09-21-portugues/brincar/jogo');
-    expect(harness.routeDebugElement?.componentInstance).toBeInstanceOf(QuizPlaceholder);
+    expect(harness.routeDebugElement?.componentInstance).toBeInstanceOf(QuizPage);
     const el = harness.routeNativeElement as HTMLElement;
-    expect(el.querySelector('h1')?.textContent).toContain('Em breve!');
-    expect(el.querySelector('a')?.getAttribute('href')).toBe('/semanas/2026-09-21-portugues');
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+    expect(el.querySelector('h1')?.textContent).toContain('Jogo de teste');
   });
 });

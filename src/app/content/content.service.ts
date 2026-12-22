@@ -1,6 +1,6 @@
 import { httpResource } from '@angular/common/http';
 import { Injectable, Signal } from '@angular/core';
-import type { ContentIndex, Week } from './models';
+import type { ContentIndex, Quiz, Week } from './models';
 
 /**
  * Loads the generated content (see scripts/build-content-index.ts).
@@ -16,6 +16,15 @@ export class ContentService {
     return httpResource<Week>(() => {
       const id = weekId();
       return id ? `/content/weeks/${encodeURIComponent(id)}/week.json` : undefined;
+    });
+  }
+
+  /** Must be called in an injection context. Idle while `file` is undefined. */
+  quiz(weekId: Signal<string | undefined>, file: Signal<string | undefined>) {
+    return httpResource<Quiz>(() => {
+      const id = weekId();
+      const name = file();
+      return id && name ? this.fileUrl(id, name) : undefined;
     });
   }
 
