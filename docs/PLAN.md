@@ -214,8 +214,10 @@ These become Tailwind theme tokens (`--color-pastel-pink`, `--shadow-hard`, …)
 - [x] Quiz engine with `multiple-choice` and `true-false` (`src/app/quiz/`)
 - [x] Kahoot-style UI, scoring (points, streak and speed bonuses, optional timer), end screen with confetti at ≥ 50 %; a 500 ms tap guard after each screen change stops double taps from skipping feedback
 - [x] Text-to-speech button (Web Speech API, pt-PT voice)
+- [x] Background music (`src/app/quiz/music.ts`): loops at low volume from "Começar", quieter while the voice speaks, stops on the results screen; a 🎵/🔇 button with the choice saved in `localStorage`. The track goes in `public/audio/quiz-music.mp3` and must be royalty-free and licensed for web use (e.g. Pixabay Music; never a YouTube download). Without the file the button is hidden and the game works as before.
+- [x] Music track: "Kids Music" by BombinSound (Pixabay Music, Pixabay Content License), chosen by the parent; source noted in `public/audio/README.md`.
 - [ ] Still to test on a real iPad/phone (Safari): voice, double tap, hyphenation. Only Chromium has been tested.
-- Follow-up (non-blocking): the tap guard also delays the top "← Voltar à semana" link and the 🔊 button for 500 ms; it should only cover the answer tiles and "Seguinte".
+- [x] The tap guard only covers the answer tiles and the "Seguinte"/results actions (`data-tap-guard`); the top back link, 🔊 and 🎵 respond immediately.
 
 **Phase 3: Content pipeline**
 - [x] `render-pdf` script (Playwright): each week's teacher-written `.html` → `.pdf`. No separate `templates/` folder; the HTML in the week folder is the source. Rendering runs locally (`npm run render:pdf`, or `npm run content:all`); the PDFs are committed, so CI and Vercel never need a browser.

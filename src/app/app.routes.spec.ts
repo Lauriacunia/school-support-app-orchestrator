@@ -1,4 +1,5 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { MUSIC_AUDIO_FACTORY } from './quiz/music';
 import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -13,6 +14,7 @@ describe('routes', () => {
       providers: [
         provideRouter(routes, withComponentInputBinding()),
         provideHttpClient(withInterceptors([contentInterceptor()])),
+        { provide: MUSIC_AUDIO_FACTORY, useValue: () => null },
       ],
     });
   });

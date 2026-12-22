@@ -15,6 +15,7 @@ import {
 import { RouterLink } from '@angular/router';
 import type { Quiz } from '../content/models';
 import { QuizEngine, RandomSource, resultMessage, TIME_LIMIT_SECONDS } from './quiz-engine';
+import { MusicService } from './music';
 import { Shape, ShapeIcon } from './shape-icon';
 import { SpeechService } from './speech';
 import { speechText } from './speech-text';
@@ -54,12 +55,26 @@ const CONFETTI = Array.from({ length: 18 }, (_, i) => ({
 
 @Component({
   selector: 'app-quiz-game',
+  providers: [MusicService],
   imports: [RouterLink, ShapeIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <p class="sr-only" role="status" aria-live="polite">{{ announcement() }}</p>
 
-    <a [routerLink]="['/semanas', weekId()]" class="back-link">← Voltar à semana</a>
+    <div class="flex items-center justify-between gap-3">
+      <a [routerLink]="['/semanas', weekId()]" class="back-link">← Voltar à semana</a>
+      @if (music.available()) {
+        <button
+          type="button"
+          class="music"
+          [attr.aria-pressed]="music.muted()"
+          [attr.aria-label]="music.muted() ? 'Ligar a música' : 'Desligar a música'"
+          (click)="music.toggleMuted()"
+        >
+          <span aria-hidden="true">{{ music.muted() ? '🔇' : '🎵' }}</span>
+        </button>
+      }
+    </div>
 
     @switch (phase()) {
       @case ('start') {
@@ -242,6 +257,20 @@ const CONFETTI = Array.from({ length: 18 }, (_, i) => ({
     .timer > span {
       background: var(--color-accent-magenta);
     }
+    .music {
+      flex: none;
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 3px solid var(--color-ink);
+      border-radius: 9999px;
+      background: var(--color-pastel-yellow);
+      box-shadow: var(--shadow-hard-sm);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+    .music[aria-pressed='true'] {
+      background: var(--color-paper);
+    }
     .speak {
       flex: none;
       width: 3.5rem;
@@ -359,6 +388,7 @@ export class QuizGame implements OnDestroy {
   readonly weekId = input.required<string>();
 
   protected readonly speech = inject(SpeechService);
+  protected readonly music = inject(MusicService);
   private readonly random = inject(QUIZ_RANDOM);
   private readonly now = inject(QUIZ_NOW);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -469,6 +499,7 @@ export class QuizGame implements OnDestroy {
 
   protected begin(): void {
     this.lock();
+    this.music.start();
     this.engine().start();
     this.startTimer();
   }
@@ -476,6 +507,7 @@ export class QuizGame implements OnDestroy {
   protected again(): void {
     this.lock();
     this.speech.cancel();
+    this.music.start();
     this.engine().restart();
     this.startTimer();
   }
@@ -492,6 +524,7 @@ export class QuizGame implements OnDestroy {
     this.lock();
     this.speech.cancel();
     this.engine().next();
+    if (this.engine().phase() === 'finished') this.music.stop();
     this.startTimer();
   }
 

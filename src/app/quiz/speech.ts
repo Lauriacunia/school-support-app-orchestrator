@@ -27,6 +27,10 @@ export class SpeechService {
   private readonly win: (Window & typeof globalThis) | null;
   private readonly voices = signal<SpeechSynthesisVoice[]>([]);
   readonly available = signal(false);
+  private readonly _speaking = signal(false);
+  /** True from speak() until the utterance ends, errors or is cancelled. */
+  readonly speaking = this._speaking.asReadonly();
+  private current: object | null = null;
 
   constructor() {
     this.win = inject(DOCUMENT).defaultView as (Window & typeof globalThis) | null;
@@ -55,10 +59,23 @@ export class SpeechService {
     const voices = this.voices().length > 0 ? this.voices() : this.synth.getVoices();
     const voice = pickVoice(voices);
     if (voice) utterance.voice = voice;
+    // Only the latest utterance may clear the flag (cancel() ends the previous one asynchronously).
+    this.current = utterance;
+    const done = () => {
+      if (this.current === utterance) {
+        this.current = null;
+        this._speaking.set(false);
+      }
+    };
+    utterance.onend = done;
+    utterance.onerror = done;
+    this._speaking.set(true);
     this.synth.speak(utterance);
   }
 
   cancel(): void {
+    this.current = null;
+    this._speaking.set(false);
     this.synth?.cancel();
   }
 }

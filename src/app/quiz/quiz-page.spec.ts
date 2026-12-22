@@ -4,6 +4,7 @@ import { Title } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
 import { throwError } from 'rxjs';
 import { contentInterceptor, testQuiz } from '../../testing/content-fixtures';
+import { MUSIC_AUDIO_FACTORY } from './music';
 import { QUIZ_NOW, QUIZ_RANDOM } from './quiz-game';
 import { QuizPage } from './quiz-page';
 
@@ -19,6 +20,7 @@ async function render(weekId: string, activityId: string, interceptor = contentI
       provideHttpClient(withInterceptors([interceptor])),
       { provide: QUIZ_RANDOM, useValue: () => 0 },
       { provide: QUIZ_NOW, useValue: () => now },
+      { provide: MUSIC_AUDIO_FACTORY, useValue: () => null },
     ],
   });
   const fixture = TestBed.createComponent(QuizPage);
