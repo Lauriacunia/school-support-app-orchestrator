@@ -25,7 +25,9 @@ describe('App', () => {
     const el = fixture.nativeElement as HTMLElement;
     const footer = el.querySelector('footer');
     expect(footer).toBeTruthy();
-    expect(el.querySelector('main')!.compareDocumentPosition(footer!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      el.querySelector('main')!.compareDocumentPosition(footer!) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(footer?.querySelector('h2')?.textContent?.trim()).toBe('Aviso');
     const paragraphs = Array.from(footer?.querySelectorAll('section p') ?? []).map((p) =>
       p.textContent?.replace(/\s+/g, ' ').trim(),
@@ -34,7 +36,9 @@ describe('App', () => {
       'Este site foi criado sem fins lucrativos, com o único objetivo de ajudar as famílias portuguesas a acompanhar o processo de aprendizagem das suas crianças.',
       'Os conteúdos são gerados com inteligência artificial (IA) a partir do material educativo e podem conter erros. Em caso de dúvida, consulte a bibliografia oficial.',
     ]);
-    expect(footer?.textContent).toContain('Este site foi desenvolvido por:');
+    expect(footer?.textContent?.replace(/\s+/g, ' ')).toContain('Desenvolvido por Laura Acuña');
+    expect(footer?.className).not.toContain('text-center');
+    expect(footer?.querySelector('.text-center')).toBeNull();
     const links = Array.from(footer?.querySelectorAll('a') ?? []);
     expect(links.map((a) => a.getAttribute('href'))).toEqual([
       'https://www.linkedin.com/in/lauriacunia',
@@ -44,6 +48,7 @@ describe('App', () => {
       expect(a.getAttribute('target')).toBe('_blank');
       expect(a.getAttribute('rel')).toBe('noopener noreferrer');
       expect(a.textContent).toContain('(abre num novo separador)');
+      expect(a.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
     }
   });
 });
