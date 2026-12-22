@@ -1,14 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ContentService } from '../content/content.service';
+import { ContentService } from '../content/content';
 import { formatDateRange } from '../content/date-range';
-import type { Subject } from '../content/models';
 import { subjectColor, subjectIcon } from '../content/subject-style';
 
 @Component({
   selector: 'app-home',
   imports: [RouterLink],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1 class="text-4xl sm:text-5xl">Olá!</h1>
     <p class="font-hand mt-1 text-3xl text-accent-purple">
@@ -19,7 +17,7 @@ import { subjectColor, subjectIcon } from '../content/subject-style';
       <p class="mt-8 text-xl" role="status">A carregar…</p>
     } @else if (content.index.error()) {
       <p class="mt-8 text-xl" role="alert">Não foi possível carregar as semanas. Tenta outra vez mais tarde.</p>
-    } @else if (weeks().length === 0 && selected() === null) {
+    } @else if (allWeeks().length === 0 && selected() === null) {
       <p class="card-brutal mt-8 bg-pastel-yellow p-6 text-xl" role="status">
         Ainda não há semanas. Volta em breve!
       </p>
@@ -36,30 +34,29 @@ import { subjectColor, subjectIcon } from '../content/subject-style';
             Todas
           </button>
         </li>
-        @for (subject of subjectsWithWeeks(); track subject.id) {
+        @for (chip of subjectChips(); track chip.id) {
           <li>
             <button
               type="button"
               class="pill-tag chip"
-              [style.background-color]="selected() === subject.id ? color(subject) : 'var(--color-paper)'"
-              [attr.aria-pressed]="selected() === subject.id"
-              (click)="selected.set(subject.id)"
+              [style.background-color]="selected() === chip.id ? chip.color : 'var(--color-paper)'"
+              [attr.aria-pressed]="selected() === chip.id"
+              (click)="selected.set(chip.id)"
             >
-              {{ subject.label }}
+              {{ chip.label }}
             </button>
           </li>
         }
       </ul>
 
       <ul class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        @for (week of visibleWeeks(); track week.id) {
-          @let subject = subjectById().get(week.subject);
+        @for (card of cards(); track card.id) {
           <li>
             <a
               class="card-brutal block overflow-hidden"
-              [routerLink]="['/semanas', week.id]"
+              [routerLink]="['/semanas', card.id]"
             >
-              @if (subject?.image; as image) {
+              @if (card.image; as image) {
                 <img
                   class="block aspect-[850/210] w-full border-b-[3px] border-ink object-cover"
                   [src]="image"
@@ -71,17 +68,17 @@ import { subjectColor, subjectIcon } from '../content/subject-style';
               } @else {
               <span
                 class="flex h-24 items-center justify-center border-b-[3px] border-ink text-5xl"
-                [style.background-color]="color(subject)"
+                [style.background-color]="card.color"
                 aria-hidden="true"
               >
-                {{ icon(subject) }}
+                {{ card.icon }}
               </span>
               }
               <span class="flex flex-col items-start gap-3 p-5">
-                <span class="pill-tag" [style.background-color]="color(subject)">
-                  {{ subject?.label ?? week.subject }}
+                <span class="pill-tag" [style.background-color]="card.color">
+                  {{ card.label }}
                 </span>
-                <span class="font-display text-xl font-bold">{{ range(week.startDate, week.endDate) }}</span>
+                <span class="font-display text-xl font-bold">{{ card.range }}</span>
               </span>
             </a>
           </li>
@@ -105,27 +102,29 @@ export class Home {
   protected readonly content = inject(ContentService);
   protected readonly selected = signal<string | null>(null);
 
-  private readonly allWeeks = computed(() => this.content.index.value()?.weeks ?? []);
-  protected readonly subjectById = computed(
-    () => new Map((this.content.index.value()?.subjects ?? []).map((s) => [s.id, s])),
-  );
-  protected readonly weeks = this.allWeeks;
-  protected readonly subjectsWithWeeks = computed(() => {
+  protected readonly allWeeks = computed(() => this.content.index.value()?.weeks ?? []);
+  private readonly subjects = computed(() => this.content.index.value()?.subjects ?? []);
+  private readonly subjectById = computed(() => new Map(this.subjects().map((s) => [s.id, s])));
+  protected readonly subjectChips = computed(() => {
     const used = new Set(this.allWeeks().map((w) => w.subject));
-    return (this.content.index.value()?.subjects ?? []).filter((s) => used.has(s.id));
+    return this.subjects()
+      .filter((s) => used.has(s.id))
+      .map((s) => ({ id: s.id, label: s.label, color: subjectColor(s) }));
   });
-  protected readonly visibleWeeks = computed(() => {
+  /** One ready-to-render card per visible week, so the template does no formatting work. */
+  protected readonly cards = computed(() => {
     const id = this.selected();
-    return id === null ? this.allWeeks() : this.allWeeks().filter((w) => w.subject === id);
+    const weeks = id === null ? this.allWeeks() : this.allWeeks().filter((w) => w.subject === id);
+    return weeks.map((week) => {
+      const subject = this.subjectById().get(week.subject);
+      return {
+        id: week.id,
+        image: subject?.image,
+        color: subjectColor(subject),
+        icon: subjectIcon(subject),
+        label: subject?.label ?? week.subject,
+        range: formatDateRange(week.startDate, week.endDate),
+      };
+    });
   });
-
-  protected color(subject: Subject | undefined): string {
-    return subjectColor(subject);
-  }
-  protected icon(subject: Subject | undefined): string {
-    return subjectIcon(subject);
-  }
-  protected range(start: string, end: string): string {
-    return formatDateRange(start, end);
-  }
 }

@@ -1,5 +1,14 @@
 import type { Quiz } from '../content/models';
-import { QuizEngine, resultMessage, shuffle, speedBonus, streakBonus } from './quiz-engine';
+import {
+  AnswerResult,
+  bonusText,
+  QuizEngine,
+  resultHeadline,
+  resultMessage,
+  shuffle,
+  speedBonus,
+  streakBonus,
+} from './quiz-engine';
 
 const quiz: Quiz = {
   title: 'Teste',
@@ -234,5 +243,36 @@ describe('resultMessage', () => {
     const titles = [10, 8, 6, 4, 0].map((n) => resultMessage(n, 10).title);
     expect(new Set(titles).size).toBe(5);
     expect(resultMessage(0, 0).title).toBeTruthy();
+  });
+});
+
+describe('resultHeadline and bonusText', () => {
+  const answer = (over: Partial<AnswerResult>): AnswerResult => ({
+    chosenIndex: 0,
+    correct: true,
+    timedOut: false,
+    basePoints: 100,
+    streakBonus: 0,
+    speedBonus: 0,
+    points: 100,
+    ...over,
+  });
+
+  it('are empty before an answer', () => {
+    expect(resultHeadline(null)).toBe('');
+    expect(bonusText(null)).toBe('');
+  });
+
+  it('picks the headline from the outcome', () => {
+    expect(resultHeadline(answer({}))).toBe('Certo!');
+    expect(resultHeadline(answer({ streakBonus: 20 }))).toBe('Certo! Estás em grande!');
+    expect(resultHeadline(answer({ correct: false }))).toBe('Quase!');
+    expect(resultHeadline(answer({ correct: false, timedOut: true }))).toBe('O tempo acabou!');
+  });
+
+  it('lists only the bonuses that were earned', () => {
+    expect(bonusText(answer({}))).toBe('');
+    expect(bonusText(answer({ streakBonus: 20 }))).toBe('sequência +20');
+    expect(bonusText(answer({ streakBonus: 20, speedBonus: 45 }))).toBe('sequência +20, rapidez +45');
   });
 });

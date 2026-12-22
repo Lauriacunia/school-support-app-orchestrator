@@ -1,11 +1,10 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 export type Shape = 'triangle' | 'diamond' | 'circle' | 'square';
 
 /** Decorative answer shape (color is never the only cue). */
 @Component({
   selector: 'app-shape-icon',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { 'aria-hidden': 'true', style: 'display: inline-flex; flex: none' },
   template: `
     <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor">

@@ -1,4 +1,13 @@
-import { DestroyRef, DOCUMENT, effect, inject, Injectable, InjectionToken, signal, untracked } from '@angular/core';
+import {
+  DOCUMENT,
+  effect,
+  inject,
+  InjectionToken,
+  OnDestroy,
+  Service,
+  signal,
+  untracked,
+} from '@angular/core';
 import { SpeechService } from './speech';
 
 /** Where the track lives (see public/audio/README.md for its source and licence). */
@@ -25,7 +34,10 @@ export interface MusicTrack {
 
 /** The subset of AudioContext the service uses. */
 export interface MusicGainNode {
-  gain: { value: number; setTargetAtTime(target: number, startTime: number, timeConstant: number): unknown };
+  gain: {
+    value: number;
+    setTargetAtTime(target: number, startTime: number, timeConstant: number): unknown;
+  };
   connect(destination: unknown): unknown;
 }
 export interface MusicContext {
@@ -39,20 +51,29 @@ export interface MusicContext {
 }
 
 /** Creates the audio element; returns null where there is no audio (server). */
-export const MUSIC_AUDIO_FACTORY = new InjectionToken<(url: string) => MusicTrack | null>('MUSIC_AUDIO_FACTORY', {
-  providedIn: 'root',
-  factory: () => (url) => (typeof Audio === 'undefined' ? null : new Audio(url)),
-});
+export const MUSIC_AUDIO_FACTORY = new InjectionToken<(url: string) => MusicTrack | null>(
+  'MUSIC_AUDIO_FACTORY',
+  {
+    providedIn: 'root',
+    factory: () => (url) => (typeof Audio === 'undefined' ? null : new Audio(url)),
+  },
+);
 
 /** Creates the Web Audio context; returns null where it is unavailable. */
-export const MUSIC_CONTEXT_FACTORY = new InjectionToken<() => MusicContext | null>('MUSIC_CONTEXT_FACTORY', {
-  providedIn: 'root',
-  factory: () => () => {
-    const g = globalThis as unknown as { AudioContext?: new () => MusicContext; webkitAudioContext?: new () => MusicContext };
-    const Ctor = g.AudioContext ?? g.webkitAudioContext;
-    return Ctor ? new Ctor() : null;
+export const MUSIC_CONTEXT_FACTORY = new InjectionToken<() => MusicContext | null>(
+  'MUSIC_CONTEXT_FACTORY',
+  {
+    providedIn: 'root',
+    factory: () => () => {
+      const g = globalThis as unknown as {
+        AudioContext?: new () => MusicContext;
+        webkitAudioContext?: new () => MusicContext;
+      };
+      const Ctor = g.AudioContext ?? g.webkitAudioContext;
+      return Ctor ? new Ctor() : null;
+    },
   },
-});
+);
 
 /**
  * Looping background music for the quiz. Provided by the game component, so it is released
@@ -62,12 +83,12 @@ export const MUSIC_CONTEXT_FACTORY = new InjectionToken<() => MusicContext | nul
  * `HTMLMediaElement.volume`. Without Web Audio, the music is paused while the voice speaks
  * instead of being ducked, so it never plays at full volume over the voice.
  */
-@Injectable()
-export class MusicService {
+@Service({ autoProvided: false })
+export class MusicService implements OnDestroy {
   private readonly doc = inject(DOCUMENT);
   private readonly speech = inject(SpeechService);
+  private readonly audioFactory = inject(MUSIC_AUDIO_FACTORY);
   private readonly contextFactory = inject(MUSIC_CONTEXT_FACTORY);
-  private audio: MusicTrack | null;
   private context: MusicContext | null = null;
   private gain: MusicGainNode | null = null;
   /** True once Web Audio was tried (and failed), so the pause-during-speech fallback applies. */
@@ -76,31 +97,25 @@ export class MusicService {
   /** True between the start of a game and its results. */
   private running = false;
 
-  readonly muted = signal(false);
-  /** False on the server or once the track failed to load: the mute button is then hidden. */
-  readonly available = signal(false);
-
   private readonly onError = () => this.release(true);
   private readonly onVisibility = () => {
     if (this.doc.visibilityState === 'hidden') this.audio?.pause();
     else if (this.shouldPlay()) this.play();
   };
 
-  constructor() {
-    this.muted.set(this.readMuted());
-    this.audio = inject(MUSIC_AUDIO_FACTORY)(QUIZ_MUSIC_URL);
-    if (this.audio) {
-      this.audio.loop = true;
-      this.audio.preload = 'metadata';
-      this.audio.addEventListener('error', this.onError);
-      this.doc.addEventListener('visibilitychange', this.onVisibility);
-      this.available.set(true);
-    }
-    effect(() => {
-      const speaking = this.speech.speaking();
-      untracked(() => this.applyLevel(speaking));
-    });
-    inject(DestroyRef).onDestroy(() => this.release(false));
+  private audio: MusicTrack | null = this.openAudio();
+  readonly muted = signal(this.readMuted());
+  /** False on the server or once the track failed to load: the mute button is then hidden. */
+  readonly available = signal(this.audio !== null);
+
+  /** Follows the voice: lowers the music while it speaks (or pauses it, in the fallback). */
+  private readonly followSpeech = effect(() => {
+    const speaking = this.speech.speaking();
+    untracked(() => this.applyLevel(speaking));
+  });
+
+  ngOnDestroy(): void {
+    this.release(false);
   }
 
   /** Call synchronously from a click handler: browsers only allow audio after a gesture. */
@@ -122,6 +137,16 @@ export class MusicService {
     this.writeMuted(muted);
     if (muted) this.audio?.pause();
     else if (this.shouldPlay()) this.play();
+  }
+
+  private openAudio(): MusicTrack | null {
+    const audio = this.audioFactory(QUIZ_MUSIC_URL);
+    if (!audio) return null;
+    audio.loop = true;
+    audio.preload = 'metadata';
+    audio.addEventListener('error', this.onError);
+    this.doc.addEventListener('visibilitychange', this.onVisibility);
+    return audio;
   }
 
   private shouldPlay(): boolean {

@@ -1,4 +1,4 @@
-import { DestroyRef, DOCUMENT, inject, Injectable, signal } from '@angular/core';
+import { DOCUMENT, inject, OnDestroy, Service, signal } from '@angular/core';
 
 export interface VoiceLike {
   lang: string;
@@ -21,32 +21,29 @@ export function pickVoice<T extends VoiceLike>(voices: readonly T[]): T | undefi
 }
 
 /** Web Speech API wrapper. Safe on the server: it simply reports itself unavailable. */
-@Injectable({ providedIn: 'root' })
-export class SpeechService {
-  private readonly synth: SpeechSynthesis | null;
-  private readonly win: (Window & typeof globalThis) | null;
-  private readonly voices = signal<SpeechSynthesisVoice[]>([]);
-  readonly available = signal(false);
+@Service()
+export class SpeechService implements OnDestroy {
+  private readonly win = inject(DOCUMENT).defaultView as (Window & typeof globalThis) | null;
+  private readonly synth: SpeechSynthesis | null =
+    this.win && 'speechSynthesis' in this.win && 'SpeechSynthesisUtterance' in this.win
+      ? this.win.speechSynthesis
+      : null;
+  private readonly voices = signal<SpeechSynthesisVoice[]>(this.synth?.getVoices() ?? []);
+  readonly available = signal(this.synth !== null);
   private readonly _speaking = signal(false);
   /** True from speak() until the utterance ends, errors or is cancelled. */
   readonly speaking = this._speaking.asReadonly();
   private current: object | null = null;
+  private readonly refreshVoices = () => this.voices.set(this.synth?.getVoices() ?? []);
 
   constructor() {
-    this.win = inject(DOCUMENT).defaultView as (Window & typeof globalThis) | null;
-    const hasApi = !!this.win && 'speechSynthesis' in this.win && 'SpeechSynthesisUtterance' in this.win;
-    this.synth = hasApi ? this.win!.speechSynthesis : null;
-    if (!this.synth) return;
-    this.available.set(true);
-    const synth = this.synth;
-    const refresh = () => this.voices.set(synth.getVoices());
-    refresh();
     // Voices load asynchronously in most browsers.
-    synth.addEventListener?.('voiceschanged', refresh);
-    inject(DestroyRef).onDestroy(() => {
-      synth.removeEventListener?.('voiceschanged', refresh);
-      synth.cancel();
-    });
+    this.synth?.addEventListener?.('voiceschanged', this.refreshVoices);
+  }
+
+  ngOnDestroy(): void {
+    this.synth?.removeEventListener?.('voiceschanged', this.refreshVoices);
+    this.synth?.cancel();
   }
 
   speak(text: string): void {

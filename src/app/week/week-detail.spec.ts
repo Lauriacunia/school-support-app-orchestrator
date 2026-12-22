@@ -13,7 +13,6 @@ async function render(weekId: string, interceptor = contentInterceptor()) {
   const fixture = TestBed.createComponent(WeekDetail);
   fixture.componentRef.setInput('weekId', weekId);
   await fixture.whenStable();
-  fixture.detectChanges();
   await fixture.whenStable();
   return { fixture, el: fixture.nativeElement as HTMLElement };
 }

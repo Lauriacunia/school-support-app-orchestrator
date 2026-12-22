@@ -96,6 +96,22 @@ export function resultMessage(correct: number, total: number): { title: string; 
   return { title: 'Continua a tentar!', text: 'Errar faz parte de aprender. Lê as explicações e joga outra vez!' };
 }
 
+/** Headline of the feedback panel; empty before an answer. */
+export function resultHeadline(result: AnswerResult | null): string {
+  if (!result) return '';
+  if (result.correct) return result.streakBonus > 0 ? 'Certo! Estás em grande!' : 'Certo!';
+  return result.timedOut ? 'O tempo acabou!' : 'Quase!';
+}
+
+/** The bonuses behind the points of an answer, e.g. "sequência +20, rapidez +45". */
+export function bonusText(result: AnswerResult | null): string {
+  if (!result) return '';
+  const parts: string[] = [];
+  if (result.streakBonus > 0) parts.push(`sequência +${result.streakBonus}`);
+  if (result.speedBonus > 0) parts.push(`rapidez +${result.speedBonus}`);
+  return parts.join(', ');
+}
+
 /**
  * State machine of one quiz: start -> question -> feedback -> ... -> finished.
  * Shuffling happens in start(), never before, so prerendered pages stay stable.

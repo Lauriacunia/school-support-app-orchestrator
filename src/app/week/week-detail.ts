@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
+import { Component, computed, effect, inject, input } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { ContentService } from '../content/content.service';
+import { ContentService } from '../content/content';
 import { formatDateRange } from '../content/date-range';
 import { subjectColor } from '../content/subject-style';
 import { printPdf } from '../print/print-pdf';
@@ -10,7 +10,6 @@ import { FileActions } from './file-actions';
 @Component({
   selector: 'app-week-detail',
   imports: [RouterLink, FileActions],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a routerLink="/" class="back-link">← Todas as semanas</a>
 
@@ -99,14 +98,6 @@ import { FileActions } from './file-actions';
     }
   `,
   styles: `
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 2.75rem;
-      font-weight: 800;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
     /* Narrow screens: badge above the title, smaller type, so no word is ever split.
        overflow-wrap: break-word only acts if a single word still cannot fit. */
     .section-title {
@@ -159,16 +150,13 @@ export class WeekDetail {
     return s ? formatDateRange(s.startDate, s.endDate) : '';
   });
 
-  constructor() {
-    effect(() => {
-      if (this.content.index.isLoading() || this.week.isLoading()) return;
-      this.title.setTitle(
-        this.summary() && this.data()
-          ? `${this.subjectLabel()} · ${this.range()}`
-          : 'Semana não encontrada',
-      );
-    });
-  }
+  /** Keeps the document title in sync with what the page shows. */
+  private readonly syncTitle = effect(() => {
+    if (this.content.index.isLoading() || this.week.isLoading()) return;
+    this.title.setTitle(
+      this.summary() && this.data() ? `${this.subjectLabel()} · ${this.range()}` : 'Semana não encontrada',
+    );
+  });
 
   protected fileUrl(file: string): string {
     return this.content.fileUrl(this.weekId(), file);

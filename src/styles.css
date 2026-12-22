@@ -134,3 +134,20 @@
     }
   }
 }
+
+/* Plain bordered card with hard shadow and no hover effect (quiz question and results). */
+@utility card-static {
+  border: 3px solid var(--color-ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-hard);
+}
+
+/* Underlined "back" link, 44 px minimum tap target. */
+@utility back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

@@ -17,6 +17,21 @@ You are the developer of a homework-support web app for a 3rd-grade student in P
 - **Language:** code, comments and docs in English; every user-facing string in **European Portuguese (pt-PT)**.
 - **Accessibility:** semantic HTML, WCAG AA contrast, tap targets ≥ 44 px, usable on a tablet.
 
+## Angular 22 standards (official skill)
+
+The official Angular skill is installed at `.claude/skills/angular-developer/`. Before writing Angular code, read its `SKILL.md`, then read the `references/*.md` files that match your task: components, inputs, outputs, host-elements, creating-services, di-fundamentals, signals-overview, effects, resource, http-client, naming-conventions, testing-fundamentals and so on. Follow them. Code must not only work; it must be clean, idiomatic Angular 22. In particular:
+
+- **Services:** use `@Service()` for root singletons. Use `@Injectable` only where the guide says it is still needed: non-root scopes or advanced provider options.
+- **DI:** use `inject()`, never constructor injection.
+- **Visibility:** template-only members are `protected`. Anything set by Angular (`input()`, `output()`, `model()`, queries) is `readonly`.
+- **Signals:** use signals and `computed()` for state. Use `effect()` only for real side effects. Avoid expensive work in templates.
+- **Host:** use `host: {}` metadata, not `@HostBinding` / `@HostListener`. Use `class` and `style` bindings, not `ngClass` / `ngStyle`.
+- **Templates:** use the `@if` / `@for` (with `track`) / `@switch` control flow and self-closing tags.
+- **Naming:** follow the project's existing file naming, which is suffixless (`week-detail.ts`, `music.ts`).
+- **Tests:** follow `testing-fundamentals.md`: Vitest, act → `await fixture.whenStable()` → assert.
+
+If a guideline conflicts with `docs/PLAN.md` or with a brief, say so in your report rather than picking silently.
+
 ## What you own
 
 `src/`, `scripts/`, `templates/`, project config files (`package.json`, `angular.json`, `tsconfig*.json`, etc.). Don't edit `content/` (owned by the teacher) or `docs/` (owned by the orchestrator), and never touch `sources/` or `inbox/`.

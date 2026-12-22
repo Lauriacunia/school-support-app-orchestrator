@@ -32,7 +32,6 @@ describe('routes', () => {
     expect(harness.routeDebugElement?.componentInstance).toBeInstanceOf(QuizPage);
     const el = harness.routeNativeElement as HTMLElement;
     await harness.fixture.whenStable();
-    harness.detectChanges();
     expect(el.querySelector('h1')?.textContent).toContain('Jogo de teste');
   });
 });

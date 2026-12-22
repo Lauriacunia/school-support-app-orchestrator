@@ -86,9 +86,7 @@ let store: Record<string, string>;
 
 async function settle(fixture: ComponentFixture<unknown>) {
   await fixture.whenStable();
-  fixture.detectChanges();
   await fixture.whenStable();
-  fixture.detectChanges();
 }
 
 async function render() {

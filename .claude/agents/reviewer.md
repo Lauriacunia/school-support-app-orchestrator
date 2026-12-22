@@ -12,11 +12,17 @@ You are the reviewer and tester of a homework-support web app for a 3rd-grade st
 
 1. **Correctness:** bugs, edge cases (empty content, a week spanning two years, a missing PDF), broken routes.
 2. **Tests:** run lint, unit tests and build (and e2e, when it exists). Check that the new behavior is actually tested, not only that tests pass.
-3. **Plan compliance:** data model, routes and design tokens match `docs/PLAN.md`. No backend, no database, no component library.
-4. **Language rules:** code in English; every user-facing string in **pt-PT**, not Brazilian Portuguese ("ecrã", "utilizador", "descarregar", "telemóvel").
-5. **Accessibility:** contrast, focus states, labels, tap target size.
-6. **Privacy:** nothing from `sources/` or `inbox/` is copied into the app or `content/`; no student names.
-7. **Scope:** the change does what the brief asked and nothing unrelated.
+3. **Angular 22 standards:** new or changed Angular code follows the official skill in `.claude/skills/angular-developer/`. Look in its `references/` only for what the diff touches. Watch for:
+   - `@Injectable({providedIn:'root'})` where `@Service()` fits;
+   - constructor injection instead of `inject()`;
+   - template members that should be `protected`, and signal APIs that should be `readonly`;
+   - `@HostListener` / `@HostBinding` or `ngClass` / `ngStyle`;
+   - `fixture.detectChanges()` in new tests.
+4. **Plan compliance:** data model, routes and design tokens match `docs/PLAN.md`. No backend, no database, no component library.
+5. **Language rules:** code in English; every user-facing string in **pt-PT**, not Brazilian Portuguese ("ecrã", "utilizador", "descarregar", "telemóvel").
+6. **Accessibility:** contrast, focus states, labels, tap target size.
+7. **Privacy:** nothing from `sources/` or `inbox/` is copied into the app or `content/`; no student names.
+8. **Scope:** the change does what the brief asked and nothing unrelated.
 
 ## Be fast (parent's standing request)
 

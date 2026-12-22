@@ -22,7 +22,7 @@ See [AGENTS.md](../AGENTS.md) for language rules: code and docs in English, UI i
 | Topic | Decision | Why |
 |---|---|---|
 | Database | **None.** Content lives as files in the repo (`content/weeks/`). | One family, one new week per weekend. Git gives history and backups for free. Can migrate to Supabase/Firebase later if uploading from a phone becomes necessary. |
-| Framework | **Angular** (latest stable, standalone components, signals), prerendered to static HTML (SSG). | Known stack; every week becomes a static page. |
+| Framework | **Angular** (latest stable, standalone components, signals), prerendered to static HTML (SSG). Code follows the official Angular skill (`.claude/skills/angular-developer/`): `@Service()`, `inject()`, default OnPush, zoneless, `whenStable()` tests. | Known stack; every week becomes a static page. |
 | Styling | **Tailwind CSS v4** with custom design tokens. No component library. | The target look (Tuckii reference) is custom neo-brutalist; Angular Material would fight it. |
 | Game | **Built in-house** quiz engine, Kahoot-like look and feel. | Kahoot has no open API for creating quizzes and is built for multiplayer with a host screen. Our own engine works for one child at home, offline, with questions generated weekly from JSON. |
 | Hosting | **Vercel**, connected to the GitHub repo (auto-deploy on push to `main`). Live at https://school-support-app-orchestrator.vercel.app/. Replaces the original Cloudflare Pages plan. | Static hosting with zero setup; the parent connected it directly. Public by decision of the parent (§3). |

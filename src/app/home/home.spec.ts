@@ -12,7 +12,6 @@ async function render(index?: ContentIndex) {
   });
   const fixture = TestBed.createComponent(Home);
   await fixture.whenStable();
-  fixture.detectChanges();
   return { fixture, el: fixture.nativeElement as HTMLElement };
 }
 
@@ -60,17 +59,17 @@ describe('Home', () => {
       Array.from(el.querySelectorAll('button')).find((b) => b.textContent?.trim() === label)!;
 
     chip('Matemática').click();
-    fixture.detectChanges();
+    await fixture.whenStable();
     expect(cardLinks(el)).toHaveLength(1);
     expect(chip('Matemática').getAttribute('aria-pressed')).toBe('true');
     expect(chip('Todas').getAttribute('aria-pressed')).toBe('false');
 
     chip('Português').click();
-    fixture.detectChanges();
+    await fixture.whenStable();
     expect(cardLinks(el)).toHaveLength(2);
 
     chip('Todas').click();
-    fixture.detectChanges();
+    await fixture.whenStable();
     expect(cardLinks(el)).toHaveLength(3);
   });
 
@@ -89,7 +88,6 @@ describe('Home', () => {
     });
     const fixture = TestBed.createComponent(Home);
     await fixture.whenStable();
-    fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('[role="alert"]')?.textContent).toContain('Não foi possível carregar as semanas');
     expect(el.querySelectorAll('ul a')).toHaveLength(0);

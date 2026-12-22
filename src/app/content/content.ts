@@ -1,5 +1,5 @@
 import { httpResource } from '@angular/common/http';
-import { Injectable, Signal } from '@angular/core';
+import { Signal, Service } from '@angular/core';
 import type { ContentIndex, Quiz, Week } from './models';
 
 /**
@@ -7,7 +7,7 @@ import type { ContentIndex, Quiz, Week } from './models';
  * Uses httpResource, so loading is tracked during prerender and the responses
  * are transferred to the browser through Angular's HTTP transfer cache.
  */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ContentService {
   readonly index = httpResource<ContentIndex>(() => '/content/index.json');
 

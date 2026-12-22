@@ -1,9 +1,8 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 /** File name plus Imprimir / Descarregar buttons; disabled with "Em preparação" when unavailable. */
 @Component({
   selector: 'app-file-actions',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <p class="font-display text-lg font-bold wrap-anywhere">{{ label() }}</p>
     @if (!available()) {

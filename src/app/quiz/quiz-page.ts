@@ -1,14 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
+import { Component, computed, effect, inject, input } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { ContentService } from '../content/content.service';
+import { ContentService } from '../content/content';
 import { QuizGame } from './quiz-game';
 
 /** Route component of /semanas/:weekId/brincar/:activityId: loads the quiz and handles errors. */
 @Component({
   selector: 'app-quiz-page',
   imports: [RouterLink, QuizGame],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (loading()) {
       <a [routerLink]="['/semanas', weekId()]" class="back-link">← Voltar à semana</a>
@@ -33,16 +32,6 @@ import { QuizGame } from './quiz-game';
       </section>
     } @else {
       <app-quiz-game [quiz]="quiz.value()!" [weekId]="weekId()" />
-    }
-  `,
-  styles: `
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 2.75rem;
-      font-weight: 800;
-      text-decoration: underline;
-      text-underline-offset: 4px;
     }
   `,
 })
@@ -80,18 +69,17 @@ export class QuizPage {
     return quiz && Array.isArray(quiz.questions) && quiz.questions.length > 0 ? 'ok' : 'broken';
   });
 
-  constructor() {
-    effect(() => {
-      if (this.loading()) return;
-      const activity = this.activity();
-      const state = this.state();
-      this.title.setTitle(
-        state === 'no-week'
-          ? 'Semana não encontrada'
-          : state === 'no-activity'
-            ? 'Jogo não encontrado'
-            : `${activity!.title}${this.subjectLabel() ? ' · ' + this.subjectLabel() : ''}`,
-      );
-    });
-  }
+  /** Keeps the document title in sync with what the page shows. */
+  private readonly syncTitle = effect(() => {
+    if (this.loading()) return;
+    const activity = this.activity();
+    const state = this.state();
+    this.title.setTitle(
+      state === 'no-week'
+        ? 'Semana não encontrada'
+        : state === 'no-activity'
+          ? 'Jogo não encontrado'
+          : `${activity!.title}${this.subjectLabel() ? ' · ' + this.subjectLabel() : ''}`,
+    );
+  });
 }

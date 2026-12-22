@@ -32,9 +32,7 @@ async function render(weekId: string, activityId: string, interceptor = contentI
 
 async function settle(fixture: ComponentFixture<unknown>) {
   await fixture.whenStable();
-  fixture.detectChanges();
   await fixture.whenStable();
-  fixture.detectChanges();
 }
 
 const q = (el: HTMLElement, sel: string) => el.querySelector<HTMLElement>(sel);
@@ -355,7 +353,7 @@ describe('QuizPage', () => {
         toggle.click();
         vi.useFakeTimers();
         byText(el, 'Começar').click();
-        fixture.detectChanges();
+        await fixture.whenStable();
         return { fixture, el };
       }
 
@@ -368,7 +366,7 @@ describe('QuizPage', () => {
       it('runs out of time: counts as wrong and shows the feedback', async () => {
         const { fixture, el } = await startTimed();
         vi.advanceTimersByTime(31_000);
-        fixture.detectChanges();
+        await fixture.whenStable();
         const result = q(el, '[aria-label=Resultado]')!;
         expect(result.textContent).toContain('O tempo acabou!');
         expect(result.textContent).toContain('A resposta certa é');
@@ -384,7 +382,7 @@ describe('QuizPage', () => {
         vi.advanceTimersByTime(3_000);
         now += 600;
         tile(el, right).click();
-        fixture.detectChanges();
+        await fixture.whenStable();
         expect(q(el, '[aria-label=Resultado]')!.textContent).toMatch(/rapidez \+4\d/);
       });
     });
