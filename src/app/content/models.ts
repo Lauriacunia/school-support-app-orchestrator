@@ -6,6 +6,11 @@ export interface Subject {
   label: string;
   /** Color name from subjects.json (pink, yellow, green, ...). */
   color: string;
+  /**
+   * Optional banner for the home card. In content/subjects.json: a path relative to content/
+   * (e.g. "subjects/matematica.webp"). In index.json: the public URL ("/content/subjects/...").
+   */
+  image?: string;
 }
 
 export interface FileRef {

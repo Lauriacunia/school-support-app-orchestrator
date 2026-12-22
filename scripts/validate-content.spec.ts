@@ -89,6 +89,18 @@ describe('validateContent', () => {
     expect(validateContent({ contentDir: FIXTURES }).errors).toEqual([]);
   });
 
+  it('errors when a subject image is missing or escapes content/', () => {
+    for (const image of ['subjects/nope.webp', '../x.png']) {
+      const dir = makeContent();
+      writeFileSync(
+        join(dir, 'subjects.json'),
+        JSON.stringify([{ id: 'portugues', label: 'Português', color: 'pink', image }]),
+      );
+      const report = validateContent({ contentDir: dir });
+      expect(report.errors.join('\n')).toContain((image.startsWith('..') ? 'inside content/' : 'not found'));
+    }
+  });
+
   it('errors when the quiz file is missing', () => {
     const report = validateContent({ contentDir: makeContent({ quiz: null }) });
     expect(report.errors.join('\n')).toContain('quiz-jogo.json" not found');

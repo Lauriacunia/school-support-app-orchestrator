@@ -7,7 +7,7 @@
 // Runs with Node's native TypeScript support (Node >= 22.18), no extra dependency.
 
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SUBJECT_COLOR_NAMES } from '../src/app/content/subject-colors.ts';
 import type { ContentIndex, Subject, Week, WeekSummary } from '../src/app/content/models.ts';
@@ -20,6 +20,7 @@ export interface BuildOptions {
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const PDF_FILE_RE = /^[^/\\]+\.pdf$/;
 const QUIZ_FILE_RE = /^quiz-.+\.json$/;
+const IMAGE_FILE_RE = /\.(png|webp|jpe?g|avif|gif)$/i;
 const PUBLIC_FILE_RE = /^(week\.json|quiz-.*\.json|.*\.pdf)$/;
 
 function fail(where: string, message: string): never {
@@ -78,6 +79,19 @@ function requireFileRef(where: string, obj: Record<string, unknown>, key: string
   };
 }
 
+/** Checks a subject image path: relative, inside contentDir, an existing image file. */
+function requireSubjectImage(where: string, contentDir: string, value: unknown): string {
+  if (typeof value !== 'string' || value.trim() === '') fail(where, '"image" must be a non-empty string');
+  const full = resolve(contentDir, value);
+  const rel = relative(resolve(contentDir), full);
+  if (isAbsolute(value) || rel === '' || rel.startsWith('..') || isAbsolute(rel)) {
+    fail(where, `"image" must be a path inside content/, got "${value}"`);
+  }
+  if (!IMAGE_FILE_RE.test(value)) fail(where, `"image" must be a png, webp, jpg, avif or gif file, got "${value}"`);
+  if (!existsSync(full)) fail(where, `image file "${value}" not found in ${contentDir}`);
+  return rel.split('\\').join('/');
+}
+
 export function readSubjects(contentDir: string): Subject[] {
   const path = join(contentDir, 'subjects.json');
   if (!existsSync(path)) fail(path, 'file not found');
@@ -87,11 +101,12 @@ export function readSubjects(contentDir: string): Subject[] {
   return raw.map((item, i) => {
     const where = `${path} [${i}]`;
     if (!isRecord(item)) fail(where, 'must be an object');
-    const subject = {
+    const subject: Subject = {
       id: requireString(where, item, 'id'),
       label: requireString(where, item, 'label'),
       color: requireString(where, item, 'color'),
     };
+    if (item['image'] !== undefined) subject.image = requireSubjectImage(where, contentDir, item['image']);
     if (!SUBJECT_COLOR_NAMES.includes(subject.color)) {
       fail(where, `unknown color "${subject.color}"; allowed: ${SUBJECT_COLOR_NAMES.join(', ')}`);
     }
@@ -147,6 +162,7 @@ export function buildContentIndex({ contentDir, outDir }: BuildOptions): Content
   // Only generated entries are removed, never the whole output directory.
   rmSync(join(outDir, 'index.json'), { force: true });
   rmSync(join(outDir, 'weeks'), { recursive: true, force: true });
+  rmSync(join(outDir, 'subjects'), { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
 
   const write = (index: ContentIndex) => {
@@ -159,7 +175,14 @@ export function buildContentIndex({ contentDir, outDir }: BuildOptions): Content
     return write({ subjects: [], weeks: [] });
   }
 
-  const subjects = readSubjects(contentDir);
+  const subjects = readSubjects(contentDir).map((subject) => {
+    if (!subject.image) return subject;
+    // Copy the image and expose its public URL instead of the content-relative path.
+    const target = join(outDir, subject.image);
+    mkdirSync(dirname(target), { recursive: true });
+    copyFileSync(join(contentDir, subject.image), target);
+    return { ...subject, image: `/content/${subject.image}` };
+  });
   const weeksDir = join(contentDir, 'weeks');
   const folders = existsSync(weeksDir)
     ? readdirSync(weeksDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)

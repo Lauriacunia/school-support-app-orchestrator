@@ -54,7 +54,8 @@ sources/                   ← git-ignored
 inbox/                     ← git-ignored; teacher's weekly files, homework photos
   2026-12-18/
 content/
-  subjects.json            ← subject list, colors, labels
+  subjects.json            ← subject list, colors, labels, optional banner image
+  subjects/                ← subject banner images (e.g. matematica.webp)
   weeks/
     2026-12-18-portugues/
       week.json
@@ -78,13 +79,15 @@ The content files are copied to the app's static assets at build time, and `buil
 
 ```json
 [
-  { "id": "portugues",      "label": "Português",      "color": "pink"   },
-  { "id": "matematica",     "label": "Matemática",     "color": "yellow" },
+  { "id": "portugues",      "label": "Português",      "color": "lilac",  "image": "subjects/portugues.webp" },
+  { "id": "matematica",     "label": "Matemática",     "color": "yellow", "image": "subjects/matematica.webp" },
   { "id": "estudo-do-meio", "label": "Estudo do Meio", "color": "green"  }
 ]
 ```
 
 Adding a subject (e.g. Inglês) means adding one entry here.
+
+The optional `image` field holds a banner for the home week cards, which the parent makes at 850×210 and stores as WebP in `content/subjects/`. The path is relative to `content/` and must stay inside it, with a png/webp/jpg/avif/gif extension, and the file must exist; any violation fails the build. The build copies the file to `public/content/subjects/` and puts its URL in `index.json`. A subject without `image` shows its emoji header.
 
 ### `content/weeks/<id>/week.json`
 
@@ -174,7 +177,7 @@ Taken from the Tuckii reference:
 - **Accessibility:** WCAG AA contrast, large tap targets (≥ 44 px), works on tablet.
 
 These become Tailwind theme tokens (`--color-pastel-pink`, `--shadow-hard`, …) so all components share them. They live in `src/styles.css` under `@theme static` (always emitted, so colors can be resolved at runtime), together with the reusable classes `card-brutal`, `pill-tag` and `btn-primary`.
-- **Subject colors** come from the `color` name in `content/subjects.json` (`pink`, `yellow`, `green`, `lilac`), mapped to the pastel tokens in `src/app/content/subject-colors.ts`, which the app and the content build script share. Adding a subject only means editing `subjects.json`; an unknown color name fails the build. Interactive chips built on `pill-tag` need `min-height` 44 px.
+- **Subject colors** come from the `color` name in `content/subjects.json` (`pink`, `yellow`, `green`, `lilac`), mapped to the pastel tokens in `src/app/content/subject-colors.ts`, which the app and the content build script share. Adding a subject only means editing `subjects.json`; an unknown color name fails the build. Current colors: Português lilac, Matemática yellow, Estudo do Meio green; the site header is pink. Interactive chips built on `pill-tag` need `min-height` 44 px.
 
 ## 8. Weekly content workflow
 

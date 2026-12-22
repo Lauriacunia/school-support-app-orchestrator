@@ -4,8 +4,8 @@ import type { ContentIndex, Quiz, Week } from '../app/content/models';
 
 export const testIndex: ContentIndex = {
   subjects: [
-    { id: 'portugues', label: 'Português', color: 'pink' },
-    { id: 'matematica', label: 'Matemática', color: 'yellow' },
+    { id: 'portugues', label: 'Português', color: 'lilac' },
+    { id: 'matematica', label: 'Matemática', color: 'yellow', image: '/content/subjects/matematica.webp' },
     { id: 'estudo-do-meio', label: 'Estudo do Meio', color: 'green' },
   ],
   weeks: [

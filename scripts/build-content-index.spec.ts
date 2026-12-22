@@ -43,6 +43,49 @@ function makeContent(overrides: Record<string, unknown> = {}, folder = baseWeek.
 
 const run = (contentDir: string) => buildContentIndex({ contentDir, outDir: join(tmp, 'out') });
 
+/** Like makeContent, with a subject entry carrying `image` (and an optional real file at `file`). */
+function makeContentWithImage(image: unknown, file?: string): string {
+  const contentDir = makeContent();
+  writeFileSync(
+    join(contentDir, 'subjects.json'),
+    JSON.stringify([{ id: 'portugues', label: 'Português', color: 'pink', image }]),
+  );
+  if (file) {
+    mkdirSync(dirname(join(contentDir, file)), { recursive: true });
+    writeFileSync(join(contentDir, file), 'img');
+  }
+  return contentDir;
+}
+
+describe('subject images', () => {
+  it('copies the image and exposes its public URL', () => {
+    const index = run(makeContentWithImage('subjects/portugues.webp', 'subjects/portugues.webp'));
+    expect(index.subjects[0].image).toBe('/content/subjects/portugues.webp');
+    expect(readFileSync(join(tmp, 'out/subjects/portugues.webp'), 'utf8')).toBe('img');
+    expect(JSON.parse(readFileSync(join(tmp, 'out/index.json'), 'utf8')).subjects[0].image).toBe(
+      '/content/subjects/portugues.webp',
+    );
+  });
+
+  it('copies the fixture image and leaves subjects without one untouched', () => {
+    const index = run(FIXTURES);
+    expect(index.subjects.find((s) => s.id === 'matematica')?.image).toBe('/content/subjects/matematica.webp');
+    expect(index.subjects.find((s) => s.id === 'portugues')).not.toHaveProperty('image');
+    expect(existsSync(join(tmp, 'out/subjects/matematica.webp'))).toBe(true);
+  });
+
+  it('fails when the image file is missing', () => {
+    expect(() => run(makeContentWithImage('subjects/nope.webp'))).toThrow(/image file "subjects\/nope.webp" not found/);
+  });
+
+  it('fails when the path leaves content/', () => {
+    const contentDir = makeContentWithImage('../secret.png');
+    writeFileSync(join(tmp, 'secret.png'), 'x');
+    expect(() => run(contentDir)).toThrow(/must be a path inside content/);
+    expect(() => run(makeContentWithImage('/etc/passwd.png'))).toThrow(/must be a path inside content/);
+  });
+});
+
 describe('buildContentIndex with fixtures', () => {
   it('sorts weeks newest first and writes index.json', () => {
     const outDir = join(tmp, 'out');

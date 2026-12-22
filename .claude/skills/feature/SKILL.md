@@ -26,6 +26,13 @@ Send the brief to `developer`. Wait for its report: files changed and lint/test/
 
 Send `reviewer` the brief, the acceptance criteria and the developer's summary of changes (not its reasoning, so the review stays independent).
 
+Keep the review **short** (the parent's standing request: about 5 minutes, 10 at most):
+- List the exact files to review.
+- Ask for one or two spot checks, not sweeps.
+- Say what is already verified and needs no re-checking.
+
+For tiny or low-risk follow-ups, the orchestrator may run lint, tests and build itself and skip the reviewer; say so in the report to the parent.
+
 - **APPROVED:** go to step 4.
 - **CHANGES REQUESTED:** send the issues back to `developer` (a new call with the brief plus the issue list), then review again. **2 rounds at most**; if issues remain, stop and report them to the user.
 

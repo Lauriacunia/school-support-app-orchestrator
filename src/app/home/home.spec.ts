@@ -34,6 +34,19 @@ describe('Home', () => {
     expect(cards[2].textContent).toContain('21 – 25 set');
   });
 
+  it('shows the subject image with an empty alt, or the emoji when there is none', async () => {
+    const { el } = await render();
+    const cards = cardLinks(el);
+    const img = cards[1].querySelector('img');
+    expect(img?.getAttribute('src')).toBe('/content/subjects/matematica.webp');
+    expect(img?.getAttribute('alt')).toBe('');
+    expect(img?.getAttribute('width')).toBe('850');
+    expect(img?.getAttribute('height')).toBe('210');
+    expect(cards[1].textContent).not.toContain('🔢');
+    expect(cards[0].querySelector('img')).toBeNull();
+    expect(cards[0].textContent).toContain('📖');
+  });
+
   it('offers "Todas" plus one chip per subject that has weeks', async () => {
     const { el } = await render();
     const chips = Array.from(el.querySelectorAll('button')).map((b) => b.textContent?.trim());

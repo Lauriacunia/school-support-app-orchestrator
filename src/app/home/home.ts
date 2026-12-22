@@ -59,6 +59,16 @@ import { subjectColor, subjectIcon } from '../content/subject-style';
               class="card-brutal block overflow-hidden"
               [routerLink]="['/semanas', week.id]"
             >
+              @if (subject?.image; as image) {
+                <img
+                  class="block aspect-[850/210] w-full border-b-[3px] border-ink object-cover"
+                  [src]="image"
+                  width="850"
+                  height="210"
+                  alt=""
+                  [attr.loading]="$index < 2 ? null : 'lazy'"
+                />
+              } @else {
               <span
                 class="flex h-24 items-center justify-center border-b-[3px] border-ink text-5xl"
                 [style.background-color]="color(subject)"
@@ -66,6 +76,7 @@ import { subjectColor, subjectIcon } from '../content/subject-style';
               >
                 {{ icon(subject) }}
               </span>
+              }
               <span class="flex flex-col items-start gap-3 p-5">
                 <span class="pill-tag" [style.background-color]="color(subject)">
                   {{ subject?.label ?? week.subject }}

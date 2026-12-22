@@ -6,7 +6,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
   imports: [RouterOutlet, RouterLink],
   template: `
     <div class="flex min-h-screen flex-col">
-      <header class="border-b-[3px] border-ink bg-pastel-lilac">
+      <header class="border-b-[3px] border-ink bg-pastel-pink">
         <div class="mx-auto flex max-w-5xl items-center px-5 py-4">
           <a
             routerLink="/"
