@@ -11,12 +11,11 @@ export const SCHOOL_YEAR_LABEL = '3.º ano · Ano letivo 2026/2027';
   selector: 'app-home',
   imports: [RouterLink],
   template: `
-    <p
-      class="pill-tag mb-3 max-w-full bg-pastel-yellow text-base"
-      data-testid="school-year"
-    >
-      {{ schoolYearLabel }}
-    </p>
+    <div class="mb-5 flex justify-end">
+      <p class="pill-tag max-w-full bg-pastel-yellow text-base" data-testid="school-year">
+        {{ schoolYearLabel }}
+      </p>
+    </div>
     <h1 class="text-4xl sm:text-5xl">Olá!</h1>
     <p class="font-hand mt-1 text-3xl text-accent-purple">
       Escolhe uma semana e vamos estudar, treinar e brincar!
