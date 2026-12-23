@@ -2,6 +2,9 @@ import { HttpErrorResponse, HttpInterceptorFn, HttpResponse } from '@angular/com
 import { of, throwError } from 'rxjs';
 import type { ContentIndex, Quiz, StudyCards, Week } from '../app/content/models';
 
+/** Week id whose test data has no `homeworkSolutions`. */
+export const NO_HOMEWORK_WEEK = '2026-10-05-matematica';
+
 export const testIndex: ContentIndex = {
   subjects: [
     { id: 'portugues', label: 'Português', color: 'lilac' },
@@ -41,7 +44,7 @@ export function testWeek(id: string): Week {
     startDate: summary?.startDate ?? '2026-09-21',
     endDate: summary?.endDate ?? '2026-09-25',
     summary: [`Primeiro ponto de ${id}.`, 'Segundo ponto.'],
-    homeworkSolutions: { file: 'homework-solutions.pdf', label: 'Soluções.pdf' },
+    ...(id === NO_HOMEWORK_WEEK ? {} : { homeworkSolutions: { file: 'homework-solutions.pdf', label: 'Soluções.pdf' } }),
     extraExercises: { file: 'extra-exercises.pdf', label: 'Fichas.pdf' },
     activities: [{ id: 'jogo', title: 'Jogo de teste', file: 'quiz-jogo.json' }],
   };

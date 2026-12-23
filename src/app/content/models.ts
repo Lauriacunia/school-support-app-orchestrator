@@ -36,7 +36,8 @@ export interface Week {
   endDate: string;
   summary: string[];
   bookPages?: number[];
-  homeworkSolutions: FileRef;
+  /** Optional: some weeks have no homework solutions. */
+  homeworkSolutions?: FileRef;
   extraExercises: FileRef;
   activities: Activity[];
 }

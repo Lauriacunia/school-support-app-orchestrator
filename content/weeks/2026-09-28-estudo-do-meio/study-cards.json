@@ -1,0 +1,77 @@
+{
+  "cards": [
+    {
+      "topic": "Década, século e milénio",
+      "icon": "⏳",
+      "explanation": [
+        "As unidades de tempo ajudam-nos a contar muitos anos de uma vez, em períodos.",
+        "Uma década tem 10 anos, um século tem 100 anos e um milénio tem 1000 anos."
+      ],
+      "examples": ["8 décadas = 80 anos", "1 século = 10 décadas", "1 milénio = 10 séculos", "300 anos = 3 séculos"],
+      "parents": {
+        "commonMistakes": [
+          "Trocar década e século: «década» tem 10 anos, «século» tem 100.",
+          "Pensar que um milénio tem 100 anos («milénio» vem de «mil»: são 1000 anos).",
+          "Nas conversões, dizer que 1 século tem 100 décadas (são 10 décadas)."
+        ],
+        "howToCheck": "Verifique com uma conta simples: se 1 década tem 10 anos, 10 décadas têm 10 × 10 = 100 anos, ou seja, 1 século.",
+        "askTheChild": "Se a bisavó fizer 100 anos, quantas décadas viveu? E quantos séculos?"
+      }
+    },
+    {
+      "topic": "Friso cronológico",
+      "icon": "📅",
+      "explanation": [
+        "O friso cronológico é uma linha onde pomos os acontecimentos pela ordem em que aconteceram.",
+        "À esquerda fica o mais antigo e à direita o mais recente, no sentido da seta."
+      ],
+      "examples": ["1952 → 1987 → 2009 → 2026", "nascer → entrar no jardim de infância → começar o 1.º ano"],
+      "parents": {
+        "commonMistakes": [
+          "Comparar só os últimos algarismos e pôr 2009 antes de 1987: compara-se o número todo, começando pelos milhares.",
+          "Pôr o ano mais recente no início do friso (a seta aponta para o futuro)."
+        ],
+        "howToCheck": "Verifique se, lendo o friso da esquerda para a direita, os anos vão sempre aumentando.",
+        "askTheChild": "Quem nasceu primeiro: uma pessoa nascida em 1985 ou uma nascida em 2015?"
+      }
+    },
+    {
+      "topic": "Numeração romana",
+      "icon": "🏛️",
+      "explanation": [
+        "Os romanos usavam letras: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500 e M = 1000.",
+        "Os símbolos principais (I, X, C, M) podem repetir-se até 3 vezes; os secundários (V, L, D) nunca se repetem.",
+        "Um símbolo de menor valor à direita soma (VI = 6); à esquerda subtrai (IV = 4). Só os símbolos principais (I, X, C) podem subtrair."
+      ],
+      "examples": ["III = 3", "VIII = 5 + 1 + 1 + 1 = 8", "IX = 10 − 1 = 9", "XL = 50 − 10 = 40", "LXXII = 72"],
+      "parents": {
+        "commonMistakes": [
+          "Repetir um símbolo 4 vezes: «IIII» em vez de IV, «XXXX» em vez de XL.",
+          "Trocar a ordem dos símbolos: «XI» (11) e «IX» (9) são números diferentes. Cada símbolo vale sempre o mesmo, seja qual for a posição (X vale sempre 10), ao contrário do nosso sistema decimal (no 20, o 2 vale 2 dezenas).",
+          "Repetir ou pôr a subtrair os símbolos secundários: «VV» em vez de X, «VX» (não existe)."
+        ],
+        "howToCheck": "Peça para decompor o número em voz alta, símbolo a símbolo (XIV = 10 + (5 − 1) = 14), e verifique cada parcela.",
+        "askTheChild": "Porque é que o número 4 se escreve IV e não IIII?"
+      }
+    },
+    {
+      "topic": "A que século pertence um ano?",
+      "icon": "🏰",
+      "explanation": [
+        "Os séculos escrevem-se em numeração romana.",
+        "Tapa os dois últimos algarismos do ano para ver o número de centenas. Se o ano termina em dois zeros, esse é o século (1500 → século XV).",
+        "Se não termina em dois zeros, soma 1 (2026 → 20 + 1 = 21 → século XXI)."
+      ],
+      "examples": ["1974 → século XX", "2000 → século XX", "2026 → século XXI", "850 → século IX", "250 a. C. → século III a. C. (a regra é a mesma)"],
+      "parents": {
+        "commonMistakes": [
+          "Esquecer de somar 1: dizer que 1974 é do século XIX (é do século XX).",
+          "Somar 1 também nos anos que terminam em dois zeros: 2000 é do século XX, não do XXI.",
+          "Escrever o século em algarismos (séc. 21) em vez de numeração romana (séc. XXI)."
+        ],
+        "howToCheck": "Verifique se o ano cabe dentro do século: o século XX vai de 1901 a 2000 e o século XXI vai de 2001 a 2100.",
+        "askTheChild": "Em que século estamos agora e como se escreve em numeração romana?"
+      }
+    }
+  ]
+}

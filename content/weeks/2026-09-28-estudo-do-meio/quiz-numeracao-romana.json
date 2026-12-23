@@ -1,0 +1,73 @@
+{
+  "title": "Detetive dos números romanos",
+  "questions": [
+    {
+      "type": "multiple-choice",
+      "prompt": "Que número representa o símbolo romano L?",
+      "options": ["5", "10", "50", "100"],
+      "answer": 2,
+      "explanation": "L vale 50. V vale 5, X vale 10 e C vale 100."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Como se escreve o número 4 em numeração romana?",
+      "options": ["IIII", "IV", "VI", "IIV"],
+      "answer": 1,
+      "explanation": "O I à esquerda do V subtrai: 5 − 1 = 4. O I só se pode repetir até 3 vezes."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Que número é XVI?",
+      "options": ["14", "16", "61", "26"],
+      "answer": 1,
+      "explanation": "Os símbolos de menor valor estão à direita, por isso somam: 10 + 5 + 1 = 16."
+    },
+    {
+      "type": "true-false",
+      "prompt": "Podemos escrever o número 10 assim: VV.",
+      "answer": false,
+      "explanation": "Os símbolos secundários (V, L e D) nunca se repetem. O número 10 escreve-se X."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Que número é XL?",
+      "options": ["60", "40", "30", "50"],
+      "answer": 1,
+      "explanation": "O X está à esquerda do L, que vale mais, por isso subtrai: 50 − 10 = 40."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Como se escreve o número 9 em numeração romana?",
+      "options": ["VIIII", "IX", "XI", "VIV"],
+      "answer": 1,
+      "explanation": "O I à esquerda do X subtrai: 10 − 1 = 9."
+    },
+    {
+      "type": "true-false",
+      "prompt": "XI e IX representam o mesmo número.",
+      "answer": false,
+      "explanation": "XI = 10 + 1 = 11 e IX = 10 − 1 = 9: a posição do I muda o valor."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Como se escreve o número 30 em numeração romana?",
+      "options": ["XXX", "XXXX", "LX", "CCC"],
+      "answer": 0,
+      "explanation": "X vale 10 e pode repetir-se até 3 vezes: 10 + 10 + 10 = 30."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Que número é XC?",
+      "options": ["110", "90", "100", "80"],
+      "answer": 1,
+      "explanation": "O X está à esquerda do C, que vale mais, por isso subtrai: 100 − 10 = 90."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Qual destes números romanos está bem escrito?",
+      "options": ["IIII", "VX", "XIX", "LL"],
+      "answer": 2,
+      "explanation": "XIX = 10 + (10 − 1) = 19. Nos outros, um símbolo repete-se 4 vezes, o V subtrai ou o L repete-se."
+    }
+  ]
+}

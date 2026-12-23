@@ -1,0 +1,72 @@
+{
+  "title": "Viagem no tempo",
+  "questions": [
+    {
+      "type": "multiple-choice",
+      "prompt": "Quantos anos tem um século?",
+      "options": ["10", "100", "1000", "50"],
+      "answer": 1,
+      "explanation": "Um século é um período de 100 anos."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Como se chama um período de 10 anos?",
+      "options": ["Século", "Milénio", "Década", "Semestre"],
+      "answer": 2,
+      "explanation": "Uma década tem 10 anos; o século tem 100 e o milénio tem 1000."
+    },
+    {
+      "type": "true-false",
+      "prompt": "Um milénio tem 1000 anos.",
+      "answer": true,
+      "explanation": "«Milénio» vem de «mil»: é um período de 1000 anos."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Quantas décadas tem um século?",
+      "options": ["1", "10", "100", "1000"],
+      "answer": 1,
+      "explanation": "Um século tem 100 anos e cada década tem 10 anos: 10 × 10 = 100, por isso são 10 décadas."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "O avô fez 60 anos. Quantas décadas já viveu?",
+      "options": ["6", "60", "16", "600"],
+      "answer": 0,
+      "explanation": "Cada década tem 10 anos: 60 anos são 6 décadas, porque 6 × 10 = 60."
+    },
+    {
+      "type": "true-false",
+      "prompt": "3 séculos são 30 anos.",
+      "answer": false,
+      "explanation": "Cada século tem 100 anos: 3 séculos são 300 anos. 30 anos são 3 décadas."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Num friso cronológico, qual destes anos fica mais à esquerda (o mais antigo)?",
+      "options": ["1999", "2008", "1958", "1985"],
+      "answer": 2,
+      "explanation": "1958 é o ano mais pequeno, por isso é o mais antigo e fica no início do friso."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "A que século pertence o ano 2026?",
+      "options": ["Século XX", "Século XXI", "Século XXII", "Século XIX"],
+      "answer": 1,
+      "explanation": "2026 tem 20 centenas e não termina em dois zeros: 20 + 1 = 21, século XXI."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "A que século pertence o ano 1700?",
+      "options": ["Século XVI", "Século XVII", "Século XVIII", "Século VII"],
+      "answer": 1,
+      "explanation": "1700 termina em dois zeros, por isso o século é o número de centenas: 17, século XVII."
+    },
+    {
+      "type": "true-false",
+      "prompt": "O ano 1974 pertence ao século XX.",
+      "answer": true,
+      "explanation": "1974 tem 19 centenas e não termina em dois zeros: 19 + 1 = 20, século XX."
+    }
+  ]
+}

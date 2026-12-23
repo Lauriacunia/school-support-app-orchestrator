@@ -377,7 +377,9 @@ export function validateContent({ contentDir, denylistPath, denylistExplicit = f
     }
 
     for (const key of ['homeworkSolutions', 'extraExercises'] as const) {
-      const { file } = week[key];
+      const ref = week[key];
+      if (ref === undefined) continue; // homeworkSolutions is optional
+      const { file } = ref;
       const hasPdf = existsSync(join(weekDir, file));
       const hasHtml = existsSync(join(weekDir, file.replace(/\.pdf$/, '.html')));
       const htmlName = file.replace(/\.pdf$/, '.html');

@@ -21,6 +21,7 @@ describe('Home', () => {
   it('renders one card per week, newest first, as links with subject and date range', async () => {
     const { el } = await render();
     expect(el.querySelector('h1')).toBeTruthy();
+    expect(el.querySelector('[data-testid="school-year"]')?.textContent?.trim()).toBe('3.º ano · Ano letivo 2026/2027');
     const cards = cardLinks(el);
     expect(cards.map((a) => a.getAttribute('href'))).toEqual([
       '/semanas/2026-12-18-portugues',

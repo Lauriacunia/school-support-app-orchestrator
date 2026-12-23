@@ -152,7 +152,7 @@ export function validateWeek(raw: unknown, folderName: string, subjects: Subject
     endDate,
     summary: summary as string[],
     ...(bookPages ? { bookPages: bookPages as number[] } : {}),
-    homeworkSolutions: requireFileRef(where, raw, 'homeworkSolutions'),
+    ...(raw['homeworkSolutions'] === undefined ? {} : { homeworkSolutions: requireFileRef(where, raw, 'homeworkSolutions') }),
     extraExercises: requireFileRef(where, raw, 'extraExercises'),
     activities,
   };
@@ -213,7 +213,7 @@ export function buildContentIndex({ contentDir, outDir }: BuildOptions): Content
       startDate: week.startDate,
       endDate: week.endDate,
       available: {
-        homeworkSolutions: existsSync(join(outWeekDir, week.homeworkSolutions.file)),
+        homeworkSolutions: week.homeworkSolutions !== undefined && existsSync(join(outWeekDir, week.homeworkSolutions.file)),
         extraExercises: existsSync(join(outWeekDir, week.extraExercises.file)),
         studyCards: existsSync(join(outWeekDir, 'study-cards.json')),
       },

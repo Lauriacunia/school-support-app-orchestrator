@@ -1,0 +1,59 @@
+{
+  "cards": [
+    {
+      "topic": "Número de sílabas",
+      "icon": "👏",
+      "explanation": [
+        "Sílaba é cada pedacinho de som que dizemos de uma só vez: bate uma palma por cada sílaba.",
+        "Monossílabo tem 1 sílaba, dissílabo tem 2, trissílabo tem 3 e polissílabo tem 4 ou mais."
+      ],
+      "examples": ["pé (monossílabo)", "ga-to (dissílabo)", "sa-pa-to (trissílabo)", "bor-bo-le-ta (polissílabo)"],
+      "parents": {
+        "commonMistakes": [
+          "Contar letras em vez de sílabas: «flor» tem 4 letras mas só 1 sílaba.",
+          "Separar consoantes que ficam juntas: «li-vro» (2 sílabas), não «liv-ro».",
+          "Chamar «polissílabo» só às palavras muito compridas: com 4 sílabas já é polissílabo (ca-der-ni-nho)."
+        ],
+        "howToCheck": "Peça para dizer a palavra devagar, batendo uma palma por sílaba, e conte as palmas em conjunto.",
+        "askTheChild": "Quantas palmas bates em «tartaruga»? E como se chama uma palavra assim?"
+      }
+    },
+    {
+      "topic": "Sílaba tónica: aguda, grave, esdrúxula",
+      "icon": "🔊",
+      "explanation": [
+        "A sílaba tónica é a que dizemos com mais força; as outras são átonas.",
+        "Conta a partir do fim: tónica na última = aguda (sofá); na penúltima = grave (janela); na antepenúltima = esdrúxula (pássaro)."
+      ],
+      "examples": ["ca-FÉ (aguda)", "bo-NE-ca (grave)", "MÉ-di-co (esdrúxula)", "fu-NIL (aguda)"],
+      "parents": {
+        "commonMistakes": [
+          "Contar a posição a partir do início da palavra: conta-se sempre a partir do fim.",
+          "Pensar que só as palavras com acento têm sílaba tónica: «funil» não tem acento, mas a tónica é «nil» (aguda).",
+          "Trocar grave e esdrúxula: «janela» é grave, «lâmpada» é esdrúxula (todas as esdrúxulas levam acento)."
+        ],
+        "howToCheck": "Peça para «chamar» a palavra como se a pessoa estivesse longe (ja-NEEE-la): a sílaba que se estica é a tónica.",
+        "askTheChild": "Em «sábado», qual é a sílaba mais forte? Então a palavra é aguda, grave ou esdrúxula?"
+      }
+    },
+    {
+      "topic": "Translineação",
+      "icon": "✂️",
+      "explanation": [
+        "Quando a palavra não cabe no fim da linha, divide-se pelas sílabas e põe-se um hífen ( - ).",
+        "Separam-se rr e ss (car- | ro); nas palavras com hífen repete-se o hífen (pica- | -pau).",
+        "Nunca se deixa uma vogal sozinha (abe- | lha, não a- | belha) e não se separam ch, lh, nh."
+      ],
+      "examples": ["sa- | pato", "gar- | rafa", "beija- | -flor", "gali- | nha", "uva (não se divide)"],
+      "parents": {
+        "commonMistakes": [
+          "Deixar uma vogal sozinha: «a- | migo» ou «lu- | a» estão errados.",
+          "Não repetir o hífen nas palavras com hífen: «couve- | flor» em vez de «couve- | -flor».",
+          "Separar ch, lh, nh ou juntar rr e ss: «galin- | ha» e «ca- | rro» em vez de «gali- | nha» e «car- | ro»."
+        ],
+        "howToCheck": "Verifique se a palavra foi cortada entre duas sílabas, se nenhuma das partes é uma vogal sozinha e se há hífen no fim da linha.",
+        "askTheChild": "Porque é que não podes dividir a palavra «uva» no fim da linha?"
+      }
+    }
+  ]
+}

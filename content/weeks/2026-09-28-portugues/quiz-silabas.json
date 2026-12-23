@@ -1,0 +1,71 @@
+{
+  "title": "Sílabas e sílaba tónica",
+  "questions": [
+    {
+      "type": "multiple-choice",
+      "prompt": "Quantas sílabas tem a palavra «borboleta»?",
+      "options": ["3", "4", "5", "2"],
+      "answer": 1,
+      "explanation": "bor-bo-le-ta: 4 sílabas, por isso é um polissílabo."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Qual destas palavras é um monossílabo?",
+      "options": ["mala", "maré", "mar", "martelo"],
+      "answer": 2,
+      "explanation": "«Mar» diz-se de uma só vez: tem 1 sílaba. Mala e maré têm 2; martelo tem 3."
+    },
+    {
+      "type": "true-false",
+      "prompt": "«Telemóvel» é uma palavra polissílaba.",
+      "answer": true,
+      "explanation": "te-le-mó-vel tem 4 sílabas: polissílabo quer dizer 4 ou mais sílabas."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Qual destas palavras é trissílaba?",
+      "options": ["sapo", "sapato", "sapatilha", "sal"],
+      "answer": 1,
+      "explanation": "sa-pa-to tem 3 sílabas. Sapo tem 2, sa-pa-ti-lha tem 4 e sal tem 1."
+    },
+    {
+      "type": "true-false",
+      "prompt": "«Livro» é um trissílabo.",
+      "answer": false,
+      "explanation": "li-vro tem 2 sílabas: é um dissílabo. O «v» e o «r» ficam juntos na mesma sílaba."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Qual é a sílaba tónica de «cenoura»?",
+      "options": ["ce", "nou", "ra"],
+      "answer": 1,
+      "explanation": "Em ce-nou-ra, a sílaba dita com mais força é «nou»."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "A palavra «médico» é…",
+      "options": ["aguda", "grave", "esdrúxula", "monossílaba"],
+      "answer": 2,
+      "explanation": "Em mé-di-co, a sílaba tónica é a antepenúltima («mé»): é uma palavra esdrúxula."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Qual destas palavras é grave?",
+      "options": ["jardim", "pássaro", "janela", "café"],
+      "answer": 2,
+      "explanation": "Em ja-ne-la, a sílaba tónica é a penúltima («ne»): é grave. Jardim e café são agudas; pássaro é esdrúxula."
+    },
+    {
+      "type": "true-false",
+      "prompt": "«Funil» é uma palavra grave.",
+      "answer": false,
+      "explanation": "Em fu-nil, a sílaba tónica é a última («nil»): é uma palavra aguda."
+    },
+    {
+      "type": "true-false",
+      "prompt": "As sílabas que se dizem com menos força chamam-se sílabas átonas.",
+      "answer": true,
+      "explanation": "A sílaba mais forte é a tónica; todas as outras são átonas. Ex.: em «bo-ne-ca», «ne» é tónica; «bo» e «ca» são átonas."
+    }
+  ]
+}

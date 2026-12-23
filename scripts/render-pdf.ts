@@ -99,6 +99,7 @@ export function listRenderJobs(contentDir: string, weekId?: string, outDir?: str
     const week = JSON.parse(readFileSync(weekPath, 'utf8')) as Week;
     for (const key of ['homeworkSolutions', 'extraExercises'] as const) {
       const ref = week[key];
+      if (key === 'homeworkSolutions' && ref === undefined) continue; // optional
       if (!ref || typeof ref.file !== 'string' || !/^[^/\\]+\.pdf$/.test(ref.file) || ref.file.includes('..')) {
         throw new Error(`${weekPath}: "${key}.file" must be a plain ".pdf" file name`);
       }

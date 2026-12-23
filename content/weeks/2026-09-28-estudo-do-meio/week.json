@@ -1,0 +1,18 @@
+{
+  "id": "2026-09-28-estudo-do-meio",
+  "subject": "estudo-do-meio",
+  "startDate": "2026-09-28",
+  "endDate": "2026-10-02",
+  "summary": [
+    "Unidades de tempo: a década (10 anos), o século (100 anos) e o milénio (1000 anos).",
+    "O friso cronológico: ordenar anos e acontecimentos do mais antigo para o mais recente.",
+    "Numeração romana: os símbolos I, V, X, L, C, D e M e as regras para repetir, somar e subtrair.",
+    "Os séculos escrevem-se em numeração romana: descobrir a que século pertence um ano (2026 → século XXI)."
+  ],
+  "bookPages": [2, 3],
+  "extraExercises": { "file": "extra-exercises.pdf", "label": "Fichas de Trabalho Extra - Estudo do Meio.pdf" },
+  "activities": [
+    { "id": "unidades-de-tempo", "title": "Viagem no tempo", "file": "quiz-unidades-de-tempo.json" },
+    { "id": "numeracao-romana", "title": "Detetive dos números romanos", "file": "quiz-numeracao-romana.json" }
+  ]
+}

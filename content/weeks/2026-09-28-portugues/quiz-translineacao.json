@@ -1,0 +1,71 @@
+{
+  "title": "Mudar de linha",
+  "questions": [
+    {
+      "type": "multiple-choice",
+      "prompt": "Como se chama a divisão de uma palavra quando não cabe no fim da linha?",
+      "options": ["Divisão silábica", "Translineação", "Pontuação", "Acentuação"],
+      "answer": 1,
+      "explanation": "Dividir a palavra no fim da linha, com um hífen ( - ), chama-se translineação."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Qual é a translineação correta de «carro»?",
+      "options": ["ca- | rro", "car- | ro", "carr- | o", "c- | arro"],
+      "answer": 1,
+      "explanation": "As consoantes dobradas separam-se: car- | ro."
+    },
+    {
+      "type": "true-false",
+      "prompt": "Na translineação, as letras «ss» ficam sempre juntas.",
+      "answer": false,
+      "explanation": "As consoantes dobradas (rr, ss) separam-se, como em pás- | saro."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Qual é a forma correta de translinear «abelha»?",
+      "options": ["a- | belha", "abe- | lha", "abel- | ha", "ab- | elha"],
+      "answer": 1,
+      "explanation": "a-be-lha: o «a» não pode ficar sozinho e o «lh» não se separa, por isso só abe- | lha está certo."
+    },
+    {
+      "type": "true-false",
+      "prompt": "A palavra «uva» não se pode dividir no fim da linha.",
+      "answer": true,
+      "explanation": "u-va: se a dividíssemos, o «u» ficaria sozinho no fim da linha, e isso não se faz."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Como se faz a translineação de «couve-flor», dividindo no hífen?",
+      "options": ["couve- | flor", "couve | -flor", "couve- | -flor", "cou- | veflor"],
+      "answer": 2,
+      "explanation": "Nas palavras com hífen, o hífen repete-se no início da linha seguinte: couve- | -flor."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Qual destas translineações está errada?",
+      "options": ["ter- | ra", "gali- | nha", "galin- | ha", "esco- | la"],
+      "answer": 2,
+      "explanation": "O «nh» não se separa: escreve-se gali- | nha ou ga- | linha."
+    },
+    {
+      "type": "true-false",
+      "prompt": "Podemos translinear «lua» assim: lu- | a.",
+      "answer": false,
+      "explanation": "Em lu-a, o «a» ficaria sozinho no início da linha; por isso «lua» não se divide."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Onde se pode dividir a palavra «chocolate»?",
+      "options": ["choc- | olate", "cho- | colate", "chocol- | ate", "ch- | ocolate"],
+      "answer": 1,
+      "explanation": "Divide-se pelas sílabas (cho-co-la-te): cho- | colate está certo."
+    },
+    {
+      "type": "true-false",
+      "prompt": "Os grupos «ch», «lh» e «nh» separam-se na translineação.",
+      "answer": false,
+      "explanation": "«ch», «lh» e «nh» representam um só som e ficam sempre juntos: bo- | lacha, fo- | lha, ni- | nho."
+    }
+  ]
+}

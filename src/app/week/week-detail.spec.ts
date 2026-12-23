@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { throwError } from 'rxjs';
-import { contentInterceptor } from '../../testing/content-fixtures';
+import { contentInterceptor, NO_HOMEWORK_WEEK, testIndex } from '../../testing/content-fixtures';
 import { WeekDetail } from './week-detail';
 
 async function render(weekId: string, interceptor = contentInterceptor()) {
@@ -71,6 +71,27 @@ describe('WeekDetail', () => {
     expect(el.querySelectorAll('button:disabled')).toHaveLength(4);
     expect(el.querySelectorAll('a[download]')).toHaveLength(0);
     expect(el.textContent?.match(/Em preparação/g)).toHaveLength(2);
+  });
+
+  it('shows a neutral message instead of the buttons when the week has no homework solutions', async () => {
+    const index = {
+      ...testIndex,
+      weeks: [
+        {
+          id: NO_HOMEWORK_WEEK,
+          subject: 'matematica',
+          startDate: '2026-10-05',
+          endDate: '2026-10-09',
+          available: { homeworkSolutions: false, extraExercises: true, studyCards: false },
+        },
+      ],
+    };
+    const { el } = await render(NO_HOMEWORK_WEEK, contentInterceptor(index));
+    const block = el.querySelector('#sec-homework')?.parentElement;
+    expect(block?.textContent).toContain('Sem soluções de TPC nesta semana.');
+    expect(block?.textContent).not.toContain('Em preparação');
+    expect(block?.querySelector('app-file-actions')).toBeNull();
+    expect(el.querySelectorAll('a[download]')).toHaveLength(1);
   });
 
   it('handles one available and one missing PDF independently', async () => {

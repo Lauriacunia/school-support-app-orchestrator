@@ -1,0 +1,72 @@
+{
+  "title": "Mestre dos relógios",
+  "questions": [
+    {
+      "type": "multiple-choice",
+      "prompt": "Quantos minutos tem uma hora?",
+      "options": ["24", "30", "60", "100"],
+      "answer": 2,
+      "explanation": "1 hora tem 60 minutos, tal como 1 minuto tem 60 segundos."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Quantos minutos tem um quarto de hora?",
+      "options": ["4", "15", "25", "30"],
+      "answer": 1,
+      "explanation": "Dividimos 60 minutos em 4 partes iguais: 60 : 4 = 15 minutos."
+    },
+    {
+      "type": "true-false",
+      "prompt": "Um dia tem 24 horas.",
+      "answer": true,
+      "explanation": "Um dia tem 24 horas: 12 horas até ao meio-dia e mais 12 até à meia-noite."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "No relógio de ponteiros, o ponteiro pequeno está no 4 e o ponteiro grande está no 12. Que horas são?",
+      "options": ["4h00", "12h04", "4h12", "12h20"],
+      "answer": 0,
+      "explanation": "O ponteiro pequeno marca as horas (4) e o grande no 12 marca 0 minutos: são 4h00."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "O ponteiro grande está no 3. Quantos minutos marca?",
+      "options": ["3 minutos", "15 minutos", "30 minutos", "45 minutos"],
+      "answer": 1,
+      "explanation": "Os minutos contam-se de 5 em 5: 5, 10, 15. No 3 são 15 minutos."
+    },
+    {
+      "type": "true-false",
+      "prompt": "O ponteiro grande do relógio marca as horas.",
+      "answer": false,
+      "explanation": "O ponteiro grande marca os minutos; o ponteiro pequeno marca as horas."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "O relógio digital marca 20:00. Como dizemos esta hora?",
+      "options": ["Duas horas da tarde", "Oito horas da manhã", "Oito horas da noite", "Dez horas da noite"],
+      "answer": 2,
+      "explanation": "Depois do meio-dia tiramos 12: 20 − 12 = 8. São oito horas da noite."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Que hora é a meia-noite no relógio digital?",
+      "options": ["00:00", "12:00", "06:00", "23:00"],
+      "answer": 0,
+      "explanation": "A meia-noite é o início do dia: 00:00. O 12:00 é o meio-dia."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "O relógio marca 10:59:50. Que horas marca 10 segundos depois?",
+      "options": ["10:59:60", "10:60:00", "11:00:00", "11:59:00"],
+      "answer": 2,
+      "explanation": "50 s + 10 s = 60 s = 1 minuto; 59 min + 1 min = 60 min = 1 hora. Ficam 11:00:00."
+    },
+    {
+      "type": "true-false",
+      "prompt": "Às 9h45 também se diz «um quarto para as dez».",
+      "answer": true,
+      "explanation": "Às 9h45 faltam 15 minutos (um quarto de hora) para as 10h00."
+    }
+  ]
+}

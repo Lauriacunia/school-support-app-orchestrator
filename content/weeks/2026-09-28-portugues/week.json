@@ -1,0 +1,18 @@
+{
+  "id": "2026-09-28-portugues",
+  "subject": "portugues",
+  "startDate": "2026-09-28",
+  "endDate": "2026-10-02",
+  "summary": [
+    "Classificação das palavras quanto ao número de sílabas: monossílabos, dissílabos, trissílabos e polissílabos.",
+    "Sílaba tónica e sílabas átonas; palavras agudas, graves e esdrúxulas (trabalho de casa, p. 2).",
+    "Translineação: dividir a palavra no fim da linha, respeitando a divisão silábica, separando as consoantes dobradas, repetindo o hífen e sem deixar uma vogal sozinha."
+  ],
+  "bookPages": [2, 3],
+  "homeworkSolutions": { "file": "homework-solutions.pdf", "label": "Português - 28 set a 2 out.pdf" },
+  "extraExercises": { "file": "extra-exercises.pdf", "label": "Fichas de Trabalho Extra - Português.pdf" },
+  "activities": [
+    { "id": "silabas", "title": "Sílabas e sílaba tónica", "file": "quiz-silabas.json" },
+    { "id": "translineacao", "title": "Mudar de linha", "file": "quiz-translineacao.json" }
+  ]
+}

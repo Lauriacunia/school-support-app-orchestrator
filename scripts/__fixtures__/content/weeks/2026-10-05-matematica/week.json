@@ -1,0 +1,11 @@
+{
+  "id": "2026-10-05-matematica",
+  "subject": "matematica",
+  "startDate": "2026-10-05",
+  "endDate": "2026-10-09",
+  "summary": ["Resumo de Matemática sem TPC de teste."],
+  "extraExercises": { "file": "extra-exercises.pdf", "label": "Fichas de teste.pdf" },
+  "activities": [
+    { "id": "jogo", "title": "Jogo de teste", "file": "quiz-jogo.json" }
+  ]
+}

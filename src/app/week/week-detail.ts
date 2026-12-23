@@ -53,12 +53,16 @@ import { FileActions } from './file-actions';
             Soluções dos Trabalhos de Casa
           </h2>
           <div class="mt-4">
-            <app-file-actions
-              [label]="w.homeworkSolutions.label"
-              [url]="fileUrl(w.homeworkSolutions.file)"
-              [available]="summary()!.available.homeworkSolutions"
-              (print)="print(w.homeworkSolutions.file)"
-            />
+            @if (w.homeworkSolutions; as solutions) {
+              <app-file-actions
+                [label]="solutions.label"
+                [url]="fileUrl(solutions.file)"
+                [available]="summary()!.available.homeworkSolutions"
+                (print)="print(solutions.file)"
+              />
+            } @else {
+              <p class="font-hand text-2xl text-accent-purple">Sem soluções de TPC nesta semana.</p>
+            }
           </div>
         </section>
 

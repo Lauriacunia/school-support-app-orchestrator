@@ -55,3 +55,4 @@ Also check:
 - Verification result: answers matched, or what was fixed or flagged
 - How to preview it (`npm start` → `/semanas/<id>`), if the app exists
 - Reminder: review the changes and commit them yourself (agents never commit)
+- If `content/weeks/` now holds about 4–5 or more distinct weeks (by start date) and the home organization in `docs/PLAN.md` §9 Phase 4 is still unticked, remind the parent and offer to implement it through the `feature` skill. Ask first: group by term or by month?

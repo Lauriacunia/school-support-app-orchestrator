@@ -1,0 +1,20 @@
+{
+  "id": "2026-09-28-matematica",
+  "subject": "matematica",
+  "startDate": "2026-09-28",
+  "endDate": "2026-10-02",
+  "summary": [
+    "Hora, minuto e segundo: 1 dia = 24 h, 1 h = 60 min, 1 min = 60 s; meia hora = 30 min e um quarto de hora = 15 min.",
+    "Ler as horas num relógio de ponteiros: o ponteiro pequeno marca as horas, o grande marca os minutos e o mais fino marca os segundos.",
+    "As 24 horas do dia no relógio digital: manhã, tarde e noite (18h00 são as seis horas da tarde; 12h00 é o meio-dia; 0h00 é a meia-noite).",
+    "O horário: uma tabela com os dias e as horas de início e de fim de atividades ou serviços.",
+    "Calcular durações: quanto tempo dura uma atividade, quanto tempo falta e a que horas termina."
+  ],
+  "bookPages": [27, 28],
+  "homeworkSolutions": { "file": "homework-solutions.pdf", "label": "Matemática - 28 set a 2 out.pdf" },
+  "extraExercises": { "file": "extra-exercises.pdf", "label": "Fichas de Trabalho Extra - Matemática.pdf" },
+  "activities": [
+    { "id": "relogios", "title": "Mestre dos relógios", "file": "quiz-relogios.json" },
+    { "id": "horarios", "title": "Detetive dos horários", "file": "quiz-horarios.json" }
+  ]
+}

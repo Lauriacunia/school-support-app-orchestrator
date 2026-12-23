@@ -92,6 +92,7 @@ describe('buildContentIndex with fixtures', () => {
     const index = buildContentIndex({ contentDir: FIXTURES, outDir });
     expect(index.weeks.map((w) => w.id)).toEqual([
       '2026-12-18-portugues',
+      '2026-10-05-matematica',
       '2026-09-28-matematica',
       '2026-09-21-portugues',
     ]);
@@ -105,6 +106,14 @@ describe('buildContentIndex with fixtures', () => {
     expect(math?.available).toEqual({ homeworkSolutions: false, extraExercises: true, studyCards: false });
     const pt = index.weeks.find((w) => w.id === '2026-09-21-portugues');
     expect(pt?.available).toEqual({ homeworkSolutions: true, extraExercises: true, studyCards: true });
+  });
+
+  it('accepts a week without homeworkSolutions and marks it unavailable', () => {
+    const index = run(FIXTURES);
+    const week = index.weeks.find((w) => w.id === '2026-10-05-matematica');
+    expect(week?.available).toEqual({ homeworkSolutions: false, extraExercises: false, studyCards: false });
+    expect(() => run(makeContent({ homeworkSolutions: undefined }))).not.toThrow();
+    expect(() => run(makeContent({ homeworkSolutions: { file: 'x.pdf' } }))).toThrow(/label/);
   });
 
   it('copies study-cards.json and flags it only where it exists', () => {
@@ -161,7 +170,6 @@ describe('buildContentIndex validation', () => {
 
   it('rejects missing required fields', () => {
     expect(() => run(makeContent({ summary: undefined }))).toThrow(/summary/);
-    expect(() => run(makeContent({ homeworkSolutions: undefined }))).toThrow(/homeworkSolutions/);
     expect(() => run(makeContent({ extraExercises: { file: 'x.pdf' } }))).toThrow(/label/);
     expect(() => run(makeContent({ activities: undefined }))).toThrow(/activities/);
   });

@@ -1,0 +1,78 @@
+{
+  "title": "Detetive dos horários",
+  "questions": [
+    {
+      "type": "multiple-choice",
+      "prompt": "O que é um horário?",
+      "options": [
+        "Um relógio que se põe na parede",
+        "Uma tabela com os dias e as horas das atividades",
+        "Uma lista de compras",
+        "Um calendário só com os meses do ano"
+      ],
+      "answer": 1,
+      "explanation": "Um horário mostra os dias e as horas em que se fazem atividades ou em que um serviço está aberto."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "A aula de natação começa às 17h00 e termina às 17h45. Quanto tempo dura?",
+      "options": ["15 minutos", "45 minutos", "1 hora", "1 hora e 45 minutos"],
+      "answer": 1,
+      "explanation": "Das 17h00 às 17h45 passam 45 minutos (três quartos de hora)."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "A piscina abre às 9h00 e fecha às 13h00. Quantas horas está aberta?",
+      "options": ["3 horas", "4 horas", "9 horas", "13 horas"],
+      "answer": 1,
+      "explanation": "Das 9h00 às 13h00 passam 4 horas: 13 − 9 = 4."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "O museu abre às 10h00 e fecha às 17h30. Quanto tempo está aberto?",
+      "options": ["7 horas", "7 horas e 30 minutos", "8 horas", "17 horas e 30 minutos"],
+      "answer": 1,
+      "explanation": "Das 10h00 às 17h00 são 7 horas, e até às 17h30 mais 30 minutos: 7 horas e 30 minutos."
+    },
+    {
+      "type": "true-false",
+      "prompt": "Uma loja fecha às 19h00. Às oito horas da noite ainda está aberta.",
+      "answer": false,
+      "explanation": "As oito horas da noite são as 20h00, depois das 19h00, quando a loja já fechou."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "Uma aula termina às 10h30 e a seguinte começa às 10h45. Quanto tempo dura o intervalo?",
+      "options": ["5 minutos", "15 minutos", "30 minutos", "45 minutos"],
+      "answer": 1,
+      "explanation": "Das 10h30 às 10h45 passam 15 minutos (um quarto de hora)."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "O jogo de futebol começa às 16h30 e dura 1 hora e meia. A que horas termina?",
+      "options": ["17h00", "17h30", "18h00", "18h30"],
+      "answer": 2,
+      "explanation": "16h30 + 1 hora = 17h30; 17h30 + 30 minutos = 18h00."
+    },
+    {
+      "type": "true-false",
+      "prompt": "Num horário, se um dia da semana diz «Encerrado», o serviço não abre nesse dia.",
+      "answer": true,
+      "explanation": "«Encerrado» quer dizer fechado: nesse dia o serviço não abre."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "São 14h50. Quantos minutos faltam para as 15h00?",
+      "options": ["5 minutos", "10 minutos", "15 minutos", "50 minutos"],
+      "answer": 1,
+      "explanation": "Das 14h50 às 15h00 passam 10 minutos: 50 + 10 = 60 minutos, que é 1 hora certa."
+    },
+    {
+      "type": "multiple-choice",
+      "prompt": "O autocarro parte às 8h40 e a viagem dura 25 minutos. A que horas chega?",
+      "options": ["8h65", "9h05", "9h15", "9h25"],
+      "answer": 1,
+      "explanation": "8h40 + 20 minutos = 9h00; mais 5 minutos = 9h05."
+    }
+  ]
+}

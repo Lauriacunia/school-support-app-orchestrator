@@ -91,6 +91,8 @@ The optional `image` field holds a banner for the home week cards, which the par
 
 ### `content/weeks/<id>/week.json`
 
+`homeworkSolutions` is optional (a week may have no homework for the subject, or its book may be missing); when absent, the week page shows «Sem soluções de TPC nesta semana.» in that block. `extraExercises` stays required.
+
 A "week" is a **date range**, not an ISO week: it can span holidays (e.g. 18 Dec – 4 Jan).
 
 ```json
@@ -185,6 +187,8 @@ URL slugs are user-facing, so they are in pt-PT.
 | `/semanas/:weekId/estudar` | Study cards ("Cartões de estudo") |
 | `/revisao` | Test review: pick subject + weeks → mixed quiz (phase 2) |
 
+**Home heading:** a yellow pill above the `h1` reads «3.º ano · Ano letivo 2026/2027» (the `SCHOOL_YEAR_LABEL` constant in `src/app/home/home.ts`; change it once a year).
+
 **Home card** (based on the "Helpful guides" cards): colored top band in the subject color with an illustration or icon; the bottom shows the subject pill tag (e.g. `PORTUGUÊS`) and the date range ("18 dez – 4 jan").
 
 **Week detail** (based on the wireframe, styled like the numbered cards):
@@ -265,6 +269,14 @@ These become Tailwind theme tokens (`--color-pastel-pink`, `--shadow-hard`, …)
 - [x] PDFs for the first week (2026-09-21) rendered
 
 **Phase 4: Extras**
+- Home organization, planned for when there are about 4–5 weeks of content (parent's decision, 2026-12-23):
+  - Highlight the current week at the top ("Esta semana").
+  - Group the weeks **by month** with headers (Setembro, Outubro…). Parent's decision, 2026-12-23.
+  - Collapse earlier months behind "Ver semanas anteriores".
+  - Keep the subject filters.
+  - Later, separate by school year (2026/27…).
+  - Not planned: `@defer`, virtual scroll or pagination. At about 100 cards a year the cost is negligible. `index.json` is about 0.5 KB per week, there are only 3 cached banner images, and banners already lazy-load from the third card.
+  - Newest-first sorting already exists (`build-content-index`).
 - Test review mode (`/revisao`)
 - Progress in `localStorage`: week done, best score, and a self-check that mirrors the workbook ("Estudei e pratiquei!" / "Já sei!" / "Tenho dúvidas!")
 - More question types (`order`, `tap-syllables`, `fill-blank`)
@@ -286,8 +298,15 @@ The project is built and fed by a Claude Code multi-agent setup:
 
 ## 11. Open questions
 
-- Are there subjects beyond Português, Matemática and Estudo do Meio (e.g. Inglês)? The model supports more; only `subjects.json` changes.
-- Does one teacher file cover several subjects at once? If so, one inbox entry produces several week folders.
+- Inglês appears in some TPC lists. We have no Inglês books, so it is skipped for now. The model supports more subjects; only `subjects.json` changes.
+- One teacher file covers several subjects, so one inbox entry produces several week folders. A subject gets a week folder when it appears in "A estudar" or has TPC we can solve. Estudo do Meio is included (parent's decision, 2026-12-23).
+- **Homework from books we don't have yet (parent will upload them later).** Skipped for now; complete these weeks when the material arrives:
+  - 2026-10-05 Português: Livro de Fichas, Ficha 2 (pp. 4–5).
+  - 2026-10-12 Português: Livro de Fichas, Ficha 6 (p. 10). Matemática: Manual de Matemática p. A2 (decomposição e composição; leitura de numerais).
+  - 2026-10-19 Estudo do Meio: Livro de Fichas, Fichas 5 (p. 11) and 6 (p. 12).
+  - 2026-11-23 Português: Livro de Fichas, Ficha de consolidação da Missão 2 (pp. 34–37).
+  - 2026-09-28 Português: "Ficha Autocorretiva de Escrita" (glued in the class notebook).
+  - Inglês: 2026-10-19, 2026-10-26, 2026-11-30.
 - Illustrations for the cards: simple icons per subject, or generated mascot-style illustrations like the reference?
 - **Missing homework, week 2026-09-21 (Matemática):** the "perímetro" sheet is not in our workbook and the parent does not have it, so its solutions are left out for now.
 - **Unknown URLs on Vercel:** home, weeks and quizzes are all prerendered. Check after the next deploy what Vercel serves for an unknown quiz or week URL (its own 404 page or our friendly message).

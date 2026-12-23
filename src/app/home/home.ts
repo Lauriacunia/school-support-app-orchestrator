@@ -4,10 +4,19 @@ import { ContentService } from '../content/content';
 import { formatDateRange } from '../content/date-range';
 import { subjectColor, subjectIcon } from '../content/subject-style';
 
+/** Grade and school year shown above the home heading. Update once a year. */
+export const SCHOOL_YEAR_LABEL = '3.º ano · Ano letivo 2026/2027';
+
 @Component({
   selector: 'app-home',
   imports: [RouterLink],
   template: `
+    <p
+      class="pill-tag mb-3 max-w-full bg-pastel-yellow text-base"
+      data-testid="school-year"
+    >
+      {{ schoolYearLabel }}
+    </p>
     <h1 class="text-4xl sm:text-5xl">Olá!</h1>
     <p class="font-hand mt-1 text-3xl text-accent-purple">
       Escolhe uma semana e vamos estudar, treinar e brincar!
@@ -99,6 +108,7 @@ import { subjectColor, subjectIcon } from '../content/subject-style';
   `,
 })
 export class Home {
+  protected readonly schoolYearLabel = SCHOOL_YEAR_LABEL;
   protected readonly content = inject(ContentService);
   protected readonly selected = signal<string | null>(null);
 

@@ -145,6 +145,13 @@ describe('validateContent', () => {
     expect(report.errors).toEqual([]);
   });
 
+  it('passes for a week without homeworkSolutions, but still checks it when present', () => {
+    const dir = makeContent({ week: { homeworkSolutions: undefined }, files: ['extra-exercises.html'] });
+    expect(validateContent({ contentDir: dir }).errors).toEqual([]);
+    const missing = makeContent({ files: ['extra-exercises.html'] });
+    expect(validateContent({ contentDir: missing }).errors.join('\n')).toContain('homeworkSolutions');
+  });
+
   it('passes for the fixtures', () => {
     expect(validateContent({ contentDir: FIXTURES }).errors).toEqual([]);
   });

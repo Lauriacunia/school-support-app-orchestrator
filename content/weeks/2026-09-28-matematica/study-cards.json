@@ -1,0 +1,122 @@
+{
+  "cards": [
+    {
+      "topic": "Hora, minuto e segundo",
+      "icon": "⏱️",
+      "explanation": [
+        "Um dia tem 24 horas, uma hora tem 60 minutos e um minuto tem 60 segundos.",
+        "Meia hora são 30 minutos e um quarto de hora são 15 minutos."
+      ],
+      "examples": [
+        "1 h = 60 min",
+        "1 min = 60 s",
+        "½ h = 30 min",
+        "¼ h = 15 min",
+        "2 h = 120 min"
+      ],
+      "parents": {
+        "commonMistakes": [
+          "Pensar que uma hora tem 100 minutos: depois de 59 minutos não vem 60, vem a hora seguinte (8h59 → 9h00).",
+          "Confundir «meia hora» (30 min) com «um quarto de hora» (15 min).",
+          "Trocar minutos com segundos, por exemplo pensar que 60 segundos são 60 minutos: 60 s = 1 min."
+        ],
+        "howToCheck": "Peça para mostrar no relógio de casa: o ponteiro grande dá uma volta inteira numa hora (60 minutos) e meia volta em meia hora.",
+        "askTheChild": "Quantos minutos tem meia hora? E um quarto de hora?"
+      }
+    },
+    {
+      "topic": "Ler o relógio de ponteiros",
+      "icon": "🕒",
+      "explanation": [
+        "O ponteiro pequeno marca as horas, o grande marca os minutos e o mais fino marca os segundos.",
+        "Para os minutos, conta de 5 em 5 a partir do 12: no 1 são 5, no 2 são 10, no 3 são 15."
+      ],
+      "examples": [
+        "Pequeno no 7, grande no 12 → 7h00",
+        "Pequeno entre o 3 e o 4, grande no 6 → 3h30",
+        "Grande no 9 → 45 minutos",
+        "Fino no 4 → 20 segundos"
+      ],
+      "parents": {
+        "commonMistakes": [
+          "Trocar os ponteiros: ler o ponteiro grande como horas.",
+          "Ler o número para onde o ponteiro grande aponta como minutos (no 3 ler «3 minutos» em vez de 15).",
+          "Quando o ponteiro pequeno está quase a chegar a um número, ler já essa hora: 7h55 lido como 8h55."
+        ],
+        "howToCheck": "Verifique com um relógio de ponteiros em casa ou com um relógio desenhado: peça para dizer primeiro as horas (ponteiro pequeno) e só depois os minutos (ponteiro grande, de 5 em 5).",
+        "askTheChild": "Se o ponteiro pequeno está entre o 2 e o 3, já são 3 horas?"
+      }
+    },
+    {
+      "topic": "As 24 horas do dia",
+      "icon": "🌗",
+      "explanation": [
+        "O relógio digital conta as horas de 0 a 23: 12h00 é o meio-dia e 0h00 é a meia-noite.",
+        "Depois do meio-dia, tiramos 12 para dizer a hora da tarde ou da noite: 18h00 são as seis horas da tarde."
+      ],
+      "examples": [
+        "8h00 → oito horas da manhã",
+        "14h00 → duas horas da tarde",
+        "21h30 → nove e meia da noite",
+        "12h15 → meio-dia e um quarto",
+        "0h30 → meia-noite e meia"
+      ],
+      "parents": {
+        "commonMistakes": [
+          "Confundir manhã e tarde: 7h00 (sete da manhã) e 19h00 (sete da tarde).",
+          "Pensar que a meia-noite é 12h00; no relógio digital, a meia-noite é 0h00 (00:00) e 12h00 é o meio-dia.",
+          "Escrever a hora no formato de outros países (7:30 PM); em Portugal usa-se 19h30 ou 19:30."
+        ],
+        "howToCheck": "Peça para dizer a hora de momentos reais do dia (jantar, deitar) nas duas formas: «oito da noite» e «20h00».",
+        "askTheChild": "A que horas almoças, no relógio digital? E como se diz essa hora por palavras?"
+      }
+    },
+    {
+      "topic": "O horário",
+      "icon": "🗓️",
+      "explanation": [
+        "Um horário é uma tabela com os dias e as horas em que se fazem atividades ou em que um serviço está aberto.",
+        "Procura o dia e a hora nas linhas e colunas da tabela e vê onde se cruzam."
+      ],
+      "examples": [
+        "Horário das aulas da escola",
+        "Horário da piscina",
+        "Horário dos comboios",
+        "«Encerrado» = fechado nesse dia"
+      ],
+      "parents": {
+        "commonMistakes": [
+          "Ler a linha ou a coluna errada; ajuda pôr um dedo no dia e outro na hora e juntá-los na tabela.",
+          "Esquecer os dias que não aparecem no horário (por exemplo, o domingo) ou que dizem «Encerrado».",
+          "Confundir a hora de início com a hora de fim."
+        ],
+        "howToCheck": "Use um horário verdadeiro (das aulas, do supermercado ou da biblioteca) e peça para dizer a que horas abre e fecha num certo dia.",
+        "askTheChild": "Neste horário, como sabes em que dia há uma certa atividade?"
+      }
+    },
+    {
+      "topic": "Calcular durações",
+      "icon": "⏳",
+      "explanation": [
+        "Para saber quanto tempo passou, conta para a frente desde a hora de início até à hora de fim.",
+        "Primeiro chega à hora certa, depois conta as horas inteiras e por fim os minutos que faltam.",
+        "Para saber a hora de fim, parte da hora de início e conta para a frente o tempo que passa."
+      ],
+      "examples": [
+        "13h25 → 15h25: 2 horas",
+        "11h10 → 13h40: 2 horas e 30 minutos",
+        "8h50 → 10h15: 1 hora e 25 minutos",
+        "16h35 + 50 min = 17h25"
+      ],
+      "parents": {
+        "commonMistakes": [
+          "Subtrair as horas como números normais (10h15 − 8h50 calculado como 1015 − 850 = 165): uma hora tem 60 minutos, não 100.",
+          "Escrever minutos acima de 59, como «8h65»; aos 60 minutos passa-se para a hora seguinte.",
+          "Esquecer os minutos e contar só as horas (11h10 às 13h40 = 2 horas)."
+        ],
+        "howToCheck": "Verifique contando para a frente em voz alta, aos bocados, numa reta do tempo desenhada ou num relógio: até à hora certa, depois as horas inteiras e depois os minutos que sobram (a escola ensina este método de «contar para a frente»).",
+        "askTheChild": "Se uma aula começa às 10h40 e acaba às 11h20, quanto tempo durou?"
+      }
+    }
+  ]
+}

@@ -70,7 +70,10 @@ describe('isAllowedRequest', () => {
 describe('listRenderJobs', () => {
   it('lists both documents of every week with their sources', () => {
     const jobs = listRenderJobs(FIXTURES);
-    expect(jobs).toHaveLength(6);
+    expect(jobs).toHaveLength(7);
+    expect(jobs.filter((j) => j.weekId === '2026-10-05-matematica').map((j) => j.pdfPath.split('/').pop())).toEqual([
+      'extra-exercises.pdf',
+    ]);
     const job = jobs.find((j) => j.weekId === '2026-09-21-portugues' && j.pdfPath.endsWith('homework-solutions.pdf'));
     expect(job?.htmlPath).toMatch(/homework-solutions\.html$/);
     expect(job?.label).toBe('Soluções de teste.pdf');
