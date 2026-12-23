@@ -4,7 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { normalizeForMatch, normalizePathForMatch, validateContent, validateQuiz } from './validate-content.ts';
+import { normalizeForMatch, normalizePathForMatch, validateContent, validateQuiz, validateStudyCards } from './validate-content.ts';
 
 const FIXTURES = resolve(dirname(fileURLToPath(import.meta.url)), '__fixtures__/content');
 const WEEK = '2026-09-21-portugues';
@@ -79,6 +79,66 @@ describe('validateQuiz', () => {
   });
 });
 
+const card = {
+  topic: 'Acentos',
+  icon: '✏️',
+  explanation: ['Uma frase.'],
+  examples: ['café', 'avô'],
+  parents: { commonMistakes: ['Erro.'], howToCheck: 'Verificar.', askTheChild: 'Porquê?' },
+};
+
+describe('validateStudyCards', () => {
+  const cards = (c: unknown) => validateStudyCards({ cards: [c] }, 'study-cards.json');
+  const without = (key: string) => Object.fromEntries(Object.entries(card).filter(([k]) => k !== key));
+
+  it('accepts a full card, and a card with only the required fields', () => {
+    expect(cards(card)).toEqual([]);
+    expect(cards(without('parents'))).toEqual([]);
+    expect(cards(without('icon'))).toEqual([]);
+    // Variation selector, ZWJ sequence, skin tone and flag each count as one emoji.
+    for (const icon of ['📖', '✏️', '👨‍👩‍👧', '👍🏽', '🇵🇹']) expect(cards({ ...card, icon })).toEqual([]);
+    expect(cards({ ...card, parents: { howToCheck: 'Só isto.' } })).toEqual([]);
+  });
+
+  it.each([
+    ['non-object file', () => validateStudyCards([], 'f'), 'must be an object'],
+    ['unknown top-level key', () => validateStudyCards({ cards: [card], extra: 1 }, 'f'), 'unknown key "extra"'],
+    ['no cards', () => validateStudyCards({ cards: [] }, 'f'), '"cards" must be a non-empty array'],
+    ['non-object card', () => cards('x'), 'must be an object'],
+    ['unknown card key', () => cards({ ...card, color: 'red' }), 'unknown key "color"'],
+    ['missing topic', () => cards(without('topic')), '"topic" must be a non-empty string'],
+    ['empty topic', () => cards({ ...card, topic: ' ' }), '"topic" must be a non-empty string'],
+    ['long topic', () => cards({ ...card, topic: 'x'.repeat(41) }), 'at most 40 characters'],
+    ['empty icon', () => cards({ ...card, icon: '' }), '"icon" must be a single emoji'],
+    ['two emoji', () => cards({ ...card, icon: '✏️📖' }), '"icon" must be a single emoji'],
+    ['text icon', () => cards({ ...card, icon: 'ab' }), '"icon" must be a single emoji'],
+    ['one letter icon', () => cards({ ...card, icon: 'a' }), '"icon" must be a single emoji'],
+    ['non-string icon', () => cards({ ...card, icon: 5 }), '"icon" must be a single emoji'],
+    ['no explanation', () => cards({ ...card, explanation: [] }), '"explanation" must be an array with 1 to 3'],
+    ['four explanations', () => cards({ ...card, explanation: ['a', 'b', 'c', 'd'] }), '"explanation"'],
+    ['blank explanation', () => cards({ ...card, explanation: [' '] }), 'every item of "explanation"'],
+    ['one example', () => cards({ ...card, examples: ['a'] }), '"examples" must be an array with 2 to 5'],
+    ['six examples', () => cards({ ...card, examples: ['a', 'b', 'c', 'd', 'e', 'f'] }), '"examples"'],
+    ['non-string example', () => cards({ ...card, examples: ['a', 2] }), 'every item of "examples"'],
+    ['parents not an object', () => cards({ ...card, parents: 'x' }), '(parents): must be an object'],
+    ['unknown parents key', () => cards({ ...card, parents: { tip: 'x' } }), '(parents): unknown key "tip"'],
+    ['empty commonMistakes', () => cards({ ...card, parents: { commonMistakes: [] } }), '"commonMistakes" must be an array with 1 to 3'],
+    ['four commonMistakes', () => cards({ ...card, parents: { commonMistakes: ['a', 'b', 'c', 'd'] } }), '"commonMistakes"'],
+    ['howToCheck not a string', () => cards({ ...card, parents: { howToCheck: ['x'] } }), '"howToCheck"'],
+    ['askTheChild not a string', () => cards({ ...card, parents: { askTheChild: 3 } }), '"askTheChild"'],
+  ])('rejects %s', (_name, run, text) => {
+    const errors = run();
+    expect(errors.length).toBeGreaterThan(0);
+    expect(errors.join('\n')).toContain(text);
+  });
+
+  it('names the file and the card index', () => {
+    const errors = validateStudyCards({ cards: [card, { ...card, topic: '' }] }, 'study-cards.json');
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain('study-cards.json (cards[1])');
+  });
+});
+
 describe('validateContent', () => {
   it('passes for valid content', () => {
     const report = validateContent({ contentDir: makeContent() });
@@ -99,6 +159,19 @@ describe('validateContent', () => {
       const report = validateContent({ contentDir: dir });
       expect(report.errors.join('\n')).toContain((image.startsWith('..') ? 'inside content/' : 'not found'));
     }
+  });
+
+  it('validates study-cards.json when present and names the card', () => {
+    const dir = makeContent();
+    expect(validateContent({ contentDir: dir }).errors).toEqual([]);
+    const path = join(dir, 'weeks', WEEK, 'study-cards.json');
+    writeFileSync(path, JSON.stringify({ cards: [card, { ...card, examples: ['só um'] }] }));
+    const errors = validateContent({ contentDir: dir }).errors.join('\n');
+    expect(errors).toContain('study-cards.json (cards[1])');
+    writeFileSync(path, '{ nope');
+    expect(validateContent({ contentDir: dir }).errors.join('\n')).toContain('cannot read JSON');
+    writeFileSync(path, JSON.stringify({ cards: [card] }));
+    expect(validateContent({ contentDir: dir }).errors).toEqual([]);
   });
 
   it('errors when the quiz file is missing', () => {

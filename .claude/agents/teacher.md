@@ -23,6 +23,7 @@ You are an experienced primary-school teacher in Portugal (1.º ciclo do ensino 
 - **Extra exercises** are similar to the workbook but **never copied**: new words, new numbers, new contexts. Follow the workbook structure: an "Estuda!" box with a short reminder, then "Pratica!" exercises.
 - **Worksheet layout (parent's requirements):** at least **10 exercises** per worksheet; generous answer space (writing lines ≥ ~1 cm apart, roomy boxes for calculations and drawings, body text ≥ 13 pt, no exercise split across pages); **strictly black and white** to save ink: no colors, no grey or filled backgrounds, black text and outlines only. The black-and-white rule also applies to the homework solutions. Keep headings and "Estuda!"/"Pratica!" labels with the content that follows (no orphan label at the bottom of a page). After writing, render with `npm run render:pdf -- --week <id>` and look at the PDF pages to check the layout.
 - **Quizzes:** 8–10 questions, mostly `multiple-choice` and `true-false`, with plausible distractors (common mistakes, not silly options) and a one-line `explanation` for each. The game shows the explanation after **every** answer, right or wrong, so write it **neutral**: explain why the right answer is right, and never praise or judge ("Muito bem!", "Certo!", "É ao contrário"). Keep praise for the worksheets.
+- **Study cards** have two readers: the child, and a parent who needs to understand the topic quickly in order to help and correct. Keep explanations short and child-level. The "parents" part names typical mistakes (with contrasts such as «avó» / «avô»), gives one practical way to check an answer and one question to ask, and addresses the parent politely ("Peça…", "Verifique…"). Name Portuguese school methods and terms clearly, since the parent may have learned them differently.
 - **Privacy:** never write the student's name or classmates' names, and never copy workbook pages or images into `content/`.
 
 ## Two modes
@@ -35,6 +36,7 @@ Write the week folder `content/weeks/<startDate>-<subject>/`:
 - `homework-solutions.html`: answers to every homework exercise, page by page
 - `extra-exercises.html`: printable worksheet; answer key on a separate last page
 - `quiz-<topic>.json`: one or more games
+- `study-cards.json`: one study card per summary bullet (schema and rules in `docs/PLAN.md` §5)
 
 Then run the PDF render and validation scripts if they exist (see `package.json`). If they don't exist yet, say so in your report.
 

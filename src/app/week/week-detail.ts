@@ -39,6 +39,12 @@ import { FileActions } from './file-actions';
               <li>{{ item }}</li>
             }
           </ul>
+          @if (summary()!.available.studyCards) {
+            <a class="btn-primary mt-5" [routerLink]="['/semanas', w.id, 'estudar']">
+              <span aria-hidden="true">🃏</span>
+              Cartões de estudo
+            </a>
+          }
         </section>
 
         <section class="card-brutal min-w-0 p-5 sm:p-6" aria-labelledby="sec-homework">

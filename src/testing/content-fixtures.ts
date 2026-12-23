@@ -1,6 +1,6 @@
 import { HttpErrorResponse, HttpInterceptorFn, HttpResponse } from '@angular/common/http';
 import { of, throwError } from 'rxjs';
-import type { ContentIndex, Quiz, Week } from '../app/content/models';
+import type { ContentIndex, Quiz, StudyCards, Week } from '../app/content/models';
 
 export const testIndex: ContentIndex = {
   subjects: [
@@ -14,21 +14,21 @@ export const testIndex: ContentIndex = {
       subject: 'portugues',
       startDate: '2026-12-18',
       endDate: '2027-01-04',
-      available: { homeworkSolutions: true, extraExercises: true },
+      available: { homeworkSolutions: true, extraExercises: true, studyCards: false },
     },
     {
       id: '2026-09-28-matematica',
       subject: 'matematica',
       startDate: '2026-09-28',
       endDate: '2026-10-02',
-      available: { homeworkSolutions: false, extraExercises: false },
+      available: { homeworkSolutions: false, extraExercises: false, studyCards: false },
     },
     {
       id: '2026-09-21-portugues',
       subject: 'portugues',
       startDate: '2026-09-21',
       endDate: '2026-09-25',
-      available: { homeworkSolutions: true, extraExercises: false },
+      available: { homeworkSolutions: true, extraExercises: false, studyCards: true },
     },
   ],
 };
@@ -62,6 +62,27 @@ export const testQuiz: Quiz = {
   ],
 };
 
+export const testStudyCards: StudyCards = {
+  cards: [
+    {
+      topic: 'Acentos gráficos',
+      icon: '✏️',
+      explanation: ['O acento mostra a sílaba mais forte.', 'Agudo abre o som.'],
+      examples: ['café', 'avô', 'árvore'],
+      parents: {
+        commonMistakes: ['Trocar «avó» por «avô».', 'Esquecer o acento em «árvore».'],
+        howToCheck: 'Peça para dizer a palavra em voz alta.',
+        askTheChild: 'Qual é a diferença entre «avó» e «avô»?',
+      },
+    },
+    {
+      topic: 'Sílabas',
+      explanation: ['Uma sílaba é um som que se diz de uma vez.'],
+      examples: ['ca-sa', 'pa-pel'],
+    },
+  ],
+};
+
 /** Serves the test content from memory so components can use the real ContentService. */
 export function contentInterceptor(index: ContentIndex = testIndex): HttpInterceptorFn {
   return (req) => {
@@ -76,6 +97,10 @@ export function contentInterceptor(index: ContentIndex = testIndex): HttpInterce
     const quizMatch = /^\/content\/weeks\/([^/]+)\/quiz-jogo\.json$/.exec(url);
     if (quizMatch && index.weeks.some((w) => w.id === decodeURIComponent(quizMatch[1]))) {
       return of(new HttpResponse({ status: 200, body: testQuiz }));
+    }
+    const cardsMatch = /^\/content\/weeks\/([^/]+)\/study-cards\.json$/.exec(url);
+    if (cardsMatch && index.weeks.some((w) => w.id === decodeURIComponent(cardsMatch[1]) && w.available.studyCards)) {
+      return of(new HttpResponse({ status: 200, body: testStudyCards }));
     }
     return throwError(() => new HttpErrorResponse({ status: 404, url }));
   };

@@ -80,6 +80,81 @@ export function validateQuiz(raw: unknown, where: string): string[] {
   return errors;
 }
 
+const TOPIC_MAX_LENGTH = 40;
+const CARD_KEYS = ['topic', 'icon', 'explanation', 'examples', 'parents'];
+const PARENTS_KEYS = ['commonMistakes', 'howToCheck', 'askTheChild'];
+
+const GRAPHEMES = new Intl.Segmenter('pt-PT', { granularity: 'grapheme' });
+
+/** One grapheme (ZWJ sequences and variation selectors count as one) that contains an emoji. */
+function isSingleEmoji(value: unknown): boolean {
+  if (typeof value !== 'string') return false;
+  return [...GRAPHEMES.segment(value)].length === 1 && /[\p{Extended_Pictographic}\p{Regional_Indicator}]/u.test(value);
+}
+
+function unknownKeys(obj: Record<string, unknown>, allowed: string[]): string[] {
+  return Object.keys(obj).filter((k) => !allowed.includes(k));
+}
+
+/** Checks a string array field with a length range; pushes one message per problem. */
+function checkStringList(errors: string[], at: string, obj: Record<string, unknown>, key: string, min: number, max: number): void {
+  const list = obj[key];
+  if (!Array.isArray(list) || list.length < min || list.length > max) {
+    errors.push(`${at}: "${key}" must be an array with ${min} to ${max} items`);
+  } else if (list.some((s) => typeof s !== 'string' || s.trim() === '')) {
+    errors.push(`${at}: every item of "${key}" must be a non-empty string`);
+  }
+}
+
+/** Returns one message per problem found in a parsed study-cards.json (docs/PLAN.md section 5). */
+export function validateStudyCards(raw: unknown, where: string): string[] {
+  const errors: string[] = [];
+  if (!isRecord(raw)) return [`${where}: study cards must be an object`];
+  for (const key of unknownKeys(raw, ['cards'])) errors.push(`${where}: unknown key "${key}"`);
+  const cards = raw['cards'];
+  if (!Array.isArray(cards) || cards.length === 0) {
+    errors.push(`${where}: "cards" must be a non-empty array`);
+    return errors;
+  }
+  cards.forEach((card: unknown, i) => {
+    const at = `${where} (cards[${i}])`;
+    if (!isRecord(card)) {
+      errors.push(`${at}: must be an object`);
+      return;
+    }
+    for (const key of unknownKeys(card, CARD_KEYS)) errors.push(`${at}: unknown key "${key}"`);
+    const topic = card['topic'];
+    if (typeof topic !== 'string' || topic.trim() === '') {
+      errors.push(`${at}: "topic" must be a non-empty string`);
+    } else if ([...topic].length > TOPIC_MAX_LENGTH) {
+      errors.push(`${at}: "topic" must have at most ${TOPIC_MAX_LENGTH} characters, got ${[...topic].length}`);
+    }
+    const icon = card['icon'];
+    if (icon !== undefined && !isSingleEmoji(icon)) {
+      errors.push(`${at}: "icon" must be a single emoji when present, got ${JSON.stringify(icon)}`);
+    }
+    checkStringList(errors, at, card, 'explanation', 1, 3);
+    checkStringList(errors, at, card, 'examples', 2, 5);
+
+    const parents = card['parents'];
+    if (parents === undefined) return;
+    const pat = `${at} (parents)`;
+    if (!isRecord(parents)) {
+      errors.push(`${pat}: must be an object when present`);
+      return;
+    }
+    for (const key of unknownKeys(parents, PARENTS_KEYS)) errors.push(`${pat}: unknown key "${key}"`);
+    if (parents['commonMistakes'] !== undefined) checkStringList(errors, pat, parents, 'commonMistakes', 1, 3);
+    for (const key of ['howToCheck', 'askTheChild']) {
+      const value = parents[key];
+      if (value !== undefined && (typeof value !== 'string' || value.trim() === '')) {
+        errors.push(`${pat}: "${key}" must be a non-empty string when present`);
+      }
+    }
+  });
+  return errors;
+}
+
 function listFiles(dir: string): string[] {
   const out: string[] = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -293,6 +368,12 @@ export function validateContent({ contentDir, denylistPath, denylistExplicit = f
       }
       const quiz = readJsonSafe(quizPath, errors);
       if (quiz !== undefined) errors.push(...validateQuiz(quiz, quizPath));
+    }
+
+    const cardsPath = join(weekDir, 'study-cards.json');
+    if (existsSync(cardsPath)) {
+      const cards = readJsonSafe(cardsPath, errors);
+      if (cards !== undefined) errors.push(...validateStudyCards(cards, cardsPath));
     }
 
     for (const key of ['homeworkSolutions', 'extraExercises'] as const) {

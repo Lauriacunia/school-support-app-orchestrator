@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "topic": "Acentos gráficos",
+      "icon": "✏️",
+      "explanation": ["O acento mostra a sílaba mais forte.", "Agudo abre o som."],
+      "examples": ["café", "avô", "árvore"],
+      "parents": {
+        "commonMistakes": ["Trocar «avó» por «avô»."],
+        "howToCheck": "Peça para dizer a palavra em voz alta.",
+        "askTheChild": "Qual é a diferença entre «avó» e «avô»?"
+      }
+    },
+    {
+      "topic": "Sílabas",
+      "explanation": ["Uma sílaba é um som que se diz de uma vez."],
+      "examples": ["ca-sa", "pa-pel"]
+    }
+  ]
+}

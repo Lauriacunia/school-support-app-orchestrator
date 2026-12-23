@@ -135,6 +135,40 @@ A "week" is a **date range**, not an ISO week: it can span holidays (e.g. 18 Dec
 }
 ```
 
+### Study cards (`study-cards.json`, optional, one per week)
+
+Short explanations of each topic in the week's summary. They serve the child, and the parent who needs to understand a topic quickly to help and correct. Everything is pt-PT. The file is written by the teacher agent; if it is missing, the week page doesn't show the button.
+
+```json
+{
+  "cards": [
+    {
+      "topic": "Acentos gráficos",
+      "icon": "✏️",
+      "explanation": [
+        "O acento mostra a sílaba que se diz com mais força.",
+        "Agudo (´) abre o som; circunflexo (^) fecha o som."
+      ],
+      "examples": ["café", "avô", "árvore"],
+      "parents": {
+        "commonMistakes": ["Trocar o acento agudo pelo circunflexo: «avô» / «avó»."],
+        "howToCheck": "Peça para dizer a palavra em voz alta e bater palmas na sílaba mais forte.",
+        "askTheChild": "Qual é a diferença entre «avó» e «avô»?"
+      }
+    }
+  ]
+}
+```
+
+Rules:
+- One card per topic in `summary`, in the same order: about 3–6 cards.
+- `topic` is short (≤ 40 characters).
+- `icon` is one optional emoji.
+- `explanation` is 1–3 short sentences, in words a child of 8 understands.
+- `examples` has 2–5 short items.
+- `parents` is optional. `commonMistakes` has 1–3 items. `howToCheck` is one sentence. `askTheChild` is one question.
+- Never copy text from the workbooks.
+
 Question types:
 - **v1:** `multiple-choice`, `true-false`
 - **v2:** `order` (put items in order), `tap-syllables` (split a word), `fill-blank`
@@ -148,16 +182,19 @@ URL slugs are user-facing, so they are in pt-PT.
 | `/` | Home: grid of week cards, newest first, filter chips by subject |
 | `/semanas/:weekId` | Week detail |
 | `/semanas/:weekId/brincar/:activityId` | Quiz game |
+| `/semanas/:weekId/estudar` | Study cards ("Cartões de estudo") |
 | `/revisao` | Test review: pick subject + weeks → mixed quiz (phase 2) |
 
 **Home card** (based on the "Helpful guides" cards): colored top band in the subject color with an illustration or icon; the bottom shows the subject pill tag (e.g. `PORTUGUÊS`) and the date range ("18 dez – 4 jan").
 
 **Week detail** (based on the wireframe, styled like the numbered cards):
 - Header: date range + subject tag
-- `01` Resumo dos Conteúdos: bullet list
+- `01` Resumo dos Conteúdos: bullet list, plus a "Cartões de estudo" button when the week has `study-cards.json`
 - `02` Soluções dos Trabalhos de Casa: file name + Imprimir / Descarregar buttons
 - `03` Exercícios Complementares: file name + Imprimir / Descarregar buttons
 - `04` Vamos Brincar!: list of activities, each one opens the game
+
+**Study cards page:** a header with the date range and subject tag, and a back link to the week. Below, a grid of open cards (one column on phones, two on wide screens), one per topic: icon and topic, explanation, examples as chips, and a collapsed "Para os pais" section (`<details>`) with common mistakes, how to check and a question to ask.
 
 **Quiz game:** one question at a time, four big colored answer tiles with shapes (Kahoot style), optional countdown, points and a streak counter, instant feedback with the explanation, and a celebration screen at the end with the score. A 🔊 button reads the question aloud with the browser's pt-PT voice (Web Speech API).
 

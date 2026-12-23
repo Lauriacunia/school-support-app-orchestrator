@@ -1,0 +1,98 @@
+{
+  "cards": [
+    {
+      "topic": "Acentos gráficos e til",
+      "icon": "✏️",
+      "explanation": [
+        "O acento mostra a sílaba que se diz com mais força.",
+        "No a, e, o: agudo (´) = som aberto (café, avó), circunflexo (^) = som fechado (avô, você); no i e no u é sempre agudo (música, saúde).",
+        "O acento grave (`) aparece sobretudo em «à» (vou à praia) e o til (~) mostra que o som é nasal (mãe, pão)."
+      ],
+      "examples": ["sofá", "pêssego", "à noite", "irmã", "melão"],
+      "parents": {
+        "commonMistakes": [
+          "Trocar o acento agudo pelo circunflexo: «avó» (a mãe do pai ou da mãe) / «avô» (o pai do pai ou da mãe).",
+          "Esquecer o til: «mae», «pao» em vez de «mãe», «pão».",
+          "Confundir «e» (liga palavras) com «é» (do verbo ser): «O pai é alto e forte.»"
+        ],
+        "howToCheck": "Se a palavra leva acento, peça para a ler em voz alta: no a, e, o, som aberto → agudo (´), som fechado → circunflexo (^).",
+        "askTheChild": "Na frase «O pai é alto e forte», qual dos dois «e» tem acento, e porquê?"
+      }
+    },
+    {
+      "topic": "Nasais: m ou n; ‑am ou ‑ão",
+      "icon": "👃",
+      "explanation": [
+        "Antes de «p» e «b» escreve-se «m» (campo, sombra); antes das outras consoantes escreve-se «n» (canto, fundo).",
+        "Nos verbos, se a última sílaba é fraca (átona), escreve-se «‑am»: ontem cantaram, hoje cantam.",
+        "Se a última sílaba é forte (tónica), escreve-se «‑ão»: amanhã cantarão."
+      ],
+      "examples": ["tampa", "embrulho", "tenda", "saltaram (ontem)", "saltarão (amanhã)"],
+      "parents": {
+        "commonMistakes": [
+          "Escrever «n» antes de «p» ou «b»: «canpo» em vez de «campo», «senbre» em vez de «sempre».",
+          "Trocar as terminações: «Ontem eles saltarão» em vez de «Ontem eles saltaram».",
+          "Pensar que «‑ão» é só para o futuro: «são», «estão», «vão» e «dão» também acabam em «‑ão», porque a última sílaba é forte."
+        ],
+        "howToCheck": "Peça para dizer o verbo em voz alta e bater palmas na sílaba mais forte: se for a última, escreve-se «‑ão»; se não for, escreve-se «‑am».",
+        "askTheChild": "Porque é que «tambor» se escreve com «m» e «cantor» com «n»?"
+      }
+    },
+    {
+      "topic": "À, há ou ah",
+      "icon": "💬",
+      "explanation": [
+        "«À» tem acento grave e é a junção de «a» + «a»: se trocares por uma palavra masculina, fica «ao» (vou à praia / vou ao parque).",
+        "«Há» é do verbo haver: dá para trocar por «existe(m)» ou «havia», e também se usa para tempo que já passou (há dois dias).",
+        "«Ah» não tem acento e mostra espanto ou admiração: «Ah! Que susto!»"
+      ],
+      "examples": ["Fomos à feira.", "Há bolo no frigorífico.", "Saí de casa há uma hora.", "Ah! Já percebi!"],
+      "parents": {
+        "commonMistakes": [
+          "Usar «à» no lugar do verbo: «À muitos peixes no lago» em vez de «Há muitos peixes no lago».",
+          "Esquecer o acento grave: «Vou a piscina» em vez de «Vou à piscina».",
+          "Usar «há» para o futuro: «Volto há uma hora» ✗ → «Volto daqui a uma hora»; «há uma hora» é só para o passado («Saí há uma hora»)."
+        ],
+        "howToCheck": "Verifique se dá para trocar por «existe(m)» ou «havia», ou se fala de tempo passado (é «há»); se, com uma palavra masculina, ficaria «ao» (é «à»); se é uma exclamação de espanto (é «ah»).",
+        "askTheChild": "Na frase «___ um gato sentado ___ porta», que palavras faltam e porquê?"
+      }
+    },
+    {
+      "topic": "Adjetivos qualificativos",
+      "icon": "🎨",
+      "explanation": [
+        "O adjetivo qualificativo diz como é um nome: dá-lhe uma qualidade ou uma característica.",
+        "O adjetivo concorda com o nome em género (masculino ou feminino) e em número (singular ou plural); alguns, como «feliz», não mudam no feminino."
+      ],
+      "examples": ["um gato preto", "uma gata preta", "uns gatos pretos", "umas gatas pretas", "uma tarde quente"],
+      "parents": {
+        "commonMistakes": [
+          "Não fazer a concordância: «as janelas aberto» em vez de «as janelas abertas».",
+          "Confundir o nome com o adjetivo: em «o vestido azul», o adjetivo é «azul», não «vestido».",
+          "Achar que todos os adjetivos mudam no feminino: «um rapaz feliz» / «uma rapariga feliz» (alguns ficam iguais)."
+        ],
+        "howToCheck": "Peça para fazer a pergunta «Como é?» (ou «Como são?») ao nome: a palavra que responde é o adjetivo, e deve estar no mesmo género e número do nome.",
+        "askTheChild": "Se em vez de «o bolo» disseres «as bolachas», como fica «o bolo delicioso»?"
+      }
+    },
+    {
+      "topic": "Nomes, sinónimos e antónimos",
+      "icon": "📚",
+      "explanation": [
+        "Nome próprio: nome de uma pessoa, terra, rio ou animal em particular; escreve-se com letra maiúscula (Faro, Douro).",
+        "Nome comum: nome de qualquer coisa, pessoa ou animal (mesa, gato); nome comum coletivo: uma só palavra para um conjunto (rebanho = conjunto de ovelhas).",
+        "Sinónimos têm sentido parecido (feliz – contente); antónimos têm sentido contrário (cheio – vazio)."
+      ],
+      "examples": ["Évora (nome próprio)", "caderno (nome comum)", "rebanho (nome comum coletivo)", "rápido – veloz (sinónimos)", "alto – baixo (antónimos)"],
+      "parents": {
+        "commonMistakes": [
+          "Escrever nomes próprios com minúscula: «évora» em vez de «Évora».",
+          "Pensar que o coletivo é só o plural: «ovelhas» é o plural de «ovelha»; «rebanho» é um nome coletivo (está no singular, mas quer dizer um grupo).",
+          "Trocar sinónimos e antónimos: «grande – pequeno» são antónimos, não sinónimos."
+        ],
+        "howToCheck": "Para os sinónimos, peça para trocar uma palavra pela outra numa frase e verifique se o sentido se mantém.",
+        "askTheChild": "Qual é a diferença entre «ovelhas» e «rebanho»?"
+      }
+    }
+  ]
+}

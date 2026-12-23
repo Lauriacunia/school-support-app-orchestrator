@@ -1,6 +1,6 @@
 import { httpResource } from '@angular/common/http';
 import { Signal, Service } from '@angular/core';
-import type { ContentIndex, Quiz, Week } from './models';
+import type { ContentIndex, Quiz, StudyCards, Week } from './models';
 
 /**
  * Loads the generated content (see scripts/build-content-index.ts).
@@ -25,6 +25,14 @@ export class ContentService {
       const id = weekId();
       const name = file();
       return id && name ? this.fileUrl(id, name) : undefined;
+    });
+  }
+
+  /** Must be called in an injection context. Idle while `enabled` is false (the week has no cards). */
+  studyCards(weekId: Signal<string | undefined>, enabled: Signal<boolean>) {
+    return httpResource<StudyCards>(() => {
+      const id = weekId();
+      return id && enabled() ? this.fileUrl(id, 'study-cards.json') : undefined;
     });
   }
 

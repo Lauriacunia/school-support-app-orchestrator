@@ -78,7 +78,12 @@ describe('listRenderJobs', () => {
   });
 
   it('flags a missing html source', () => {
-    const jobs = listRenderJobs(FIXTURES, '2026-09-21-portugues');
+    const week = join(tmp, 'weeks', '2026-09-21-portugues');
+    mkdirSync(week, { recursive: true });
+    const source = join(FIXTURES, 'weeks', '2026-09-21-portugues');
+    writeFileSync(join(week, 'week.json'), readFileSync(join(source, 'week.json')));
+    writeFileSync(join(week, 'homework-solutions.html'), '<p>source</p>');
+    const jobs = listRenderJobs(tmp, '2026-09-21-portugues');
     expect(jobs.map((j) => [j.pdfPath.split('/').pop(), j.missingHtml])).toEqual([
       ['homework-solutions.pdf', false],
       ['extra-exercises.pdf', true],

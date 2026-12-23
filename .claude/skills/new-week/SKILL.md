@@ -1,6 +1,6 @@
 ---
 name: new-week
-description: Turn the teacher's weekly file into week content for the app (summary, homework solutions, extra exercises, quizzes). Use when the user provides a teacher file or a folder in inbox/.
+description: Turn the teacher's weekly file into week content for the app (summary, study cards, homework solutions, extra exercises, quizzes). Use when the user provides a teacher file or a folder in inbox/.
 argument-hint: <inbox folder or teacher file>
 ---
 
@@ -33,6 +33,8 @@ For each subject, a **new** `teacher` call in verify mode. The brief includes:
 - an explicit instruction **not** to read `homework-solutions.html`
 - copies of the `quiz-*.json` files with `answer` and `explanation` removed (write them to the scratchpad), with the instruction not to read the originals
 
+- the path to `study-cards.json`, with the instruction to check every explanation and example for correctness and clarity (this is a review, not a blind solve)
+
 Compare its answers with `homework-solutions.html`, the extra-exercises answer key and the quiz `answer` fields:
 - **All match:** go on.
 - **Differences:** send them back to the create-mode teacher (a new call, with the list of differences and both answers) to decide and fix. If it's still unclear after that, flag it to the user. Don't guess.
@@ -42,7 +44,7 @@ Compare its answers with `homework-solutions.html`, the extra-exercises answer k
 Run the content validation and PDF render scripts if they exist (check `package.json`). If they don't exist yet, report that the PDFs are pending and that the `feature` skill should be used to build them (phase 3 of the plan).
 
 Also check:
-- `week.json` and the quiz files parse and follow `docs/PLAN.md` §5
+- `week.json`, the quiz files and `study-cards.json` parse and follow `docs/PLAN.md` §5
 - every file referenced in `week.json` exists
 - no student names and nothing copied from `sources/`
 

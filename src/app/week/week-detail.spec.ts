@@ -37,6 +37,19 @@ describe('WeekDetail', () => {
     expect(bullets).toEqual(['Primeiro ponto de 2026-09-21-portugues.', 'Segundo ponto.']);
   });
 
+  it('shows the study cards button when the week has study cards', async () => {
+    const { el } = await render('2026-09-21-portugues');
+    const link = el.querySelector<HTMLAnchorElement>('#sec-summary ~ a');
+    expect(link?.textContent?.replace(/\s+/g, ' ').trim()).toBe('🃏 Cartões de estudo');
+    expect(link?.getAttribute('href')).toBe('/semanas/2026-09-21-portugues/estudar');
+    expect(link?.querySelector('[aria-hidden=true]')?.textContent).toBe('🃏');
+  });
+
+  it('hides the study cards button when the week has none', async () => {
+    const { el } = await render('2026-12-18-portugues');
+    expect(el.textContent).not.toContain('Cartões de estudo');
+  });
+
   it('links to the activities', async () => {
     const { el } = await render('2026-09-21-portugues');
     const link = el.querySelector<HTMLAnchorElement>('#sec-play ~ ul a');

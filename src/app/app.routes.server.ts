@@ -6,13 +6,16 @@ import type { ContentIndex, Week } from './content/models';
 const outDir = () => resolve(process.env['CONTENT_OUT_DIR'] ?? 'public/content');
 
 /** Reads the index written by scripts/build-content-index.ts (build time only). */
-async function readWeekIds(): Promise<string[]> {
+async function readWeekSummaries(): Promise<ContentIndex['weeks']> {
   try {
-    const index = JSON.parse(await readFile(join(outDir(), 'index.json'), 'utf8')) as ContentIndex;
-    return index.weeks.map((w) => w.id);
+    return (JSON.parse(await readFile(join(outDir(), 'index.json'), 'utf8')) as ContentIndex).weeks;
   } catch {
     return [];
   }
+}
+
+async function readWeekIds(): Promise<string[]> {
+  return (await readWeekSummaries()).map((w) => w.id);
 }
 
 /** Every week/activity pair, from the generated week.json files. */
@@ -39,6 +42,13 @@ export const serverRoutes: ServerRoute[] = [
     path: 'semanas/:weekId/brincar/:activityId',
     renderMode: RenderMode.Prerender,
     getPrerenderParams: readActivityParams,
+  },
+  {
+    path: 'semanas/:weekId/estudar',
+    renderMode: RenderMode.Prerender,
+    // Only weeks that have a study-cards.json.
+    getPrerenderParams: async () =>
+      (await readWeekSummaries()).filter((w) => w.available.studyCards).map((w) => ({ weekId: w.id })),
   },
   { path: '**', renderMode: RenderMode.Prerender },
 ];

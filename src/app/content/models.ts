@@ -45,6 +45,8 @@ export interface Week {
 export interface WeekFilesAvailability {
   homeworkSolutions: boolean;
   extraExercises: boolean;
+  /** True when the week folder has a study-cards.json. */
+  studyCards: boolean;
 }
 
 /** What the home page needs about a week. */
@@ -84,4 +86,29 @@ export type Question = MultipleChoiceQuestion | TrueFalseQuestion;
 export interface Quiz {
   title: string;
   questions: Question[];
+}
+
+/** Notes that help a parent understand a topic and correct the child. */
+export interface StudyCardParents {
+  /** 1 to 3 items. */
+  commonMistakes?: string[];
+  howToCheck?: string;
+  askTheChild?: string;
+}
+
+export interface StudyCard {
+  /** Short title, at most 40 characters. */
+  topic: string;
+  /** One optional emoji. */
+  icon?: string;
+  /** 1 to 3 short sentences. */
+  explanation: string[];
+  /** 2 to 5 short items. */
+  examples: string[];
+  parents?: StudyCardParents;
+}
+
+/** Content of study-cards.json: one card per topic of the week summary. */
+export interface StudyCards {
+  cards: StudyCard[];
 }

@@ -6,6 +6,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { contentInterceptor } from '../testing/content-fixtures';
 import { routes } from './app.routes';
 import { Home } from './home/home';
+import { StudyCardsPage } from './study/study-cards-page';
 import { QuizPage } from './quiz/quiz-page';
 
 describe('routes', () => {
@@ -33,5 +34,13 @@ describe('routes', () => {
     const el = harness.routeNativeElement as HTMLElement;
     await harness.fixture.whenStable();
     expect(el.querySelector('h1')?.textContent).toContain('Jogo de teste');
+  });
+
+  it('shows the study cards for the study route', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/semanas/2026-09-21-portugues/estudar');
+    expect(harness.routeDebugElement?.componentInstance).toBeInstanceOf(StudyCardsPage);
+    await harness.fixture.whenStable();
+    expect((harness.routeNativeElement as HTMLElement).querySelectorAll('article')).toHaveLength(2);
   });
 });

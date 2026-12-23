@@ -102,9 +102,16 @@ describe('buildContentIndex with fixtures', () => {
   it('flags PDF availability per file', () => {
     const index = run(FIXTURES);
     const math = index.weeks.find((w) => w.id === '2026-09-28-matematica');
-    expect(math?.available).toEqual({ homeworkSolutions: false, extraExercises: true });
+    expect(math?.available).toEqual({ homeworkSolutions: false, extraExercises: true, studyCards: false });
     const pt = index.weeks.find((w) => w.id === '2026-09-21-portugues');
-    expect(pt?.available).toEqual({ homeworkSolutions: true, extraExercises: true });
+    expect(pt?.available).toEqual({ homeworkSolutions: true, extraExercises: true, studyCards: true });
+  });
+
+  it('copies study-cards.json and flags it only where it exists', () => {
+    const index = run(FIXTURES);
+    expect(index.weeks.filter((w) => w.available.studyCards).map((w) => w.id)).toEqual(['2026-09-21-portugues']);
+    expect(existsSync(join(tmp, 'out/weeks/2026-09-21-portugues/study-cards.json'))).toBe(true);
+    expect(existsSync(join(tmp, 'out/weeks/2026-09-28-matematica/study-cards.json'))).toBe(false);
   });
 
   it('copies public files but not the .html sources', () => {

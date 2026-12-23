@@ -1,6 +1,6 @@
 // Scans content/ and prepares the static assets the app reads:
 //   public/content/index.json            subjects + week summaries (newest first)
-//   public/content/weeks/<id>/...        week.json, *.pdf and quiz-*.json (not the .html sources)
+//   public/content/weeks/<id>/...        week.json, study-cards.json, *.pdf and quiz-*.json (not the .html sources)
 //
 // Usage: node scripts/build-content-index.ts [--content <dir>] [--out <dir>]
 // Env:   CONTENT_DIR, CONTENT_OUT_DIR (arguments win over env).
@@ -21,7 +21,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const PDF_FILE_RE = /^[^/\\]+\.pdf$/;
 const QUIZ_FILE_RE = /^quiz-.+\.json$/;
 const IMAGE_FILE_RE = /\.(png|webp|jpe?g|avif|gif)$/i;
-const PUBLIC_FILE_RE = /^(week\.json|quiz-.*\.json|.*\.pdf)$/;
+const PUBLIC_FILE_RE = /^(week\.json|study-cards\.json|quiz-.*\.json|.*\.pdf)$/;
 
 function fail(where: string, message: string): never {
   throw new Error(`${where}: ${message}`);
@@ -215,6 +215,7 @@ export function buildContentIndex({ contentDir, outDir }: BuildOptions): Content
       available: {
         homeworkSolutions: existsSync(join(outWeekDir, week.homeworkSolutions.file)),
         extraExercises: existsSync(join(outWeekDir, week.extraExercises.file)),
+        studyCards: existsSync(join(outWeekDir, 'study-cards.json')),
       },
     });
   }
